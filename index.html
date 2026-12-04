@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ynXFZeMshiNe/p4li0hiTWGkGBZaW2KHoi4aSHRyr+E='; style-src 'sha256-PxUkmPXFv6t7gkSqHezMTHmfb9DqCN4JJ55fd6aWItQ='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Luiz Pasqualetto · Portfolio</title>
+<style>
+/* VOICE: calm mission control, a professional's portfolio told as a night-sky map
+   IDEA: a star chart wired like a network topology; each language is its own galaxy
+   PICTURE: the rotating galaxy itself; a supermassive black hole at the centre, each section a star system
+   COLOUR and TYPE: deep space black, starlight ice blue, signal red for selection; system sans, no font downloads
+   LAYOUT: full-bleed sky with nothing beside it; details appear on hover and inside each system */
+:root{--bg:#04050c;--ink:#e9edff;--dim:#9aa3c7;--soft:#c8cff0;--ice:#8fd3ff;--gold:#ffcf8a;--hl:rgb(204,28,28);--ok:#7dffb0;--line:rgba(143,211,255,.22);--glass:rgba(8,12,30,.66);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.dragging #sky{cursor:grabbing}.hovering #sky{cursor:pointer}
+#brand{position:fixed;top:10px;left:max(3vw,14px);z-index:6;display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
+#brand svg{flex:none;filter:drop-shadow(0 0 6px rgba(204,28,28,.8))}
+#brand b{display:block;font-size:21px;font-weight:700;line-height:1.15;color:#ff4a4a;text-shadow:0 0 14px rgba(204,28,28,.75),0 0 2px rgba(204,28,28,.9)}
+#brand small{display:block;font-size:12px;color:var(--soft)}
+@keyframes brandBreathe{0%,100%{text-shadow:0 0 10px rgba(204,28,28,.55),0 0 2px rgba(204,28,28,.8)}50%{text-shadow:0 0 22px rgba(204,28,28,.95),0 0 4px rgba(204,28,28,1)}}
+@keyframes caretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+#brand b{animation:brandBreathe 2.1s ease-in-out infinite}
+#brand .mono{display:none}
+#brand .caret{display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.1em;background:#ff4a4a;box-shadow:0 0 6px rgba(204,28,28,.9);animation:caretBlink .9s step-end infinite}
+#brand .caret[hidden]{display:none}
+#brand:hover b{text-shadow:0 0 22px rgba(204,28,28,.95),0 0 3px rgba(204,28,28,1)}
+@media (min-width:901px){header{padding-left:calc(max(3vw,14px) + 250px)!important}}
+@media (max-width:600px){#brand b{font-size:22px;letter-spacing:.04em}#brand .full,#brand small{display:none}#brand .mono{display:inline}#brand svg{width:26px;height:26px}}
+header{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(3vw,14px) 26px;background:linear-gradient(rgba(4,5,12,.92),transparent);pointer-events:none;transform:translateY(-110%);opacity:0;visibility:hidden;transition:transform .35s,opacity .35s,visibility .35s}
+.top header{transform:none;opacity:1;visibility:visible}
+/* Menu tab: no shape of its own, just light along the centre of the top edge. A thin beam that fades at both ends. */
+#peek{position:fixed;top:0;left:50%;z-index:5;transform:translateX(-50%);width:240px;height:34px;padding:0;border:0;background:none;cursor:pointer;transition:opacity .3s}
+#peek::before,#peek::after{content:'';position:absolute;top:0;pointer-events:none;transition:opacity .3s,filter .3s}
+#peek:hover::before,#peek:focus-visible::before{filter:brightness(1.35) drop-shadow(0 0 6px rgba(143,211,255,.9))}
+@keyframes peekPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.peek-a::before{left:24px;right:24px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,rgba(143,211,255,.9) 30%,#fff 50%,rgba(143,211,255,.9) 70%,transparent);filter:drop-shadow(0 0 5px rgba(143,211,255,.8));animation:peekPulse 3s ease-in-out infinite}
+.peek-a::after{left:50px;right:50px;height:20px;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(143,211,255,.28),transparent 75%)}
+
+.top #peek{opacity:0;pointer-events:none}
+header>*{pointer-events:auto}
+nav{flex:1;order:-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;transition:opacity .5s}
+nav::-webkit-scrollbar{display:none}
+button{font:inherit;color:var(--ink);cursor:pointer}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:14px;backdrop-filter:blur(6px)}
+.chip:hover{border-color:var(--ice)}
+.chip[aria-current=true]{border-color:rgba(204,28,28,.6);background:rgba(204,28,28,.1);box-shadow:0 0 16px rgba(204,28,28,.35),inset 0 0 10px rgba(204,28,28,.12)}
+#perf[aria-pressed=true]{border-color:rgba(204,28,28,.6);background:rgba(204,28,28,.1);box-shadow:0 0 16px rgba(204,28,28,.35),inset 0 0 10px rgba(204,28,28,.12)}
+.lang{margin-left:auto;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(6px)}
+.lang button{display:grid;place-items:center;min-height:38px;min-width:50px;padding:6px 11px;border:0;border-radius:999px;background:none}
+.lang svg{display:block;height:16px;width:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25);opacity:.45;filter:grayscale(.7);transition:opacity .2s,filter .2s}
+.lang button[aria-pressed=true]{background:rgba(143,211,255,.18)}
+.lang button[aria-pressed=true] svg,.lang button:hover svg{opacity:1;filter:none}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.hint{font-size:13px;color:var(--dim)}
+.warping nav{opacity:.25}
+#panel{position:fixed;top:0;right:0;bottom:70px;z-index:3;width:min(430px,100%);padding:100px 26px 90px;overflow-y:auto;background:linear-gradient(90deg,rgba(8,12,30,0),var(--glass) 14%);opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s,transform .45s,visibility .45s}
+.sys #panel.open{opacity:1;visibility:visible;transform:none}
+.sys.warping #panel.open{opacity:0;transform:translateX(40px)}
+#panel h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:.35em 0 .15em;font-weight:600}
+.coords{margin:0;color:var(--gold);font-size:13px;font-variant-numeric:tabular-nums}
+.coords.who{color:var(--hl);font-size:17px;line-height:1.35}
+.coords.who b{display:block;font-weight:600}.coords.who span{display:block}
+#pIntro{color:var(--soft);margin-top:12px}
+#pBio{margin-top:18px}
+#pBio p{color:var(--soft);margin:0 0 14px}
+#pBio h3{font-size:17px;font-weight:600;margin:26px 0 8px;color:var(--ink)}
+#planets{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+#planets>li{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);transition:border-color .25s,background .25s,box-shadow .25s}
+#planets[hidden]{display:none}
+#planets>li.hl{border-color:rgba(204,28,28,.6);background:rgba(204,28,28,.07);box-shadow:0 0 20px rgba(204,28,28,.3),inset 0 0 14px rgba(204,28,28,.1)}
+#planets h3{margin:0 0 3px;font-size:16px}#planets p{margin:0;color:var(--soft);font-size:15px}
+.entry{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.entry h4{margin:0;font-size:15px}
+#planets .entry .st{font-size:13px;color:var(--hl);font-weight:600;margin:2px 0 8px}
+#planets .entry p{font-size:14px}
+.entry h4+.tags{margin-top:8px}
+.bl{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--soft);font-size:14px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ice)}
+#planets .empty{margin-top:10px;font-size:13px;color:var(--dim);font-style:italic}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+.go:hover{border-color:var(--ice)}
+.go.sm{min-height:36px;padding:6px 13px;font-size:13px}
+button.go{background:none;font:inherit;font-size:14px;cursor:pointer}
+.crow{display:flex;flex-wrap:wrap;gap:8px}
+#planets .addr{margin-top:10px;font-size:17px;color:var(--ink);user-select:all;overflow-wrap:anywhere}
+.cform{display:grid;gap:12px;margin-top:12px}
+.fld{display:grid;gap:5px}
+.fld label{font-size:13px;color:var(--soft)}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(4,5,12,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3px rgba(143,211,255,.18)}
+.send{justify-self:start;margin-top:0}
+#planets .fnote{font-size:12px;color:var(--dim);line-height:1.45}
+#planets .ferr{font-size:13px;color:#ff8080}
+.fout{padding:12px;border:1px solid rgba(143,211,255,.35);border-radius:12px;background:rgba(143,211,255,.06);display:grid;gap:10px}
+.fout .go{margin-top:0}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:10px max(3vw,14px);font-size:13px;color:var(--dim);pointer-events:none}
+footer>*{pointer-events:auto}
+footer{align-items:flex-end}
+#stats{width:300px}
+.tsum{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot.blue{background:var(--ice);box-shadow:0 0 8px var(--ice)}
+#tele{list-style:none;margin:6px 0;padding:0;display:grid;gap:5px}
+#tele li{display:flex;justify-content:space-between;gap:12px}
+#tele b{font-weight:500;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{width:360px;max-width:100%;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:6px 14px;backdrop-filter:blur(6px)}
+summary{cursor:pointer;color:var(--ink);min-height:36px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+#audit{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+#audit li{display:flex;justify-content:space-between;gap:12px}
+#audit b{font-weight:500;color:var(--ok);text-align:right}#audit b.warn{color:var(--gold)}
+.note{margin:8px 0 4px;font-size:12px;line-height:1.45}
+/* Footer panels stay tucked below the screen edge; a glowing light marks each corner and the box rises on hover, focus or tap. */
+.dock{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:44px}
+.dock details{transform:translateY(calc(100% + 18px));opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.dock:focus-within details,.dock.show details,.dock.open details{transform:none;opacity:1}
+@media (hover:hover){.dock:hover details{transform:none;opacity:1}.dock:hover .beacon{opacity:0;pointer-events:none}}
+.beacon{position:absolute;bottom:-10px;left:0;width:96px;height:44px;padding:0;border:0;background:none;cursor:pointer;transition:opacity .3s}
+.dock.right .beacon{left:auto;right:0}
+.beacon::after{content:'';position:absolute;left:18px;right:18px;bottom:14px;height:5px;border-radius:5px;background:var(--ok);box-shadow:0 0 14px 3px rgba(125,255,176,.5);animation:beaconPulse 3s ease-in-out infinite}
+.dock.right .beacon::after{background:var(--ice);box-shadow:0 0 14px 3px rgba(143,211,255,.5)}
+@keyframes beaconPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.dock:focus-within .beacon,.dock.show .beacon,.dock.open .beacon{opacity:0;pointer-events:none}
+@keyframes breathe{0%,100%{box-shadow:0 0 10px rgba(204,28,28,.22),inset 0 0 8px rgba(204,28,28,.08)}50%{box-shadow:0 0 24px rgba(204,28,28,.45),inset 0 0 14px rgba(204,28,28,.16)}}
+.chip[aria-current=true],#perf[aria-pressed=true],#planets>li.hl{animation:breathe 2.1s ease-in-out infinite}
+.perf *,.perf *::before{transition:none!important;animation:none!important;backdrop-filter:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:900px){
+ nav{order:3;flex:none;width:100%}
+ #panel{top:auto;bottom:0;height:58%;width:100%;padding:18px 18px 40px;background:var(--glass);border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(30px)}
+ .sys footer{display:none}
+}
+@media (max-width:600px){
+ #stats{width:auto}
+ #perf .ptxt{display:none}#perf{padding:8px 13px}
+ details{width:100%}.dock{flex:1}
+ footer{flex-wrap:wrap}footer .dock.open{flex:1 1 100%;order:-1}
+ footer{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<h1 class="sr">Luiz Pasqualetto</h1>
+<canvas id="sky"></canvas>
+<a id="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle id="moonB" cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0" opacity=".55"/><circle cx="15" cy="15" r="5.5" fill="rgb(204,28,28)"/><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="#ff4a4a" stroke-width="1.4" transform="rotate(-25 15 15)"/><circle id="moonF" cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0"/></svg><span><b><span class="full">Luiz Pasqualetto</span><span class="mono">LP</span><i class="caret"></i></b><small data-t="role">Cloud Engineer</small></span></a>
+
+<header>
+  <div class="lang" role="group" id="langs">
+    <button data-l="en" lang="en-US" aria-label="English (US)" title="English (US)"><svg viewBox="0 0 38 20" aria-hidden="true"><defs><pattern id="usst" width="2.53" height="2.15" patternUnits="userSpaceOnUse"><circle cx="1.26" cy="1.07" r=".45" fill="#fff"/></pattern></defs><rect width="38" height="20" fill="#fff"/><path d="M0 0h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0z" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><rect width="15.2" height="10.77" fill="url(#usst)"/></svg></button>
+    <button data-l="pt" lang="pt-BR" aria-label="Português (Brasil)" title="Português (Brasil)"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path d="M6.6 6.2q3.6-.9 6.9 1.1" stroke="#fff" stroke-width=".6" fill="none"/></svg></button>
+  </div>
+  <button class="chip" id="perf" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span class="ptxt" data-t="perf">Performance mode</span></button>
+  <nav id="nav"></nav>
+</header>
+
+<button id="peek" class="peek-a" aria-controls="nav"></button>
+
+<section id="panel" aria-labelledby="pTitle">
+  <button class="chip" id="back" data-t="back"></button>
+  <h2 id="pTitle" tabindex="-1"></h2>
+  <p class="coords" id="pCoords"></p>
+  <p id="pIntro"></p>
+  <div id="pBio"></div>
+  <ul id="planets"></ul>
+  <p class="hint" id="pHint"></p>
+</section>
+
+<footer>
+  <div class="dock" id="dockSec"><button class="beacon" type="button"></button>
+  <details id="sec">
+    <summary><span class="dot"></span><span data-t="sec"></span></summary>
+    <ul id="audit"></ul>
+    <p class="note" data-t="note"></p>
+  </details></div>
+  <div class="dock right" id="dockTel"><button class="beacon" type="button"></button>
+  <details id="stats">
+    <summary><span class="dot blue"></span><span data-t="tel"></span><span class="tsum" id="tsum"></span></summary>
+    <ul id="tele"></ul>
+    <p class="note" data-t="telNote"></p>
+  </details></div>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+
+const UI = {
+  en: {title:'Luiz Pasqualetto · Portfolio', locale:'en-US',
+    perf:'Performance mode', role:'Cloud Engineer', home:'Luiz Pasqualetto, back to the galaxy', back:'← Back to the galaxy', next:'Full page for this system comes next. Planets in orbit are its sections.', nextSolo:'The full About me page comes next.', verify:'Verify credential', copy:'Copy address', copied:'Copied', copyFail:'Select the address to copy it', write:'Write an email',
+    fName:'Your name', fEmail:'Your email', fMsg:'Message', fSend:'Prepare email', fSubj:'Portfolio contact from', fReady:'Your message is ready. Open it in your email app to send it, or copy it and send it to the address above.',
+    fOpen:'Open in email app', fCopy:'Copy message', fNote:'Nothing is sent from this page: your own email app sends the message, so your details never pass through this site.', fErr:'Please fill in every field with a valid email address.',
+    sec:'Security self-audit', note:'Checked live in your browser. In production the same rules ship as HTTP headers from the CDN: CSP, HSTS, X-Content-Type-Options and frame-ancestors.',
+    nav:'Star systems', langs:'Language', menu:'Show menu', fromCore:'ly from the core', core:'supermassive black hole at the galactic core', ondemand:'on-demand render', continuous:'continuous', tel:'Telemetry',
+    telNote:'Measured locally in your browser and never sent anywhere. No identifiers such as IP address, device or location are shown.',
+    stats:['Frame rate','Frame time','Input latency','Server response (TTFB)','Page load','Page size','Connection RTT (est.)','Stars rendered','Render mode','Resolution scale','View'],
+    canvas:'Interactive galaxy map. Each star system is a section of the portfolio; the buttons above open them with a keyboard.',
+    audit:[['Content Security Policy','hash-pinned','missing'],['eval() and injected code','blocked','allowed'],['Cookies','none','blocked by sandbox',' set'],['Third-party requests'],['Trackers and web fonts','none loaded'],['Referrer sent','never'],['Stored on your device','three settings'],['Transport'],['Policy violations caught']]},
+  pt: {title:'Luiz Pasqualetto · Portfólio', locale:'pt-BR',
+    perf:'Modo desempenho', role:'Engenheiro de Nuvem', home:'Luiz Pasqualetto, voltar à galáxia', back:'← Voltar à galáxia', next:'A página completa deste sistema vem a seguir. Os planetas em órbita são as suas seções.', nextSolo:'A página completa Sobre mim vem a seguir.', verify:'Verificar credencial', copy:'Copiar endereço', copied:'Copiado', copyFail:'Selecione o endereço para copiar', write:'Escrever um e-mail',
+    fName:'Seu nome', fEmail:'Seu e-mail', fMsg:'Mensagem', fSend:'Preparar e-mail', fSubj:'Contato pelo portfólio de', fReady:'Sua mensagem está pronta. Abra no seu app de e-mail para enviar, ou copie e envie para o endereço acima.',
+    fOpen:'Abrir no app de e-mail', fCopy:'Copiar mensagem', fNote:'Nada é enviado por esta página: o seu próprio app de e-mail envia a mensagem, então seus dados nunca passam por este site.', fErr:'Preencha todos os campos com um endereço de e-mail válido.',
+    sec:'Autoauditoria de segurança', note:'Verificado ao vivo no seu navegador. Em produção, as mesmas regras são enviadas pela CDN como cabeçalhos HTTP: CSP, HSTS, X-Content-Type-Options e frame-ancestors.',
+    nav:'Sistemas estelares', langs:'Idioma', menu:'Mostrar menu', fromCore:'anos-luz do núcleo', core:'buraco negro supermassivo no núcleo galáctico', ondemand:'renderização sob demanda', continuous:'contínua', tel:'Telemetria',
+    telNote:'Medido localmente no seu navegador e nunca enviado. Nenhum identificador, como endereço IP, dispositivo ou localização, é exibido.',
+    stats:['Taxa de quadros','Tempo de quadro','Latência de entrada','Resposta do servidor (TTFB)','Carregamento da página','Tamanho da página','RTT da conexão (est.)','Estrelas renderizadas','Modo de renderização','Escala de resolução','Visualização'],
+    canvas:'Mapa interativo da galáxia. Cada sistema estelar é uma seção do portfólio; os botões acima os abrem pelo teclado.',
+    audit:[['Política de Segurança de Conteúdo','fixada por hash','ausente'],['eval() e código injetado','bloqueado','permitido'],['Cookies','nenhum','bloqueados pelo sandbox',' definidos'],['Requisições de terceiros'],['Rastreadores e fontes web','nenhum carregado'],['Referenciador enviado','nunca'],['Salvo no seu dispositivo','três preferências'],['Transporte'],['Violações de política detectadas']]}
+};
+
+// The first node is the galactic centre (a supermassive black hole); it opens the About me page.
+const NODES = [
+  {id:'about',r:0,a:0,c:'#ffe2b0'}, {id:'resume',r:.52,a:200,c:'#ffd68c'},
+  {id:'projects',r:.4,a:20,c:'#a5c3ff'}, {id:'skills',r:.75,a:300,c:'#ffa55f'}, {id:'certs',r:.33,a:250,c:'#eef2ff'},
+  {id:'contact',r:.88,a:60,c:'#ff7355'}
+];
+// l: bold label, n: second line, t: page title (defaults to l), s: star name (defaults to n)
+const TXT = {
+  en: {
+    about:{l:'About me',n:'Luiz Pasqualetto',t:'About me',s:'Sagittarius A*',who:['Luiz Fernando Pasqualetto','Cloud Engineer'],bio:[[null,['I\u2019m a network and cloud engineer in the making, driven by a simple habit: whenever a new technology appears, I want to understand how it works. I\u2019m currently focused on cloud solutions, mainly on AWS, and on artificial intelligence, building the skills to design infrastructure that is secure, reliable and ready to scale.']],['Beyond work',['I\u2019m a lifelong gamer working toward designing my own game. Game design and programming are my main focus there, and along the way I\u2019ve picked up experience with Unity, Godot, C#, Blender, Photoshop, pixel art and sound design. I\u2019m also an amateur astronomer and a big science-fiction fan, which is why this portfolio is a galaxy.']]],i:'Who I am, what I do and how I got here: the centre that everything else in this galaxy orbits.',p:[]},
+    resume:{done:1,l:'Résumé',n:'Sol',i:'Where I have worked and studied, newest first.',p:[
+      ['Experience','From hardware and store networks to enterprise infrastructure and device management.',{entries:[
+        {t:'System Support Analyst',st:'Rx Redefined · Apr 2025 – Present · Remote',
+         b:['Lead the migration of every company device to a new MDM platform (Addigy) and maintain the system.',
+            'Provide day-to-day IT support and turn recurring tasks into standard operating procedures.',
+            'Run technical and security onboarding for employees and customers.']},
+        {t:'Network Analyst',st:'Confiança Supermercados · Feb 2025 – Apr 2025 · Bauru, SP',
+         b:['Implemented and maintained virtual machines on Linux, Windows and type 1 hypervisors.',
+            'Troubleshot network issues and analysed firewall ACLs.',
+            'Maintained Active Directory and modernised monitoring with Zabbix, Grafana and SNMP.',
+            'Monitored and ran backup routines.']},
+        {t:'Junior Network Analyst',st:'Confiança Supermercados · May 2023 – Feb 2025 · Bauru, SP',
+         b:['Managed ACLs, groups and policies, writing PowerShell scripts to automate daily routines.',
+            'Configured switches, routers and VLANs, and deployed RADIUS servers for Active Directory authentication.',
+            'Built and managed type 1 hypervisor VMs and Windows, RHEL and Debian servers (NFS, web and more).',
+            'Set up Zabbix monitoring across a wide range of equipment and led the project that introduced Grafana dashboards.',
+            'Monitored network traffic and adjusted firewall rules when malicious or unwanted activity appeared.',
+            'Managed endpoint protection policies and exclusions, and ran tape backups with an inventory system that sped up the routine.'],
+         tags:['ITIL']},
+        {t:'IT Staff',st:'Barracão Supermercado · Dec 2022 – May 2023 · Bauru, SP',
+         b:['Maintained and updated network infrastructure and software across every region and store.',
+            'Implemented and administered new and existing technologies.',
+            'Kept documentation for stock, software licence renewals and equipment purchases.',
+            'Installed and maintained hardware in every store.']},
+        {t:'Chief Technology Officer',st:'Fluid Metering do Brasil · Dec 2019 – 2024 · Bauru, SP',
+         b:['Oversaw the company’s technical growth, bringing new technologies into its products and services.',
+            'Created guidelines and procedures for on-site hardware installation and software configuration.',
+            'Built and maintained the company website.',
+            'Installed the company’s hardware and configured its software.']}]}],
+      ['Education','Formal study and focused training alongside the work.',{entries:[
+        {t:'Computer Networks',st:'Fatec Bauru · Aug 2022 – Aug 2025',d:'Degree in Computer Systems Networking and Telecommunications.'},
+        {t:'CCNA certificate program',st:'Senai São Paulo · Feb 2024 – May 2024',d:'Preparation courses for CCNA 1, 2 and 3.'},
+        {t:'Game and Interactive Media Design',st:'Unity Learn · Jul 2018 – Sep 2021',
+         b:['Completed the Unity Essentials and Junior Programmer pathways and several Unity projects.',
+            'Modelled in Blender for use in Unity, and studied shaders and renderers.',
+            'Developed a game in Unity from start to finish.']}]}],
+      ['Download CV','A printable version of this résumé.',{entries:[],empty:'A downloadable PDF will be available here once the site is hosted.'}]]},
+    projects:{done:1,l:'Projects',n:'Kepler Cluster',i:'Selected work, grouped by where it happened: on the job, on my own time, and in the open on GitHub.',p:[
+      ['Job Projects','Projects I have led and delivered in my professional roles, newest first.',{entries:[
+        {t:'Rx Redefined',st:'Apr 2025 – Present',
+         b:['Led the Addigy implementation project: built and configured device profiles and the automated enrollment system, and coordinated the migration of every device.',
+            'Created standard operating procedure documentation across the IT department.'],
+         tags:['Addigy','MDM','Device migration','Documentation']},
+        {t:'Confiança Supermercados',st:'May 2023 – Apr 2025',
+         b:['Led a full review and update of Active Directory, DNS and DHCP, bringing them in line with Microsoft best practices.',
+            'Cleaned up Group Policy Objects and simplified the hierarchy.',
+            'Upgraded and restructured Zabbix, tuned housekeeping for easier upkeep, and built custom templates to monitor UPS units, switches and other network equipment.',
+            'Restructured the PKI to strengthen security.',
+            'Cleaned up legacy documentation, software and folders, consolidating every relevant file in one place.'],
+         tags:['Active Directory','DNS','DHCP','GPO','Zabbix','PKI']},
+        {t:'Fluid Metering',st:'Dec 2019 – 2024',
+         d:'Oversaw the company’s technical growth, bringing new technologies into its existing products and services.'}]}],
+      ['Side Projects','Things I build on my own time to learn, experiment and have fun.',{entries:[
+        {t:'This website',st:'In development · hosting coming soon',d:'A galaxy-themed portfolio built from scratch as a single hand-written HTML file: no frameworks, no build step and no third-party code. Everything on screen, from the rotating galaxies to the black hole, is drawn live with the Canvas 2D API.',
+         b:['Security first: a hash-pinned Content Security Policy lets only this page’s own code run, with no cookies, trackers, web fonts or third-party requests. The self-audit at the bottom of the page checks this live in your browser.',
+            'Performance: a performance mode trims animation and detail, and rendering pauses whenever the tab is hidden.',
+            'Bilingual and accessible: full English and Brazilian Portuguese versions, keyboard navigation and support for reduced-motion settings.',
+            'Built and maintained iteratively with AI pair programming (Claude), with every change tested on desktop and phone before publishing.',
+            'Next: hosting on AWS with proper security headers. Details to follow once it is live.'],
+         tags:['HTML','CSS','JavaScript','Canvas 2D','CSP']}]}],
+      ['GitHub','Code, experiments and configurations I publish in the open.',{link:{href:'https://github.com/luizpasqualetto',label:'github.com/luizpasqualetto'}}]]},
+    skills:{done:1,l:'Skills',n:'Cygnus Array',i:'The toolkit behind the work, grouped the way I use it.',p:[
+      ['IT','Keeping servers, identities and devices organised, secure and backed up.',{entries:[
+        {t:'Systems and identity',tags:['Active Directory','Group Policy (GPO)','Windows Server','Linux (RHEL, Debian)','PKI','RADIUS']},
+        {t:'Virtualization and backup',tags:['VMware vSphere','VMware ESXi','Veeam Backup & Replication','Tape backup']},
+        {t:'Endpoints and devices',tags:['Addigy (MDM)','macOS','Endpoint protection','Hardware installation','Hardware troubleshooting']},
+        {t:'Productivity suites',tags:['Microsoft 365','Microsoft Office','Google Workspace']}]}],
+      ['Cloud','Where I am heading: designing infrastructure that is secure, reliable and ready to scale.',{entries:[
+        {t:'Platforms',tags:['Amazon Web Services (AWS)','Microsoft Azure','Google Cloud Platform']},
+        {t:'Currently studying',st:'In progress',tags:['AWS','Artificial intelligence']}]}],
+      ['Network','Designing, securing and monitoring the networks everything else depends on.',{entries:[
+        {t:'Routing and switching',tags:['Cisco','TCP/IP','Switches and routers','VLANs','Network administration']},
+        {t:'Security',tags:['Firewalls','Fortinet','Check Point','ACLs','TLS / HTTPS']},
+        {t:'Services and protocols',tags:['DNS','DHCP','SMTP','SSH','SFTP','ICMP']},
+        {t:'Traffic and web',tags:['Load balancing','Reverse proxy','Nginx']},
+        {t:'Wireless',tags:['Aruba','Ubiquiti']},
+        {t:'Monitoring',tags:['Zabbix','Grafana','SNMP','Custom monitoring templates']}]}],
+      ['Development','Scripting for operations, building for the web and making games.',{entries:[
+        {t:'Languages and scripting',tags:['PowerShell','C#','C','C++']},
+        {t:'Web',tags:['HTML5','CSS','JavaScript','Canvas 2D']},
+        {t:'Game development',tags:['Unity','Unreal Engine','Godot']},
+        {t:'Art and audio',tags:['Blender','Photoshop','Pixel art','Sound design']}]}],
+      ['Organizational','How I run projects, document the work and leave things better than I found them.',{entries:[
+        {t:'Leadership and governance',tags:['Project leadership','IT governance (ITIL)','Technology strategy','Migration coordination']},
+        {t:'Process and communication',tags:['Technical documentation','Standard operating procedures','Reporting and analysis','Technical and security onboarding']},
+        {t:'Ways of working',tags:['Analytical problem solving','Teamwork','Organization','Asana']}]}]]},
+    certs:{done:1,l:'Certifications',n:'Vega Station',i:'Credentials I have earned, newest first in each area, with a link to verify them wherever the issuer provides one.',p:[
+      ['Networking','The Cisco CCNA track, from network fundamentals to enterprise networking.',{entries:[
+        {t:'CCNA: Enterprise Networking, Security, and Automation',st:'Cisco · Jun 2024',d:'OSPF, network security, ACLs, NAT, VPNs, QoS, network management and automation.',u:'https://www.credly.com/badges/c99f3bcb-fef4-46d6-a96d-114378e29a2f'},
+        {t:'CCNA: Switching, Routing, and Wireless Essentials',st:'Cisco · May 2024',d:'Switching, VLANs and inter-VLAN routing, redundancy, static routing and wireless LANs.',u:'https://www.credly.com/badges/40a30ae1-e7f0-4845-a46a-d1f63a4a0aaa'},
+        {t:'CCNA: Introduction to Networks',st:'Cisco · Mar 2024',d:'Network fundamentals: architecture, IP addressing, Ethernet and basic device configuration.',u:'https://www.credly.com/badges/b8a4ac46-fe18-48e9-a6e8-2ebe2e07a2bb'}]}],
+      ['Security','Hands-on firewall and security gateway administration.',{entries:[
+        {t:'Check Point Certified Security Administrator (CCSA R81.20)',st:'Check Point, via SCANSEC · Aug 2024',d:'Deploying and administering Check Point security gateways and management: security policies, NAT, user access, threat prevention and monitoring.'}]}],
+      ['Cloud','Cloud foundations across providers.',{entries:[
+        {t:'Microsoft Certified: Azure Fundamentals (AZ-900)',st:'Microsoft · Nov 2022',d:'Core cloud concepts and Azure services, plus security, compliance, pricing and support.',u:'https://www.credly.com/badges/b9f8474a-c42d-4ee3-b115-1a5180489ffb'},
+        {t:'Google Cloud Platform Fundamentals',st:'Course · MinhaChance'}]}],
+      ['IT','Hardware, operating systems and the fundamentals underneath everything else.',{entries:[
+        {t:'IT Essentials',st:'Cisco · Dec 2022',d:'PC hardware, operating systems, troubleshooting, networking basics and security fundamentals.',u:'https://www.credly.com/badges/0a942453-fc57-48b2-8a2f-c34b1a267b87'},
+        {t:'NDG Linux Essentials',st:'Course · Cisco Networking Academy'}]}],
+      ['Development','Web development and game programming.',{entries:[
+        {t:'HTML, CSS, and JavaScript for Web Developers',st:'Johns Hopkins University on Coursera · Jun 2021',d:'Front-end foundations: HTML, CSS, responsive design and JavaScript.',u:'https://www.coursera.org/account/accomplishments/certificate/LD8W53BB34GS'},
+        {t:'Unity Junior Programmer',st:'Learning pathway · Unity Learn'},
+        {t:'Unity Essentials',st:'Learning pathway · Unity Learn'},
+        {t:'Unity',st:'LinkedIn Skill Assessment · Passed'}]}]]},
+    contact:{done:1,l:'Contact',n:'Deep Space Relay',i:'Open a channel: write to me directly, connect on LinkedIn or compose a message below.',p:[
+      ['Email','The most direct way to reach me.',{email:'lfpasqualetto@gmail.com'}],
+      ['LinkedIn','Connect with me and see my full professional history.',{link:{href:'https://www.linkedin.com/in/luiz-pasqualetto/',label:'linkedin.com/in/luiz-pasqualetto'}}],
+      ['Message','Write your message here, then send it from your own email app.',{form:1}]]}
+  },
+  pt: {
+    about:{l:'Sobre mim',n:'Luiz Pasqualetto',t:'Sobre mim',s:'M31*',who:['Luiz Fernando Pasqualetto','Engenheiro de Nuvem'],bio:[[null,['Sou um engenheiro de redes e nuvem em formação, movido por um hábito simples: sempre que surge uma nova tecnologia, quero entender como ela funciona. No momento, estou focado em soluções de nuvem, principalmente na AWS, e em inteligência artificial, desenvolvendo as habilidades para projetar infraestruturas seguras, confiáveis e prontas para escalar.']],['Além do trabalho',['Sou gamer desde sempre e estou trabalhando para criar meu próprio jogo, com foco principal em game design e programação. Ao longo do caminho, ganhei experiência com Unity, Godot, C#, Blender, Photoshop, pixel art e design de som. Também sou astrônomo amador e grande fã de ficção científica, e é por isso que este portfólio é uma galáxia.']]],i:'Quem sou, o que faço e como cheguei até aqui: o centro em torno do qual todo o resto desta galáxia orbita.',p:[]},
+    resume:{done:1,l:'Currículo',n:'Sistema Origem',i:'Onde trabalhei e estudei, dos mais recentes aos mais antigos.',p:[
+      ['Experiência','Do hardware e das redes de lojas à infraestrutura corporativa e ao gerenciamento de dispositivos.',{entries:[
+        {t:'Analista de Suporte de Sistemas',st:'Rx Redefined · abr 2025 – atual · Remoto',
+         b:['Lidero a migração de todos os dispositivos da empresa para uma nova plataforma de MDM (Addigy) e faço a manutenção do sistema.',
+            'Presto suporte de TI no dia a dia e transformo tarefas recorrentes em procedimentos operacionais padrão.',
+            'Conduzo o onboarding técnico e de segurança de colaboradores e clientes.']},
+        {t:'Analista de Redes',st:'Confiança Supermercados · fev 2025 – abr 2025 · Bauru, SP',
+         b:['Implantei e mantive máquinas virtuais em Linux, Windows e hipervisores tipo 1.',
+            'Solucionei problemas de rede e analisei ACLs de firewall.',
+            'Mantive o Active Directory e modernizei o monitoramento com Zabbix, Grafana e SNMP.',
+            'Monitorei e executei as rotinas de backup.']},
+        {t:'Analista de Redes Júnior',st:'Confiança Supermercados · mai 2023 – fev 2025 · Bauru, SP',
+         b:['Gerenciei ACLs, grupos e políticas, criando scripts em PowerShell para automatizar rotinas diárias.',
+            'Configurei switches, roteadores e VLANs, e implantei servidores RADIUS para autenticação no Active Directory.',
+            'Criei e gerenciei VMs em hipervisores tipo 1 e servidores Windows, RHEL e Debian (NFS, web e outros).',
+            'Configurei o monitoramento Zabbix para uma grande variedade de equipamentos e liderei o projeto que implantou os painéis no Grafana.',
+            'Monitorei o tráfego de rede e ajustei regras de firewall ao detectar atividades maliciosas ou indesejadas.',
+            'Gerenciei políticas e exclusões de proteção de endpoints, e executei backups em fita com um sistema de inventário que agilizou a rotina.'],
+         tags:['ITIL']},
+        {t:'Equipe de TI',st:'Barracão Supermercado · dez 2022 – mai 2023 · Bauru, SP',
+         b:['Mantive e atualizei a infraestrutura de rede e os softwares de todas as regiões e lojas.',
+            'Implementei e administrei tecnologias novas e existentes.',
+            'Mantive a documentação de estoque, renovação de licenças de software e compras de equipamentos.',
+            'Instalei e mantive o hardware de todas as lojas.']},
+        {t:'Diretor de Tecnologia (CTO)',st:'Fluid Metering do Brasil · dez 2019 – 2024 · Bauru, SP',
+         b:['Supervisionei o crescimento técnico da empresa, aplicando novas tecnologias aos produtos e serviços.',
+            'Criei diretrizes e procedimentos para instalação de hardware em campo e configuração de software.',
+            'Criei e mantive o site da empresa.',
+            'Instalei o hardware da empresa e configurei seus softwares.']}]}],
+      ['Formação','Estudo formal e treinamentos focados, lado a lado com o trabalho.',{entries:[
+        {t:'Redes de Computadores',st:'Fatec Bauru · ago 2022 – ago 2025',d:'Graduação em Redes de Computadores e Telecomunicações.'},
+        {t:'Programa de certificação CCNA',st:'Senai São Paulo · fev 2024 – mai 2024',d:'Cursos preparatórios para CCNA 1, 2 e 3.'},
+        {t:'Game and Interactive Media Design',st:'Unity Learn · jul 2018 – set 2021',
+         b:['Concluí as trilhas Unity Essentials e Junior Programmer e diversos projetos em Unity.',
+            'Fiz modelagem no Blender para uso no Unity e estudei shaders e renderizadores.',
+            'Desenvolvi um jogo no Unity do início ao fim.']}]}],
+      ['Baixar CV','Uma versão para impressão deste currículo.',{entries:[],empty:'Um PDF para download estará disponível aqui quando o site for hospedado.'}]]},
+    projects:{done:1,l:'Projetos',n:'Aglomerado Kepler',i:'Trabalhos selecionados, organizados por onde aconteceram: no trabalho, no meu tempo livre e abertamente no GitHub.',p:[
+      ['Projetos Profissionais','Projetos que liderei e entreguei nas minhas funções profissionais, dos mais recentes aos mais antigos.',{entries:[
+        {t:'Rx Redefined',st:'abr 2025 – atual',
+         b:['Liderei o projeto de implantação do Addigy: criei e configurei os perfis de dispositivos e o sistema de inscrição automática, e coordenei a migração de todos os dispositivos.',
+            'Criei a documentação de procedimentos operacionais padrão para toda a área de TI.'],
+         tags:['Addigy','MDM','Migração de dispositivos','Documentação']},
+        {t:'Confiança Supermercados',st:'mai 2023 – abr 2025',
+         b:['Liderei a revisão e atualização completa do Active Directory, DNS e DHCP, seguindo as boas práticas da Microsoft.',
+            'Fiz a limpeza das GPOs e simplifiquei a hierarquia.',
+            'Atualizei e reestruturei o Zabbix, otimizei o housekeeper para facilitar a manutenção e criei templates personalizados para monitorar nobreaks, switches e outros equipamentos de rede.',
+            'Reestruturei a PKI para reforçar a segurança.',
+            'Organizei documentação, softwares e pastas antigos, consolidando todos os arquivos relevantes em um só lugar.'],
+         tags:['Active Directory','DNS','DHCP','GPO','Zabbix','PKI']},
+        {t:'Fluid Metering',st:'dez 2019 – 2024',
+         d:'Supervisionei o crescimento técnico da empresa, aplicando novas tecnologias aos produtos e serviços existentes.'}]}],
+      ['Projetos Pessoais','Coisas que construo no meu tempo livre para aprender, experimentar e me divertir.',{entries:[
+        {t:'Este site',st:'Em desenvolvimento · hospedagem em breve',d:'Um portfólio com tema de galáxia, construído do zero como um único arquivo HTML escrito à mão: sem frameworks, sem etapa de build e sem código de terceiros. Tudo na tela, das galáxias girando ao buraco negro, é desenhado em tempo real com a API Canvas 2D.',
+         b:['Segurança em primeiro lugar: uma Política de Segurança de Conteúdo fixada por hash permite executar apenas o código da própria página, sem cookies, rastreadores, fontes web ou requisições de terceiros. A autoauditoria no rodapé verifica isso ao vivo no seu navegador.',
+            'Desempenho: um modo desempenho reduz animações e detalhes, e a renderização pausa sempre que a aba fica oculta.',
+            'Bilíngue e acessível: versões completas em inglês e português do Brasil, navegação por teclado e suporte à configuração de movimento reduzido.',
+            'Construído e mantido de forma iterativa com programação em par com IA (Claude), com cada alteração testada no desktop e no celular antes de publicar.',
+            'Próximo passo: hospedagem na AWS com os cabeçalhos de segurança adequados. Mais detalhes quando estiver no ar.'],
+         tags:['HTML','CSS','JavaScript','Canvas 2D','CSP']}]}],
+      ['GitHub','Código, experimentos e configurações que publico abertamente.',{link:{href:'https://github.com/luizpasqualetto',label:'github.com/luizpasqualetto'}}]]},
+    skills:{done:1,l:'Habilidades',n:'Matriz Cruzeiro',i:'As ferramentas por trás do trabalho, agrupadas do jeito que eu as uso.',p:[
+      ['TI','Mantendo servidores, identidades e dispositivos organizados, seguros e com backup.',{entries:[
+        {t:'Sistemas e identidade',tags:['Active Directory','Política de Grupo (GPO)','Windows Server','Linux (RHEL, Debian)','PKI','RADIUS']},
+        {t:'Virtualização e backup',tags:['VMware vSphere','VMware ESXi','Veeam Backup & Replication','Backup em fita']},
+        {t:'Endpoints e dispositivos',tags:['Addigy (MDM)','macOS','Proteção de endpoints','Instalação de hardware','Manutenção de hardware']},
+        {t:'Pacotes de produtividade',tags:['Microsoft 365','Microsoft Office','Google Workspace']}]}],
+      ['Nuvem','Para onde estou indo: projetar infraestruturas seguras, confiáveis e prontas para escalar.',{entries:[
+        {t:'Plataformas',tags:['Amazon Web Services (AWS)','Microsoft Azure','Google Cloud Platform']},
+        {t:'Estudando atualmente',st:'Em andamento',tags:['AWS','Inteligência artificial']}]}],
+      ['Redes','Projetando, protegendo e monitorando as redes das quais todo o resto depende.',{entries:[
+        {t:'Roteamento e switching',tags:['Cisco','TCP/IP','Switches e roteadores','VLANs','Administração de redes']},
+        {t:'Segurança',tags:['Firewalls','Fortinet','Check Point','ACLs','TLS / HTTPS']},
+        {t:'Serviços e protocolos',tags:['DNS','DHCP','SMTP','SSH','SFTP','ICMP']},
+        {t:'Tráfego e web',tags:['Balanceamento de carga','Proxy reverso','Nginx']},
+        {t:'Wireless',tags:['Aruba','Ubiquiti']},
+        {t:'Monitoramento',tags:['Zabbix','Grafana','SNMP','Templates de monitoramento personalizados']}]}],
+      ['Desenvolvimento','Scripts para operações, criação para a web e desenvolvimento de jogos.',{entries:[
+        {t:'Linguagens e scripts',tags:['PowerShell','C#','C','C++']},
+        {t:'Web',tags:['HTML5','CSS','JavaScript','Canvas 2D']},
+        {t:'Desenvolvimento de jogos',tags:['Unity','Unreal Engine','Godot']},
+        {t:'Arte e áudio',tags:['Blender','Photoshop','Pixel art','Design de som']}]}],
+      ['Organizacional','Como conduzo projetos, documento o trabalho e deixo as coisas melhores do que encontrei.',{entries:[
+        {t:'Liderança e governança',tags:['Liderança de projetos','Governança de TI (ITIL)','Estratégia tecnológica','Coordenação de migrações']},
+        {t:'Processos e comunicação',tags:['Documentação técnica','Procedimentos operacionais padrão','Relatórios e análises','Onboarding técnico e de segurança']},
+        {t:'Forma de trabalhar',tags:['Resolução analítica de problemas','Trabalho em equipe','Organização','Asana']}]}]]},
+    certs:{done:1,l:'Certificações',n:'Estação Alfa',i:'Credenciais que conquistei, das mais recentes às mais antigas em cada área, com link para verificação sempre que o emissor oferece um.',p:[
+      ['Redes','A trilha CCNA da Cisco, dos fundamentos de redes às redes corporativas.',{entries:[
+        {t:'CCNA: Enterprise Networking, Security, and Automation',st:'Cisco · jun 2024',d:'OSPF, segurança de redes, ACLs, NAT, VPNs, QoS, gerenciamento e automação de redes.',u:'https://www.credly.com/badges/c99f3bcb-fef4-46d6-a96d-114378e29a2f'},
+        {t:'CCNA: Switching, Routing, and Wireless Essentials',st:'Cisco · mai 2024',d:'Switching, VLANs e roteamento entre VLANs, redundância, roteamento estático e redes sem fio.',u:'https://www.credly.com/badges/40a30ae1-e7f0-4845-a46a-d1f63a4a0aaa'},
+        {t:'CCNA: Introduction to Networks',st:'Cisco · mar 2024',d:'Fundamentos de redes: arquitetura, endereçamento IP, Ethernet e configuração básica de dispositivos.',u:'https://www.credly.com/badges/b8a4ac46-fe18-48e9-a6e8-2ebe2e07a2bb'}]}],
+      ['Segurança','Administração prática de firewalls e gateways de segurança.',{entries:[
+        {t:'Check Point Certified Security Administrator (CCSA R81.20)',st:'Check Point, via SCANSEC · ago 2024',d:'Implantação e administração de gateways de segurança e do gerenciamento Check Point: políticas de segurança, NAT, controle de acesso de usuários, prevenção de ameaças e monitoramento.'}]}],
+      ['Nuvem','Fundamentos de nuvem em diferentes provedores.',{entries:[
+        {t:'Microsoft Certified: Azure Fundamentals (AZ-900)',st:'Microsoft · nov 2022',d:'Conceitos essenciais de nuvem e serviços do Azure, além de segurança, conformidade, preços e suporte.',u:'https://www.credly.com/badges/b9f8474a-c42d-4ee3-b115-1a5180489ffb'},
+        {t:'Google Cloud Platform Fundamentals',st:'Curso · MinhaChance'}]}],
+      ['TI','Hardware, sistemas operacionais e os fundamentos por baixo de todo o resto.',{entries:[
+        {t:'IT Essentials',st:'Cisco · dez 2022',d:'Hardware de PCs, sistemas operacionais, solução de problemas, noções de redes e fundamentos de segurança.',u:'https://www.credly.com/badges/0a942453-fc57-48b2-8a2f-c34b1a267b87'},
+        {t:'NDG Linux Essentials',st:'Curso · Cisco Networking Academy'}]}],
+      ['Desenvolvimento','Desenvolvimento web e programação de jogos.',{entries:[
+        {t:'HTML, CSS, and JavaScript for Web Developers',st:'Johns Hopkins University no Coursera · jun 2021',d:'Fundamentos de front-end: HTML, CSS, design responsivo e JavaScript.',u:'https://www.coursera.org/account/accomplishments/certificate/LD8W53BB34GS'},
+        {t:'Unity Junior Programmer',st:'Trilha de aprendizado · Unity Learn'},
+        {t:'Unity Essentials',st:'Trilha de aprendizado · Unity Learn'},
+        {t:'Unity',st:'Avaliação de competências do LinkedIn · Aprovado'}]}]]},
+    contact:{done:1,l:'Contato',n:'Relé do Espaço Profundo',i:'Abra um canal: escreva diretamente para mim, conecte-se no LinkedIn ou escreva uma mensagem abaixo.',p:[
+      ['E-mail','A forma mais direta de falar comigo.',{email:'lfpasqualetto@gmail.com'}],
+      ['LinkedIn','Conecte-se comigo e veja meu histórico profissional completo.',{link:{href:'https://www.linkedin.com/in/luiz-pasqualetto/',label:'linkedin.com/in/luiz-pasqualetto'}}],
+      ['Mensagem','Escreva sua mensagem aqui e envie pelo seu próprio app de e-mail.',{form:1}]]}
+  }
+};
+const GAL = {
+  en: {name:'Milky Way', ly:50000, tilt:.6, seed:11, b:.16, bx:.15, by:.055, a:.66, rs:0, w:[.33,.17,.33,.17], pitch:3,
+       core:'255,248,240', inner:'255,255,255', arms:['100,145,255','235,240,255','255,70,88','235,240,255'], ringC:'', hotC:'255,255,255', disk:'215,222,250',
+       hot:.035, dust:2000, dustA:.09,
+       glow:['rgba(255,250,245,.5)','rgba(200,212,255,.18)','rgba(90,110,235,.08)'], cg:['rgba(255,255,255,.95)','rgba(220,228,255,.3)']},
+  pt: {name:'Andrômeda', ly:110000, tilt:.54, seed:31, b:.22, bx:.17, by:.13, a:.42, rs:.18, ring:.6, w:[.5,.5], pitch:5,
+       core:'255,225,95', inner:'255,235,130', arms:['60,215,115','85,135,255'], ringC:'255,215,55', hotC:'255,240,150', disk:'200,235,212',
+       hot:.05, dust:3200, dustA:.12,
+       glow:['rgba(255,225,100,.55)','rgba(110,215,135,.2)','rgba(65,105,230,.09)'], cg:['rgba(255,248,205,.95)','rgba(255,212,70,.32)']}
+};
+// Network topology: minimum spanning tree over real distances (each star links to its nearest neighbour chain),
+// plus a redundant link to a second-nearest star when it is within 20% of the nearest, like a resilient real network.
+const LINKS = (() => {
+  const P = NODES.map(n => [n.r * Math.cos(n.a * Math.PI / 180), n.r * Math.sin(n.a * Math.PI / 180)]);
+  const d = (i, j) => Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]), n = NODES.length, E = new Set();
+  const key = (i, j) => i < j ? i + '-' + j : j + '-' + i, tree = [0], rest = new Set([...Array(n).keys()].slice(1));
+  while (rest.size) {
+    let best = null;
+    for (const i of tree) for (const j of rest) { const v = d(i, j); if (!best || v < best[2]) best = [i, j, v]; }
+    E.add(key(best[0], best[1])); tree.push(best[1]); rest.delete(best[1]);
+  }
+  for (let i = 0; i < n; i++) {
+    const o = [...Array(n).keys()].filter(j => j !== i).sort((a, b) => d(i, a) - d(i, b));
+    if (d(i, o[1]) < 1.2 * d(i, o[0])) E.add(key(i, o[1]));
+  }
+  return [...E].map(k => k.split('-').map(x => NODES[+x].id));
+})();
+const ZMAX = 10, HL = 'rgb(204,28,28)', HLA = a => `rgba(204,28,28,${a})`;
+const LINK = 'glow'; // connection lines: 'bright' | 'glow' | 'glowdash'
+const HLS = 'pulse';    // red highlight: 'soft' | 'layer' | 'pulse'
+let FX = {a: .75, blur: 18, halo: false};
+function hlFx(t){
+  if (HLS === 'layer') return {a: .7, blur: 0, halo: true};
+  if (HLS === 'pulse') { const k = Math.sin(t * 3); return {a: .6 + .2 * k, blur: perf ? 0 : 12 + 8 * k, halo: false}; }
+  return {a: .75, blur: perf ? 0 : 18, halo: false};
+}
+function rr(c, x, y, w, h, r){ c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+function card(c, x, y, w, h, hl){
+  if (hl && FX.halo) { c.strokeStyle = HLA(.13); c.lineWidth = 7; rr(c, x - 1, y - 1, w + 2, h + 2, 11); c.stroke(); }
+  c.fillStyle = 'rgba(4,5,12,.8)';
+  if (hl) { c.shadowColor = HLA(.85); c.shadowBlur = FX.blur; }
+  rr(c, x, y, w, h, 9); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = hl ? HLA(FX.a * .8) : 'rgba(143,211,255,.3)'; c.lineWidth = hl ? 1.4 : 1;
+  if (hl) { c.shadowColor = HLA(.9); c.shadowBlur = FX.blur * .6; }
+  rr(c, x, y, w, h, 9); c.stroke(); c.shadowBlur = 0; c.lineWidth = 1;
+}
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+const cv = $('#sky'), ctx = cv.getContext('2d');
+const root = document.documentElement, body = document.body;
+let W = 0, H = 0, S = 1, stars = [], raf = 0, last = 0, fps = 60;
+let perf = store.get('perf') !== null ? store.get('perf') === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang = store.get('lang') || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+if (!UI[lang]) lang = 'en';
+let rot = 0, view = 'galaxy', active = null, hover = null, anim = null, dragging = null;
+let planetXY = [], labelRects = [], labOff = [], galOff = {}, phov = -1;
+let warp = null, wx = 0, ws = 1, wa = 1, warpV = 0;
+let dprUsed = 1, ftime = 0, inLat = 0, inTs = 0, lastStats = 0;
+const cam = {z:1, fx:0, fy:0, ox:0, oy:0, px:0, py:0};
+const par = {x:0, y:0, tx:0, ty:0}, sky = {x:0, y:0};
+const T = () => UI[lang], X = id => TXT[lang][id], G = () => GAL[lang];
+const title = id => X(id).t || X(id).l, starName = id => X(id).s || X(id).n;
+
+function rng(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function buildGalaxy(cfg){
+  const c = document.createElement('canvas'), N = perf ? 760 : 1400, h = N / 2, g = c.getContext('2d'), rnd = rng(cfg.seed);
+  const gs = () => { let u = 0; while(!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
+  const arms = cfg.w.length, k0 = N / 1000;
+  c.width = c.height = N;
+  let gr = g.createRadialGradient(h, h, 0, h, h, h);
+  gr.addColorStop(0, cfg.glow[0]); gr.addColorStop(.14, cfg.glow[1]); gr.addColorStop(.45, cfg.glow[2]); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, N, N);
+  g.globalCompositeOperation = 'lighter';
+  const pickArm = () => { let v = rnd(), i = 0; while (i < arms - 1 && (v -= cfg.w[i]) > 0) i++; return i; };
+  cfg.count = perf ? 9000 : 26000;
+  for (let i = 0, n = cfg.count; i < n; i++) {
+    let x, y, col, al, sz; const k = rnd();
+    if (k < cfg.b) {
+      const bx = gs() * cfg.bx, by = gs() * cfg.by, ba = .45;
+      x = bx * Math.cos(ba) - by * Math.sin(ba); y = bx * Math.sin(ba) + by * Math.cos(ba);
+      col = cfg.core; al = .35 + rnd() * .4; sz = .8 + rnd() * 1.2;
+    } else if (k < cfg.b + cfg.a) {
+      const arm = pickArm(), r = .1 + Math.pow(rnd(), .8) * .88, th = arm * 2 * Math.PI / arms + .45 + Math.log(r / .1) * cfg.pitch;
+      const sp = (.022 + r * .05) * (cfg.w[arm] < .25 ? 1.5 : 1), hot = rnd() < cfg.hot;
+      x = r * Math.cos(th) + gs() * sp; y = r * Math.sin(th) + gs() * sp;
+      col = hot ? cfg.hotC : r < .25 ? cfg.inner : cfg.arms[arm];
+      al = hot ? .5 : .25 + rnd() * .55; sz = hot ? 1.4 + rnd() * 2 : .6 + rnd() * 1.3;
+    } else if (k < cfg.b + cfg.a + cfg.rs) {
+      const r = cfg.ring + gs() * .045, a = rnd() * Math.PI * 2, hot = rnd() < cfg.hot * 2;
+      x = r * Math.cos(a); y = r * Math.sin(a); col = hot ? cfg.hotC : cfg.ringC; al = .3 + rnd() * .5; sz = hot ? 1.4 + rnd() * 1.8 : .6 + rnd() * 1.2;
+    } else {
+      const r = Math.sqrt(rnd()) * .98, a = rnd() * Math.PI * 2;
+      x = r * Math.cos(a); y = r * Math.sin(a); col = cfg.disk; al = .12 + rnd() * .3; sz = .5 + rnd() * .9;
+    }
+    g.fillStyle = `rgba(${col},${al})`; sz *= k0; g.fillRect(h + x * h, h + y * h, sz, sz);
+  }
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = `rgba(0,0,0,${cfg.dustA})`;
+  for (let i = 0, n = perf ? cfg.dust / 3 : cfg.dust; i < n; i++) {
+    const arm = Math.floor(rnd() * arms), r = .14 + rnd() * .8, th = arm * 2 * Math.PI / arms + .33 + Math.log(r / .1) * cfg.pitch;
+    g.beginPath(); g.arc(h + (r * Math.cos(th) + gs() * .012) * h, h + (r * Math.sin(th) + gs() * .012) * h, (.004 + rnd() * .01) * N, 0, 7); g.fill();
+  }
+  g.globalCompositeOperation = 'lighter';
+  gr = g.createRadialGradient(h, h, 0, h, h, h * .2);
+  gr.addColorStop(0, cfg.cg[0]); gr.addColorStop(.35, cfg.cg[1]); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, N, N);
+  cfg.img = c;
+}
+function buildAll(){ buildGalaxy(GAL.en); buildGalaxy(GAL.pt); }
+
+function makeStars(){
+  const rnd = rng(5), n = Math.round(W * H / (perf ? 5000 : 2200));
+  stars = [];
+  for (let i = 0; i < n; i++) stars.push({x: rnd() * W, y: rnd() * H, d: [.15, .4, .8][i % 3], s: rnd() < .08 ? 1.8 : rnd() * 1.1 + .4, b: .25 + rnd() * .7, w: .5 + rnd() * 2, p: rnd() * 7});
+}
+
+function sysCenter(){ return W > 900 ? {x: (W - 430) / 2, y: H / 2} : {x: W / 2, y: H * .21 + 62}; }
+function home(){ return {z: 1, fx: 0, fy: 0, ox: W / 2, oy: H / 2, px: 0, py: 0}; }
+
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio || 1, perf ? 1 : 2);
+  dprUsed = dpr; W = innerWidth; H = innerHeight; S = Math.min(W, H) * (W < 600 ? .5 : .43);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (view === 'galaxy' && !anim) Object.assign(cam, home());
+  else if (view === 'system') { const c = sysCenter(); cam.ox = c.x; cam.oy = c.y; }
+  makeStars(); render();
+}
+
+const K = () => S * cam.z * ws;
+function q(n){
+  const x = n.r * Math.cos(n.a * Math.PI / 180), y = n.r * Math.sin(n.a * Math.PI / 180);
+  return {x: x * Math.cos(rot) - y * Math.sin(rot), y: (x * Math.sin(rot) + y * Math.cos(rot)) * G().tilt};
+}
+function screen(n){ const p = q(n), k = K(); return {x: cam.ox + cam.px + wx + (p.x - cam.fx) * k, y: cam.oy + cam.py + (p.y - cam.fy) * k}; }
+
+function drawStars(t){
+  const streak = warpV > .02;
+  for (const s of stars) {
+    let x = (s.x + (par.x + sky.x) * s.d) % W, y = (s.y + (par.y + sky.y) * s.d) % H;
+    if (x < 0) x += W; if (y < 0) y += H;
+    ctx.globalAlpha = perf ? s.b : s.b * (.7 + .3 * Math.sin(t * s.w + s.p));
+    ctx.fillStyle = s.s > 1.5 ? '#ffe9c9' : '#dfe6ff';
+    ctx.fillRect(x, y, streak ? s.s + warpV * 90 * s.d : s.s, s.s);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawGalaxy(a){
+  if (a <= 0) return;
+  const g = G(), k = K(), cx = cam.ox + cam.px + wx - cam.fx * k, cy = cam.oy + cam.py - cam.fy * k;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.translate(cx, cy); ctx.scale(k, k * g.tilt); ctx.rotate(rot); ctx.drawImage(g.img, -1, -1, 2, 2);
+  ctx.restore();
+}
+
+function drawNetwork(t, a){
+  labelRects = [];
+  if (a <= .01) return;
+  const P = Object.fromEntries(NODES.map(n => [n.id, screen(n)])), small = W < 600;
+  ctx.save(); ctx.globalAlpha = a; ctx.lineWidth = 1;
+  const nb = hover ? new Set(LINKS.filter(l => l.includes(hover.id)).flat()) : null;
+  LINKS.forEach(([f, to], i) => {
+    const A = P[f], B = P[to], lit = hover && (hover.id === f || hover.id === to);
+    const line = () => { ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke(); };
+    if (lit) {
+      ctx.setLineDash([]);
+      if (FX.halo) { ctx.lineWidth = 9; ctx.strokeStyle = HLA(.1); line(); ctx.lineWidth = 4.5; ctx.strokeStyle = HLA(.22); line(); ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(255,120,120,.85)'; line(); }
+      else { ctx.lineWidth = 2; ctx.strokeStyle = HLA(FX.a); ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur; line(); }
+    } else {
+      const dim = hover ? .3 : 1, glow = !perf && LINK !== 'bright';
+      if (LINK === 'glow') { ctx.setLineDash([]); ctx.lineWidth = 1; ctx.strokeStyle = `rgba(143,211,255,${.45 * dim})`; }
+      else if (LINK === 'glowdash') { ctx.setLineDash([5, 5]); ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(160,220,255,${.6 * dim})`; }
+      else { ctx.setLineDash([4, 6]); ctx.lineWidth = 1.3; ctx.strokeStyle = `rgba(160,220,255,${.6 * dim})`; }
+      if (glow) { ctx.shadowColor = 'rgba(143,211,255,.9)'; ctx.shadowBlur = LINK === 'glow' ? 6 : 8; }
+      line();
+    }
+    ctx.shadowBlur = 0;
+    if (!perf) {
+      const k = (t * (lit ? .35 : .18) + i * .37) % 1, u = i % 2 ? 1 - k : k, pr = lit ? 3 : LINK === 'glowdash' ? 2.4 : 2;
+      ctx.fillStyle = lit ? '#ff9c9c' : '#d4f0ff'; ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * u, A.y + (B.y - A.y) * u, pr, 0, 7); ctx.fill();
+    }
+  });
+  ctx.setLineDash([]); ctx.lineWidth = 1;
+  // First lay out each label card beside its star, then nudge cards apart if any overlap.
+  const LB = NODES.map(n => {
+    const p = P[n.id], tx = X(n.id), sub = false;
+    const f1 = `600 ${small ? 13 : 14}px system-ui,sans-serif`, f2 = '12px system-ui,sans-serif';
+    ctx.font = f1; let bw = ctx.measureText(tx.l).width;
+    if (sub) { ctx.font = f2; bw = Math.max(bw, ctx.measureText(tx.n).width); }
+    return {n, p, tx, sub, f1, f2, x: p.x + 7, y: p.y - 17, w: bw + 14, h: sub ? 39 : 24};
+  });
+  const tg = LB.map(() => 0);
+  for (let it = 0; it < 8; it++) for (let i = 0; i < LB.length; i++) for (let j = i + 1; j < LB.length; j++) {
+    const A = LB[i], B = LB[j], ay = A.y + tg[i], by = B.y + tg[j];
+    if (A.x < B.x + B.w + 3 && B.x < A.x + A.w + 3 && ay < by + B.h + 3 && by < ay + A.h + 3) {
+      const push = (Math.min(ay + A.h, by + B.h) - Math.max(ay, by) + 3) / 2;
+      if (ay <= by) { tg[i] -= push; tg[j] += push; } else { tg[i] += push; tg[j] -= push; }
+    }
+  }
+  LB.forEach((L, i) => {
+    const {n, p, tx} = L, on = hover === n, near = nb && nb.has(n.id), R = on ? 22 : near ? 18 : 15;
+    const cur = galOff[n.id] || 0; galOff[n.id] = cur + (tg[i] - cur) * (perf ? 1 : .2);
+    const y = L.y + galOff[n.id];
+    ctx.globalAlpha = a * (nb && !near ? .4 : 1);
+    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
+    g.addColorStop(0, n.c); g.addColorStop(.25, n.c + '88'); g.addColorStop(1, n.c + '00');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = on || near ? HLA(FX.a) : 'rgba(233,237,255,.45)'; ctx.lineWidth = on || near ? 1.8 : 1;
+    if (on || near) { ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur * .7; }
+    ctx.beginPath(); ctx.arc(p.x, p.y, on ? 11 : 8, 0, 7); ctx.stroke(); ctx.lineWidth = 1; ctx.shadowBlur = 0;
+    if (Math.abs(galOff[n.id]) > 5) {
+      ctx.strokeStyle = on || near ? HLA(.55) : 'rgba(233,237,255,.35)';
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(L.x, Math.max(y + 4, Math.min(y + L.h - 4, p.y))); ctx.stroke();
+    }
+    card(ctx, L.x, y, L.w, L.h, !!(on || near));
+    labelRects.push({n, x: L.x, y, w: L.w, h: L.h});
+    ctx.fillStyle = '#e9edff'; ctx.font = L.f1; ctx.fillText(tx.l, L.x + 7, y + 16);
+    if (L.sub) { ctx.fillStyle = '#9aa3c7'; ctx.font = L.f2; ctx.fillText(tx.n, L.x + 7, y + 31); }
+  });
+  ctx.restore();
+}
+
+// ---- Supermassive black hole (galactic centre, shown when zoomed in) ----
+// A small plasma simulation: hundreds of glowing streaks orbit with Keplerian speed (faster near the hole),
+// trail into spirals, fall inwards and respawn at random. Drawn at low resolution offscreen and scaled up,
+// which gives the soft, smeared look of a simulated black hole image.
+const bh = {cv: document.createElement('canvas'), parts: null, last: 0, n: 0};
+function bhSpawn(p, S, outer){
+  const Rh = S * .14, R = S * .4, r0 = Rh * 1.3;
+  p.r = outer ? R * (.8 + Math.random() * .2) : r0 + Math.pow(Math.random(), .7) * (R - r0);
+  p.a = Math.random() * Math.PI * 2; p.len = .5 + Math.random() * 1.9; p.w = 1 + Math.random() * Math.random() * S * .04;
+  p.b = .35 + Math.random() * .65; p.k = -.05 + Math.random() * .25; p.v = .8 + Math.random() * .5; p.h = (Math.random() - .5) * .2;
+  p.big = Math.random() < .16;
+  if (p.big) { p.w = S * (.035 + Math.random() * .06); p.b *= .45; p.len = 1 + Math.random() * 2; }
+  return p;
+}
+function bhSim(dt){
+  const S = perf ? 240 : 360, N = perf ? 120 : 340, g = bh.cv.getContext('2d');
+  if (bh.cv.width !== S || bh.n !== N) { bh.cv.width = bh.cv.height = S; bh.n = N; bh.parts = Array.from({length: N}, () => bhSpawn({}, S, false)); }
+  const c = S / 2, Rh = S * .14, tb = 2.45; // tb: direction of the Doppler-brightened side (lower left)
+  if (dt > 0) for (const p of bh.parts) {
+    p.a += dt * p.v * 1.15 * Math.pow(Rh * 2 / p.r, 1.5);
+    p.r -= dt * S * .006 * (Rh * 2.4 / p.r);
+    if (p.r < Rh * 1.12) bhSpawn(p, S, true);
+  }
+  g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, S, S);
+  const base = g.createRadialGradient(c, c, Rh, c, c, S * .5);
+  base.addColorStop(0, 'rgba(255,120,30,.35)'); base.addColorStop(.5, 'rgba(170,40,5,.18)'); base.addColorStop(1, 'rgba(80,10,0,0)');
+  g.fillStyle = base; g.fillRect(0, 0, S, S);
+  g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
+  const sub = perf ? 8 : 14;
+  const at = (p, f) => { const th = p.a - p.len * f, rr = p.r * Math.exp(p.k * p.len * f); return {th, rr, x: c + Math.cos(th) * rr, y: c + Math.sin(th) * rr * .9}; };
+  const col = (p, q, fade) => {
+    const dop = Math.pow((1 + Math.cos(q.th - tb)) / 2, 2), fall = Math.min(1, Math.pow(Rh * 2.2 / q.rr, .8));
+    const edge = Math.max(0, Math.min(1, (S * .48 - q.rr) / (S * .1)));
+    const v = p.b * (.18 + .82 * dop) * fall + p.h, al = Math.max(0, v) * .5 * edge * fade;
+    return v > .62 ? `rgba(255,236,170,${al})` : v > .34 ? `rgba(255,150,40,${al})` : `rgba(205,55,10,${al})`;
+  };
+  // each streak is one smooth stroke whose colour and opacity fade from its bright head to its tail
+  for (const p of bh.parts) {
+    const h = at(p, 0), m = at(p, .5), e = at(p, 1);
+    const gr = g.createLinearGradient(h.x, h.y, e.x, e.y);
+    gr.addColorStop(0, col(p, h, 1)); gr.addColorStop(.5, col(p, m, .55)); gr.addColorStop(1, col(p, e, 0));
+    g.strokeStyle = gr; g.lineWidth = p.w;
+    g.beginPath();
+    for (let k = 0; k <= sub; k++) { const q = k ? at(p, k / sub) : h; k ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }
+    g.stroke();
+  }
+  // photon rings: one continuous stroke each, brightest on the Doppler side
+  for (const [rr, lw, k0] of [[1.07, .008, .95], [1.2, .005, .45]]) {
+    let st = `rgba(255,228,170,${k0 * .6})`;
+    if (g.createConicGradient) {
+      st = g.createConicGradient(0, c, c);
+      for (let s = 0; s <= 12; s++) { const a = s / 12 * Math.PI * 2, dop = Math.pow((1 + Math.cos(a - tb)) / 2, 1.5); st.addColorStop(s / 12, `rgba(255,228,170,${k0 * (.2 + .8 * dop)})`); }
+    }
+    g.strokeStyle = st; g.lineWidth = S * lw;
+    g.beginPath(); g.ellipse(c, c, Rh * rr, Rh * rr * .95, 0, 0, Math.PI * 2); g.stroke();
+  }
+  // event horizon shadow, slightly off-centre like the real images
+  g.globalCompositeOperation = 'source-over';
+  const sx = c + S * .015, sy = c - S * .01, sh = g.createRadialGradient(sx, sy, 0, sx, sy, Rh * 1.02);
+  sh.addColorStop(0, 'rgba(0,0,0,1)'); sh.addColorStop(.82, 'rgba(0,0,0,1)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = sh; g.beginPath(); g.arc(sx, sy, Rh * 1.02, 0, 7); g.fill();
+}
+function drawBH(c, D, t){
+  const dt = bh.last && !perf ? Math.min(.05, Math.max(0, t - bh.last)) : 0; bh.last = t;
+  bhSim(dt);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bh.cv, c.x - D / 2, c.y - D / 2, D, D);
+}
+
+// ---- Stars and planets of each star system ----
+const STAR = 'plasma';    // star style: 'photo' | 'plasma' | 'scifi'
+const PLANET = 'real';   // planet style: 'real' | 'flat' | 'holo'
+// Each system's star has its own spectral class, so no two look alike.
+const SPECTRAL = {resume:{c:[255,214,140],cls:'G2V',spots:2}, projects:{c:[165,195,255],cls:'B5V',spots:0}, skills:{c:[255,165,95],cls:'K3V',spots:3},
+  certs:{c:[238,242,255],cls:'A0V',spots:0}, contact:{c:[255,115,85],cls:'M4V',spots:4}};
+const rgb = (c, k = 1, a = 1) => `rgba(${c.map(v => Math.min(255, Math.round(v * k))).join(',')},${a})`;
+const TEX = new Map();
+function cached(key, w, h, draw){
+  let c = TEX.get(key);
+  if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); TEX.set(key, c); if (TEX.size > 90) TEX.delete(TEX.keys().next().value); }
+  return c;
+}
+const hashStr = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+
+function starTex(id, sp, Rs){
+  const S = Math.max(32, Math.ceil(Rs * 4));
+  return cached(`star|${id}|${S}|${perf}`, S, S, (g) => {
+    const r = S / 2, rnd = rng(hashStr(id)), gr = g.createRadialGradient(r, r, 0, r, r, r);
+    gr.addColorStop(0, 'rgba(255,255,248,1)'); gr.addColorStop(.35, rgb(sp.c, 1.05)); gr.addColorStop(.82, rgb(sp.c, .78)); gr.addColorStop(1, rgb(sp.c, .5));
+    g.fillStyle = gr; g.beginPath(); g.arc(r, r, r, 0, 7); g.fill();
+    const n = Math.min(perf ? 900 : 3200, S * S / 30);
+    for (let i = 0; i < n; i++) {
+      const a = rnd() * 7, d = Math.sqrt(rnd()) * r * .98, rad = (.5 + rnd() * 1.3) * S / 150;
+      g.fillStyle = rnd() < .5 ? 'rgba(255,255,235,.11)' : 'rgba(70,25,0,.10)';
+      g.beginPath(); g.arc(r + Math.cos(a) * d, r + Math.sin(a) * d, rad, 0, 7); g.fill();
+    }
+    for (let k = 0; k < sp.spots; k++) {
+      const a = rnd() * 7, d = rnd() * r * .55, x = r + Math.cos(a) * d, y = r + Math.sin(a) * d, rad = S * (.02 + rnd() * .025);
+      const sg = g.createRadialGradient(x, y, 0, x, y, rad * 1.8);
+      sg.addColorStop(0, 'rgba(35,10,0,.8)'); sg.addColorStop(.45, 'rgba(70,25,5,.5)'); sg.addColorStop(1, 'rgba(70,25,5,0)');
+      g.fillStyle = sg; g.beginPath(); g.arc(x, y, rad * 1.8, 0, 7); g.fill();
+    }
+  });
+}
+function drawStar(id, c, Rs, Rb, t){
+  const sp = SPECTRAL[id] || {c: [255, 230, 190], cls: 'G', spots: 1}, rnd = rng(hashStr(id) + 7);
+  if (STAR === 'scifi') {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const halo = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, Rs * 3);
+    halo.addColorStop(0, rgb(sp.c, 1, .55)); halo.addColorStop(1, rgb(sp.c, 1, 0));
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(c.x, c.y, Rs * 3, 0, 7); ctx.fill();
+    const spike = (ang, len, w, al) => {
+      const dx = Math.cos(ang), dy = Math.sin(ang), g = ctx.createLinearGradient(c.x - dx * len, c.y - dy * len, c.x + dx * len, c.y + dy * len);
+      g.addColorStop(0, rgb(sp.c, 1, 0)); g.addColorStop(.5, `rgba(255,255,255,${al})`); g.addColorStop(1, rgb(sp.c, 1, 0));
+      ctx.strokeStyle = g; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(c.x - dx * len, c.y - dy * len); ctx.lineTo(c.x + dx * len, c.y + dy * len); ctx.stroke();
+    };
+    for (let k = 0; k < 3; k++) spike(Math.PI / 6 + k * Math.PI / 3, Rs * 4.6, Math.max(1.2, Rs * .05), .75);
+    spike(Math.PI / 2, Rs * 2.4, Math.max(1, Rs * .035), .45);
+    spike(0, Rs * 6.5, Math.max(1, Rs * .03), .35);
+    const core = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, Rs * .95);
+    core.addColorStop(0, 'rgba(255,255,255,1)'); core.addColorStop(.4, rgb(sp.c, 1.1, .95)); core.addColorStop(1, rgb(sp.c, 1, 0));
+    ctx.fillStyle = core; ctx.beginPath(); ctx.arc(c.x, c.y, Rs * .95, 0, 7); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = rgb(sp.c, 1, .28); ctx.lineWidth = 1;
+    for (const k of [1.45, 2.05]) { ctx.beginPath(); ctx.arc(c.x, c.y, Rs * k, 0, 7); ctx.stroke(); }
+    ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(perf ? 0 : t * .15);
+    ctx.setLineDash([2, 9]); ctx.strokeStyle = rgb(sp.c, 1, .55); ctx.beginPath(); ctx.arc(0, 0, Rs * 2.55, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; ctx.beginPath(); ctx.moveTo(Math.cos(a) * Rs * 2.4, Math.sin(a) * Rs * 2.4); ctx.lineTo(Math.cos(a) * Rs * 2.75, Math.sin(a) * Rs * 2.75); ctx.stroke(); }
+    ctx.restore();
+    ctx.fillStyle = rgb(sp.c, 1, .85); ctx.font = '600 11px system-ui,sans-serif'; ctx.fillText(sp.cls, c.x + Rs * 1.9, c.y - Rs * 1.9);
+    return;
+  }
+  // photo and plasma: a granulated photosphere with limb darkening, a glowing corona and soft streamers
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const cor = ctx.createRadialGradient(c.x, c.y, Rs * .7, c.x, c.y, Rs * 3.4);
+  cor.addColorStop(0, rgb(sp.c, 1, .5)); cor.addColorStop(.35, rgb(sp.c, 1, .14)); cor.addColorStop(1, rgb(sp.c, 1, 0));
+  ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(c.x, c.y, Rs * 3.4, 0, 7); ctx.fill();
+  for (let j = 0; j < 9; j++) {
+    const a = j * 2 * Math.PI / 9 + rnd() * .5 + (perf ? 0 : t * .01), len = Rs * (1.8 + rnd() * 1.6), w = .07 + rnd() * .08;
+    const g = ctx.createRadialGradient(c.x, c.y, Rs * .9, c.x, c.y, len);
+    g.addColorStop(0, rgb(sp.c, 1, .16)); g.addColorStop(1, rgb(sp.c, 1, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(c.x + Math.cos(a - w) * Rs * .9, c.y + Math.sin(a - w) * Rs * .9);
+    ctx.lineTo(c.x + Math.cos(a) * len, c.y + Math.sin(a) * len); ctx.lineTo(c.x + Math.cos(a + w) * Rs * .9, c.y + Math.sin(a + w) * Rs * .9); ctx.fill();
+  }
+  ctx.restore();
+  const tex = starTex(id, sp, Rb);
+  ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, Rs, 0, 7); ctx.clip();
+  ctx.translate(c.x, c.y); ctx.rotate(perf ? 0 : t * .03); ctx.drawImage(tex, -Rs, -Rs, Rs * 2, Rs * 2);
+  if (STAR === 'plasma') { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= .3; ctx.rotate(perf ? 0 : -t * .08); ctx.drawImage(tex, -Rs * 1.05, -Rs * 1.05, Rs * 2.1, Rs * 2.1); }
+  ctx.restore();
+  if (STAR === 'plasma') {
+    // prominences: glowing loops that rise from the edge, arc out and fade, each time somewhere new
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (let j = 0; j < 4; j++) {
+      const ph = (perf ? .5 : t * .11) + j * .27, cyc = Math.floor(ph), f = ph - cyc, life = Math.sin(f * Math.PI);
+      const pr = rng(hashStr(id) + cyc * 13 + j), a0 = pr() * 7, span = .18 + pr() * .3, hgt = Rs * (.25 + pr() * .45) * (.4 + .6 * life);
+      const x0 = c.x + Math.cos(a0) * Rs, y0 = c.y + Math.sin(a0) * Rs, x1 = c.x + Math.cos(a0 + span) * Rs, y1 = c.y + Math.sin(a0 + span) * Rs;
+      const am = a0 + span / 2, cx = c.x + Math.cos(am) * (Rs + hgt * 2), cy = c.y + Math.sin(am) * (Rs + hgt * 2);
+      for (const [lw, al] of [[Rs * .14, .12], [Rs * .06, .35], [Rs * .025, .8]]) {
+        ctx.strokeStyle = rgb(sp.c, 1.15, al * life); ctx.lineWidth = Math.max(1, lw);
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(c.x, c.y, Rs, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+}
+
+// Planets: every planet on the site gets its own type and colour scheme, chosen once from its position in the galaxy.
+const PTYPES = ['gas', 'rocky', 'ocean', 'ice', 'lava', 'desert', 'toxic', 'giant'];
+const PPAL = {
+  gas: [['#d9b38c','#a8744f','#f2dcc0'],['#c9a0dc','#7d5a9e','#ecdaf5'],['#e6c27a','#b07b3a','#f7e7c2']],
+  rocky: [['#8a7f76','#5b524b','#b3a89e'],['#a0614a','#6e3a2b','#c98f78'],['#7d8590','#4a5059','#aab2bc']],
+  ocean: [['#1f5fa8','#2e8b57','#ffffff'],['#1b4f72','#8a7a4a','#ffffff'],['#227a8f','#3f6b3a','#ffffff']],
+  ice: [['#dff3ff','#9cc9e8','#ffffff'],['#e8f0ff','#a9b8e8','#ffffff'],['#e0fff7','#8fd6c6','#ffffff']],
+  lava: [['#2a1410','#ff7a1a','#ffd27a'],['#1e1618','#ff4d2e','#ffb36b'],['#22120e','#ffa31a','#fff0a0']],
+  desert: [['#d8b07a','#a87b48','#f0d6a8'],['#c98a5e','#8f5636','#e8b48c'],['#d9c08c','#9a8552','#f2e4bc']],
+  toxic: [['#b8c95a','#7f8f2e','#e2ee9c'],['#8fc96a','#4f8f3a','#cdeeb0'],['#c9b85a','#8f7a2e','#eee29c']],
+  giant: [['#7fb0d8','#3f6f9e','#cfe6f5'],['#e0a070','#a0603a','#f5d0b0'],['#a8a0e0','#605aa0','#dcd8f5']]
+};
+const PSIZE = {gas: 13, giant: 12, toxic: 10, ocean: 9, ice: 9, lava: 8, desert: 8, rocky: 7};
+const PSPEC = {};
+(() => { let k = 0; for (const n of NODES) { if (!n.r) continue; const cnt = Math.max(TXT.en[n.id].p.length, TXT.pt[n.id].p.length);
+  PSPEC[n.id] = Array.from({length: cnt}, () => { const type = PTYPES[k % 8], v = Math.floor(k / 8) % 3, sp = {k, type, pal: PPAL[type][v],
+    rings: type === 'giant' || (type === 'gas' && v !== 1) || (type === 'ice' && v === 2), moon: ['rocky', 'ocean', 'desert'].includes(type) || type === 'lava' && v === 1,
+    tilt: -.35 + ((k * 37) % 10) / 14, spin: .25 + ((k * 53) % 10) / 20}; k++; return sp; }); } })();
+
+function planetTex(sp, pr, flat){
+  const D = Math.max(16, Math.ceil(pr * 4)), W2 = D * 2;
+  return cached(`pl|${sp.k}|${D}|${flat ? 1 : 0}|${perf}`, W2, D, (g) => {
+    const rnd = rng(1000 + sp.k * 7919), [c0, c1, c2] = sp.pal;
+    const blob = (x, y, rx, ry, col, al) => { g.globalAlpha = al; g.fillStyle = col; for (const o of [-D, 0, D, 2 * D]) { g.beginPath(); g.ellipse(x + o, y, rx, ry, 0, 0, 7); g.fill(); } g.globalAlpha = 1; };
+    const wave = (y0, amp, cyc, ph, col, al, lw) => { g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
+      for (let x = 0; x <= W2; x += D / 40) { const y = y0 + amp * Math.sin(2 * Math.PI * cyc * x / D + ph); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.globalAlpha = 1; };
+    g.fillStyle = c0; g.fillRect(0, 0, W2, D);
+    const T = sp.type;
+    if (T === 'gas' || T === 'toxic' || T === 'giant') {
+      let y = 0; const cols = [c0, c1, c2];
+      while (y < D) { const h = D * ((T === 'giant' ? .1 : .035) + rnd() * (T === 'giant' ? .15 : .09)); g.fillStyle = cols[Math.floor(rnd() * 3)]; g.globalAlpha = flat ? 1 : .55 + rnd() * .45; g.fillRect(0, y, W2, h + 1); y += h; }
+      g.globalAlpha = 1;
+      if (!flat) for (let i = 0; i < (T === 'giant' ? 10 : 40); i++) wave(rnd() * D, D * .015 + rnd() * D * .03, 1 + Math.floor(rnd() * 3), rnd() * 7, cols[Math.floor(rnd() * 3)], .3, D * .012);
+      if (T === 'gas') { const x = rnd() * D, y2 = D * (.55 + rnd() * .2); blob(x, y2, D * .13, D * .065, c1, flat ? 1 : .85); if (!flat) blob(x, y2, D * .09, D * .04, c2, .55); }
+      if (T === 'toxic' && !flat) { g.fillStyle = c2; g.globalAlpha = .18; g.fillRect(0, 0, W2, D); g.globalAlpha = 1; }
+    } else if (T === 'rocky' || T === 'desert') {
+      if (!flat) for (let i = 0; i < 50; i++) blob(rnd() * D, rnd() * D, D * (.04 + rnd() * .14), D * (.03 + rnd() * .1), rnd() < .5 ? c1 : c2, .25);
+      if (T === 'desert') for (let i = 0; i < (flat ? 4 : 14); i++) wave(rnd() * D, D * .02, 2 + Math.floor(rnd() * 3), rnd() * 7, c1, flat ? 1 : .4, D * (flat ? .05 : .02));
+      const nc = T === 'rocky' ? (flat ? 8 : 30) : (flat ? 3 : 8);
+      for (let i = 0; i < nc; i++) { const x = rnd() * D, y = D * (.1 + rnd() * .8), r = D * (.02 + rnd() * .05); blob(x, y, r, r, c1, flat ? 1 : .65); if (!flat) blob(x - r * .25, y - r * .25, r * .55, r * .55, c2, .35); }
+      if (T === 'desert') { g.fillStyle = c2; g.fillRect(0, 0, W2, D * .06); }
+    } else if (T === 'ocean') {
+      for (let i = 0; i < 7; i++) { const cx = rnd() * D, cy = D * (.2 + rnd() * .6); for (let j = 0; j < (flat ? 3 : 9); j++) blob(cx + (rnd() - .5) * D * .25, cy + (rnd() - .5) * D * .2, D * (.04 + rnd() * .07), D * (.03 + rnd() * .05), c1, flat ? 1 : .9); }
+      if (!flat) for (let i = 0; i < 40; i++) blob(rnd() * D, rnd() * D, D * (.04 + rnd() * .08), D * (.012 + rnd() * .02), '#ffffff', .45);
+      g.fillStyle = '#ffffff'; g.globalAlpha = .85; g.fillRect(0, 0, W2, D * .07); g.fillRect(0, D * .93, W2, D * .07); g.globalAlpha = 1;
+    } else if (T === 'ice') {
+      for (let i = 0; i < (flat ? 4 : 30); i++) blob(rnd() * D, rnd() * D, D * (.05 + rnd() * .12), D * (.03 + rnd() * .06), c1, flat ? 1 : .22);
+      if (!flat) for (let i = 0; i < 26; i++) { g.strokeStyle = c1; g.globalAlpha = .5; g.lineWidth = D * .006; g.beginPath(); let x = rnd() * D, y = rnd() * D; g.moveTo(x, y);
+        for (let k = 0; k < 6; k++) { x += (rnd() - .5) * D * .15; y += (rnd() - .5) * D * .1; g.lineTo(x, y); } g.stroke(); g.globalAlpha = 1; }
+    } else if (T === 'lava') {
+      g.lineCap = 'round';
+      for (let i = 0; i < (flat ? 8 : 28); i++) { let x = rnd() * D, y = rnd() * D; const pts = [[x, y]]; for (let k = 0; k < 8; k++) { x += (rnd() - .5) * D * .14; y += (rnd() - .5) * D * .12; pts.push([x, y]); }
+        for (const o of [0, D]) for (const [lw, col, al] of (flat ? [[D * .03, c1, 1]] : [[D * .04, c1, .35], [D * .014, c2, .95]])) { g.strokeStyle = col; g.globalAlpha = al; g.lineWidth = lw; g.beginPath(); pts.forEach(([px, py], q) => q ? g.lineTo(px + o, py) : g.moveTo(px + o, py)); g.stroke(); }
+        g.globalAlpha = 1; }
+    }
+  });
+}
+function drawRing(sp, x, y, pr, back){
+  ctx.save(); ctx.translate(x, y); ctx.rotate(sp.tilt);
+  const a0 = back ? Math.PI : 0, a1 = back ? 2 * Math.PI : Math.PI;
+  if (PLANET === 'holo') { ctx.setLineDash([3, 4]); ctx.strokeStyle = sp.pal[2]; ctx.globalAlpha *= .7; ctx.beginPath(); ctx.ellipse(0, 0, pr * 2, pr * .5, 0, a0, a1); ctx.stroke(); ctx.setLineDash([]); }
+  else if (PLANET === 'flat') { ctx.strokeStyle = sp.pal[2]; ctx.lineWidth = Math.max(1.5, pr * .22); ctx.beginPath(); ctx.ellipse(0, 0, pr * 1.9, pr * .48, 0, a0, a1); ctx.stroke(); }
+  else for (const [k, lw, al] of [[1.55, .16, .35], [1.8, .22, .55], [2.1, .14, .3]]) {
+    ctx.strokeStyle = sp.pal[2]; ctx.globalAlpha = al * (back ? .75 : 1); ctx.lineWidth = Math.max(1, pr * lw);
+    ctx.beginPath(); ctx.ellipse(0, 0, pr * k, pr * k * .26, 0, a0, a1); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawPlanet(sp, x, y, pr, prb, L, t){
+  const moonA = t * .9 + sp.k, mx = x + Math.cos(moonA) * pr * 2.1, my = y + Math.sin(moonA) * pr * .7, mr = Math.max(1.5, pr * .22);
+  const moon = () => { ctx.fillStyle = PLANET === 'holo' ? 'rgba(0,0,0,0)' : '#b9b9c2'; ctx.strokeStyle = sp.pal[2];
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); PLANET === 'holo' ? ctx.stroke() : ctx.fill(); };
+  if (sp.moon && Math.sin(moonA) < 0) moon();
+  if (sp.rings) drawRing(sp, x, y, pr, true);
+  if (PLANET === 'holo') {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = sp.pal[2]; ctx.lineWidth = 1;
+    const gl = ctx.createRadialGradient(x, y, 0, x, y, pr * 1.6); gl.addColorStop(0, sp.pal[0] + '33'); gl.addColorStop(1, sp.pal[0] + '00');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, pr * 1.6, 0, 7); ctx.fill();
+    ctx.globalAlpha *= .9; ctx.beginPath(); ctx.arc(x, y, pr, 0, 7); ctx.stroke();
+    ctx.globalAlpha *= .6;
+    for (const lat of [-.55, 0, .55]) { const ry = Math.cos(lat) * pr; ctx.beginPath(); ctx.ellipse(x, y + Math.sin(lat) * pr, ry, ry * .22, 0, 0, 7); ctx.stroke(); }
+    for (let j = 0; j < 4; j++) { const ph = (perf ? 0 : t * sp.spin) + j * Math.PI / 4, rx = Math.abs(Math.cos(ph)) * pr; ctx.beginPath(); ctx.ellipse(x, y, Math.max(.5, rx), pr, 0, 0, 7); ctx.stroke(); }
+    ctx.restore();
+  } else {
+    const flat = PLANET === 'flat', tex = planetTex(sp, prb, flat), off = perf ? 0 : ((t * sp.spin * .12) % 1) * 2 * pr;
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, pr, 0, 7); ctx.clip();
+    ctx.drawImage(tex, x - pr - off, y - pr, pr * 4, pr * 2);
+    if (flat) {
+      ctx.fillStyle = 'rgba(8,12,34,.55)'; ctx.beginPath(); ctx.arc(x - L.x * pr * 1.25, y - L.y * pr * 1.25, pr * 1.3, 0, 7); ctx.fill();
+    } else {
+      const sh = ctx.createRadialGradient(x + L.x * pr * .55, y + L.y * pr * .55, 0, x, y, pr * 1.3);
+      sh.addColorStop(0, 'rgba(255,255,255,.14)'); sh.addColorStop(.45, 'rgba(0,0,0,0)'); sh.addColorStop(.8, 'rgba(0,0,0,.62)'); sh.addColorStop(1, 'rgba(0,0,0,.9)');
+      ctx.fillStyle = sh; ctx.fillRect(x - pr, y - pr, pr * 2, pr * 2);
+      if (sp.type === 'lava') { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= .45; ctx.drawImage(tex, x - pr - off, y - pr, pr * 4, pr * 2); }
+    }
+    ctx.restore();
+    if (flat) { ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, pr, 0, 7); ctx.stroke(); ctx.lineWidth = 1; }
+    else if (['ocean', 'gas', 'toxic', 'ice', 'giant'].includes(sp.type)) {
+      ctx.save(); ctx.strokeStyle = sp.type === 'ocean' ? 'rgba(140,200,255,.55)' : sp.pal[2]; ctx.globalAlpha *= .4; ctx.lineWidth = Math.max(1, pr * .14);
+      ctx.beginPath(); ctx.arc(x, y, pr, Math.atan2(L.y, L.x) - 1.3, Math.atan2(L.y, L.x) + 1.3); ctx.stroke(); ctx.restore();
+    }
+  }
+  if (sp.rings) drawRing(sp, x, y, pr, false);
+  if (sp.moon && Math.sin(moonA) >= 0) moon();
+}
+
+function drawSystem(t, a){
+  if (a <= 0 || !active) return;
+  const bh = !active.r, small = W < 600, c = {x: cam.ox + wx, y: cam.oy}, R0 = ws * Math.min(W, H) * (W > 900 ? .07 : small ? .09 : .075);
+  ctx.save(); ctx.globalAlpha = a * wa;
+  if (bh) drawBH(c, ws * (W > 900 ? Math.min(W - 520, H * .82) : Math.min(W * .92, H * .34)), t);
+  else drawStar(active.id, c, R0 * .62, R0 / ws * .62, t);
+  const pls = X(active.id).p, base = 1.9, step = .95;
+  const pts = pls.map((pl, i) => {
+    const rx = R0 * (base + i * step) * (small ? .85 : 1), ry = rx * .42;
+    const ang = i * 2 * Math.PI / pls.length - .9 + (perf ? 0 : t * .35 / (i + 1));
+    const sp = (PSPEC[active.id] || [])[i], prb = sp ? PSIZE[sp.type] * (small ? .8 : 1) : 6;
+    return {i, rx, ry, sp, prb, x: c.x + Math.cos(ang) * rx, y: c.y + Math.sin(ang) * ry, pr: prb * ws, name: pl[0]};
+  });
+  for (const p of pts) {
+    const on = p.i === phov;
+    ctx.strokeStyle = on ? HLA(.5) : 'rgba(143,211,255,.25)'; ctx.lineWidth = on ? 1.4 : 1;
+    if (on) { ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur * .6; }
+    ctx.beginPath(); ctx.ellipse(c.x, c.y, p.rx, p.ry, 0, 0, 7); ctx.stroke(); ctx.shadowBlur = 0;
+  }
+  ctx.lineWidth = 1;
+  for (const p of pts) {
+    const dx = c.x - p.x, dy = c.y - p.y, dl = Math.hypot(dx, dy) || 1;
+    if (p.sp) drawPlanet(p.sp, p.x, p.y, p.pr, p.prb, {x: dx / dl, y: dy / dl}, t);
+    if (p.i === phov) { ctx.strokeStyle = HLA(FX.a); ctx.lineWidth = 1.8; ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur * .7; ctx.beginPath(); ctx.arc(p.x, p.y, p.pr + 6, 0, 7); ctx.stroke(); ctx.lineWidth = 1; ctx.shadowBlur = 0; }
+  }
+  // Labels: default spot beside (or under, on phones) each planet, then nudged apart whenever two would overlap.
+  ctx.font = '13px system-ui,sans-serif';
+  const L = pts.map(p => {
+    const tw = ctx.measureText(p.name).width;
+    const tx0 = small ? Math.max(12, Math.min(W - 12 - tw, p.x - tw / 2)) : (p.x + p.pr + 12 + tw > W - 8 ? p.x - p.pr - 12 - tw : p.x + p.pr + 12);
+    const ty0 = small ? p.y + p.pr + 19 : p.y + 4;
+    return {p, x: tx0 - 7, y: ty0 - 15, w: tw + 14, h: 22};
+  });
+  const tgt = L.map(() => 0);
+  for (let it = 0; it < 8; it++) for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+    const A = L[i], B = L[j], ay = A.y + tgt[i], by = B.y + tgt[j];
+    if (A.x < B.x + B.w + 4 && B.x < A.x + A.w + 4 && ay < by + B.h + 4 && by < ay + A.h + 4) {
+      const push = (Math.min(ay + A.h, by + B.h) - Math.max(ay, by) + 4) / 2;
+      if (ay <= by) { tgt[i] -= push; tgt[j] += push; } else { tgt[i] += push; tgt[j] -= push; }
+    }
+  }
+  planetXY = [];
+  L.forEach((l, i) => {
+    const cur = labOff[i] || 0; labOff[i] = cur + (tgt[i] - cur) * (perf ? 1 : .2);
+    const y = l.y + labOff[i], on = l.p.i === phov;
+    if (Math.abs(labOff[i]) > 5) {
+      ctx.strokeStyle = on ? HLA(.55) : 'rgba(233,237,255,.35)';
+      ctx.beginPath(); ctx.moveTo(l.p.x, l.p.y); ctx.lineTo(Math.max(l.x, Math.min(l.x + l.w, l.p.x)), Math.max(y, Math.min(y + l.h, l.p.y))); ctx.stroke();
+    }
+    card(ctx, l.x, y, l.w, l.h, on);
+    ctx.fillStyle = '#e9edff'; ctx.fillText(l.p.name, l.x + 7, y + 15);
+    planetXY.push({i: l.p.i, x: l.p.x, y: l.p.y, r: Math.max(20, l.p.pr + 8), lx: l.x, ly: y, lw: l.w, lh: l.h});
+  });
+  ctx.restore();
+}
+
+function render(){ if (!raf) raf = requestAnimationFrame(frame); }
+function ease(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
+
+function frame(now){
+  raf = 0; const f0 = performance.now();
+  if (inTs) { inLat = inLat * .7 + Math.max(0, now - inTs) * .3; inTs = 0; }
+  const t = now / 1000, dt = Math.min(.05, (now - (last || now)) / 1000); last = now; FX = hlFx(t);
+  if (dt > 0) fps = fps * .9 + .1 / dt;
+  if (anim) {
+    const k = Math.min(1, (now - anim.t0) / anim.dur), e = ease(k);
+    for (const key in cam) cam[key] = anim.a[key] + (anim.b[key] - anim.a[key]) * e;
+    if (k >= 1) { const done = anim.done; anim = null; done(); }
+  }
+  if (warp) {
+    const k = Math.min(1, (now - warp.t0) / warp.dur);
+    if (k < .5) { const e = ease(k * 2); wx = -e * W * .7; ws = 1 - .8 * e; wa = 1 - e; }
+    else {
+      if (!warp.sw) { warp.sw = 1; applyLang(warp.to); }
+      const e = ease((k - .5) * 2); wx = (1 - e) * W * .7; ws = .2 + .8 * e; wa = e;
+    }
+    warpV = Math.sin(k * Math.PI); sky.x -= warpV * dt * 1600;
+    if (k >= 1) { warp = null; wx = 0; ws = 1; wa = 1; warpV = 0; body.classList.remove('warping'); }
+  }
+  if (!dragging && !anim && view === 'galaxy' && (cam.px || cam.py)) {
+    const f = perf ? 0 : .86; cam.px *= f; cam.py *= f;
+    if (Math.abs(cam.px) + Math.abs(cam.py) < .4) cam.px = cam.py = 0;
+  }
+  if (!perf && view === 'galaxy' && !anim) rot += dt * .012;
+  const pe = perf ? 1 : .08; par.x += (par.tx - par.x) * pe; par.y += (par.ty - par.y) * pe;
+  ctx.clearRect(0, 0, W, H);
+  drawStars(t);
+  drawGalaxy(wa * Math.max(0, Math.min(1, 1 - (cam.z - 2.5) / 4)));
+  drawNetwork(t, wa * wa * Math.max(0, Math.min(1, 1 - (cam.z - 1.5) / 2)));
+  drawSystem(t, Math.max(0, Math.min(1, (cam.z - 5) / 4)));
+  if (!perf) moveMoon(t);
+  ftime = ftime * .9 + (performance.now() - f0) * .1;
+  if (now - lastStats > 450) { lastStats = now; stats(); }
+  const settling = Math.abs(par.tx - par.x) + Math.abs(par.ty - par.y) > .2 || cam.px || cam.py;
+  if ((!perf || anim || warp || settling) && !document.hidden) render();
+}
+
+function fly(to, dur, done){
+  if (perf || dur === 0) { Object.assign(cam, to); anim = null; done(); render(); return; }
+  anim = {a: {...cam}, b: to, t0: performance.now(), dur, done}; render();
+}
+
+function open(n, instant){
+  if (!n || warp) return;
+  active = n; hover = null; labOff = []; view = 'zoom'; body.classList.add('sys'); body.classList.remove('hovering');
+  fillPanel(n); markNav(n.id);
+  try { if (location.hash !== '#' + n.id) location.hash = n.id; } catch(e){}
+  const p = q(n), c = sysCenter();
+  fly({z: ZMAX, fx: p.x, fy: p.y, ox: c.x, oy: c.y, px: 0, py: 0}, instant ? 0 : 1400, () => {
+    view = 'system'; $('#panel').classList.add('open'); $('#pTitle').focus({preventScroll: true});
+  });
+}
+function close(){
+  if (view === 'galaxy') return;
+  view = 'zoom'; setPhov(-1); $('#panel').classList.remove('open'); body.classList.remove('sys', 'hovering'); markNav(null);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+  fly(home(), 1200, () => { view = 'galaxy'; active = null; });
+}
+
+function setPhov(i){
+  if (i === phov) return;
+  phov = i;
+  document.querySelectorAll('#planets > li').forEach((l, k) => l.classList.toggle('hl', k === i));
+  render();
+}
+function fillPanel(n){
+  const tx = X(n.id);
+  $('#pTitle').textContent = title(n.id);
+  const ly = Math.round(n.r * G().ly).toLocaleString(T().locale);
+  const co = $('#pCoords'); co.classList.toggle('who', !!tx.who);
+  if (tx.who) { const a = document.createElement('b'), b = document.createElement('span'); a.textContent = tx.who[0]; b.textContent = tx.who[1]; co.replaceChildren(a, b); }
+  else co.replaceChildren();
+  co.hidden = !tx.who;
+  $('#pIntro').textContent = tx.i; $('#pIntro').hidden = !!tx.bio;
+  const bio = $('#pBio'); bio.replaceChildren();
+  for (const [h, ps] of tx.bio || []) {
+    if (h) { const e = document.createElement('h3'); e.textContent = h; bio.append(e); }
+    for (const t of ps) { const e = document.createElement('p'); e.textContent = t; bio.append(e); }
+  }
+  const ul = $('#planets'); ul.replaceChildren(); phov = -1;
+  ul.hidden = !tx.p.length; const hint = tx.p.length && !tx.done; $('#pHint').textContent = hint ? T().next : ''; $('#pHint').hidden = !hint;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  tx.p.forEach(([h, p, x], k) => {
+    const li = el('li'); li.append(el('h3', null, h), el('p', null, p)); ul.append(li);
+    if (x) {
+      for (const en of x.entries || []) {
+        const box = el('div', 'entry'); box.append(el('h4', null, en.t));
+        if (en.st) box.append(el('p', 'st', en.st));
+        if (en.d) box.append(el('p', null, en.d));
+        if (en.b) { const bl = el('ul', 'bl'); for (const b of en.b) bl.append(el('li', null, b)); box.append(bl); }
+        if (en.tags) { const tg = el('div', 'tags'); for (const t of en.tags) tg.append(el('span', null, t)); box.append(tg); }
+        if (en.u && /^https:\/\/[^\s]+$/.test(en.u)) { const a = el('a', 'go sm', T().verify + ' \u2197'); a.href = en.u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.append(a); }
+        li.append(box);
+      }
+      if (x.email) contactEmail(li, x.email);
+      if (x.form) contactForm(li);
+      const href = x.link && /^https:\/\/[^\s]+$/.test(x.link.href) ? x.link.href : '';
+      if (href) { const a = el('a', 'go', x.link.label + ' \u2197'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.append(a); }
+      else if ((x.entries ? !x.entries.length : true) && x.empty) li.append(el('p', 'empty', x.empty));
+    }
+    li.addEventListener('pointerenter', () => setPhov(k));
+    li.addEventListener('pointerleave', () => setPhov(-1));
+  });
+}
+
+// ---- Contact: the page never transmits anything itself. The form only composes a mailto: link
+// for the visitor's own email app; inputs are length-limited, stripped of control characters and only ever set as text.
+const MAILRE = /^[^\s@<>()"',;:\\]+@[^\s@<>()"',;:\\]+\.[^\s@<>()"',;:\\]{2,}$/;
+const clean = (v, n) => String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, n).trim();
+function mk(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+async function copyText(txt, btn, okLabel, failLabel){
+  const orig = btn.textContent;
+  try { await navigator.clipboard.writeText(txt); btn.textContent = okLabel; } catch(e){ btn.textContent = failLabel; }
+  setTimeout(() => { btn.textContent = orig; }, 1800);
+}
+function contactEmail(li, addr){
+  if (!MAILRE.test(addr)) return;
+  const t = T(), row = mk('div', 'crow'), a = mk('a', 'go', t.write + ' ↗'), b = mk('button', 'go', t.copy);
+  li.append(mk('p', 'addr', addr));
+  a.href = 'mailto:' + addr; b.type = 'button';
+  b.addEventListener('click', () => copyText(addr, b, t.copied, t.copyFail));
+  row.append(a, b); li.append(row);
+}
+function contactForm(li){
+  const t = T(), to = 'lfpasqualetto@gmail.com', f = mk('form', 'cform');
+  f.noValidate = true; f.autocomplete = 'on';
+  const field = (id, label, el) => { const w = mk('div', 'fld'), l = mk('label', null, label); l.htmlFor = id; el.id = id; w.append(l, el); f.append(w); return el; };
+  const nm = field('cf-name', t.fName, mk('input')); nm.maxLength = 100; nm.required = true; nm.autocomplete = 'name';
+  const em = field('cf-email', t.fEmail, mk('input')); em.type = 'email'; em.maxLength = 254; em.required = true; em.autocomplete = 'email';
+  const ms = field('cf-msg', t.fMsg, mk('textarea')); ms.maxLength = 2000; ms.required = true; ms.rows = 5;
+  const err = mk('p', 'ferr'); err.hidden = true; err.setAttribute('role', 'alert');
+  const send = mk('button', 'go send', t.fSend); send.type = 'submit';
+  const out = mk('div', 'fout'); out.hidden = true; out.setAttribute('role', 'status');
+  f.append(err, send, mk('p', 'fnote', t.fNote), out);
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = clean(nm.value, 100), m = clean(em.value, 254), b = clean(ms.value, 2000);
+    if (!n || !b || !MAILRE.test(m)) { err.textContent = t.fErr; err.hidden = false; out.hidden = true; return; }
+    err.hidden = true;
+    const subject = `${t.fSubj} ${n}`, bodyTxt = `${b}\n\n— ${n} (${m})`;
+    const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyTxt)}`;
+    const open = mk('a', 'go', t.fOpen + ' ↗'), cp = mk('button', 'go', t.fCopy);
+    open.href = href; cp.type = 'button';
+    cp.addEventListener('click', () => copyText(`${subject}\n\n${bodyTxt}`, cp, t.copied, t.copyFail));
+    const row = mk('div', 'crow'); row.append(open, cp);
+    out.replaceChildren(mk('p', null, t.fReady), row); out.hidden = false;
+  });
+  li.append(f);
+}
+
+function markNav(id){ document.querySelectorAll('#nav .chip').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id))); }
+$('#nav').append(...NODES.map(n => {
+  const b = document.createElement('button'); b.className = 'chip'; b.dataset.id = n.id;
+  const hi = on => { if (view === 'galaxy' && !warp) { hover = on ? n : null; render(); } };
+  b.addEventListener('pointerenter', () => hi(true)); b.addEventListener('pointerleave', () => hi(false));
+  b.addEventListener('focus', () => hi(true)); b.addEventListener('blur', () => hi(false));
+  b.addEventListener('click', () => { if (warp) return; view === 'galaxy' ? open(n) : (active !== n && (close(), setTimeout(() => open(n), perf ? 0 : 1250))); });
+  return b;
+}));
+
+// Hit test: a star's label card counts as part of the star, so names are clickable too.
+function pick(x, y){
+  if (warp) return null;
+  for (let i = labelRects.length - 1; i >= 0; i--) {
+    const r = labelRects[i];
+    if (x >= r.x - 3 && x <= r.x + r.w + 3 && y >= r.y - 3 && y <= r.y + r.h + 3) return r.n;
+  }
+  let best = null, bd = 26;
+  for (const n of NODES) { const p = screen(n), d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = n; } }
+  return best;
+}
+function pickPlanet(x, y){
+  return planetXY.find(p => Math.hypot(p.x - x, p.y - y) < p.r || (x >= p.lx - 3 && x <= p.lx + p.lw + 3 && y >= p.ly - 3 && y <= p.ly + p.lh + 3));
+}
+
+const soft = (v, L) => L * Math.tanh(v / L);
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse') { showTop(false); document.querySelectorAll('.dock.show').forEach(d => d.classList.remove('show')); }
+  dragging = {x: e.clientX, y: e.clientY, px: cam.px, py: cam.py, sx: sky.x, sy: sky.y, moved: false};
+  cv.setPointerCapture(e.pointerId); body.classList.add('dragging');
+});
+cv.addEventListener('pointermove', e => {
+  inTs = e.timeStamp;
+  par.tx = (e.clientX / W - .5) * -40; par.ty = (e.clientY / H - .5) * -40;
+  if (dragging) {
+    const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
+    if (Math.hypot(dx, dy) > 5) dragging.moved = true;
+    if (dragging.moved) {
+      sky.x = dragging.sx + dx * .6; sky.y = dragging.sy + dy * .6;
+      if (view === 'galaxy' && !warp) { const L = Math.min(W, H) * .1; cam.px = soft(dragging.px + dx, L); cam.py = soft(dragging.py + dy, L); }
+    }
+  } else if (e.pointerType === 'mouse') {
+    if (view === 'galaxy') {
+      const n = pick(e.clientX, e.clientY);
+      if (n !== hover) hover = n;
+      body.classList.toggle('hovering', !!n);
+    } else if (view === 'system' && !warp) {
+      const h = pickPlanet(e.clientX, e.clientY);
+      setPhov(h ? h.i : -1); body.classList.toggle('hovering', !!h);
+    }
+  }
+  render();
+});
+cv.addEventListener('pointerup', e => {
+  body.classList.remove('dragging');
+  const d = dragging; dragging = null; render();
+  if (!d || d.moved || warp) return;
+  if (view === 'galaxy') open(pick(e.clientX, e.clientY));
+  else if (view === 'system') {
+    const hit = pickPlanet(e.clientX, e.clientY);
+    setPhov(hit ? hit.i : -1);
+    if (hit) $('#planets').children[hit.i].scrollIntoView({block: 'nearest', behavior: perf ? 'auto' : 'smooth'});
+  }
+});
+cv.addEventListener('pointercancel', () => { dragging = null; body.classList.remove('dragging'); render(); });
+cv.addEventListener('pointerleave', e => {
+  if (dragging) return;
+  hover = null; body.classList.remove('hovering');
+  if (e.pointerType === 'mouse' && view === 'system') setPhov(-1);
+  render();
+});
+cv.addEventListener('wheel', e => {
+  if (view !== 'galaxy' || warp) return;
+  e.preventDefault(); cam.z = Math.max(.8, Math.min(1.8, cam.z * Math.exp(-e.deltaY * .0012))); render();
+}, {passive: false});
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Tab') showTop(true); });
+const hdr = $('header'), showTop = on => body.classList.toggle('top', on);
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || (!e.clientX && !e.clientY)) return;
+  if (e.clientY < 64) showTop(true);
+  else if (e.clientY > hdr.offsetHeight + 30 && !hdr.contains(document.activeElement)) showTop(false);
+});
+$('#peek').addEventListener('click', () => showTop(!body.classList.contains('top')));
+$('#back').addEventListener('click', close);
+$('#brand').addEventListener('click', e => { e.preventDefault(); close(); });
+// Name types itself out on load (skipped in performance mode or with reduced motion), then the caret fades away.
+(() => {
+  const parts = [...document.querySelectorAll('#brand .full, #brand .mono')], caret = $('#brand .caret');
+  if (perf || matchMedia('(prefers-reduced-motion: reduce)').matches) { caret.hidden = true; return; }
+  const full = parts.map(p => p.textContent), longest = Math.max(...full.map(f => f.length));
+  parts.forEach(p => { p.textContent = ''; });
+  let i = 0;
+  const step = () => {
+    i++; parts.forEach((p, k) => { p.textContent = full[k].slice(0, Math.ceil(i * full[k].length / longest)); });
+    if (i < longest) setTimeout(step, 55 + Math.random() * 60); else setTimeout(() => { caret.hidden = true; }, 1400);
+  };
+  setTimeout(step, 450);
+})();
+// The emblem's moon orbits its planet, passing behind it on the far side of the ring.
+const moonB = $('#moonB'), moonF = $('#moonF'), mRot = -25 * Math.PI / 180;
+function moveMoon(t){
+  const a = t * 1.1, ex = Math.cos(a) * 13, ey = Math.sin(a) * 5;
+  const x = (15 + ex * Math.cos(mRot) - ey * Math.sin(mRot)).toFixed(2), y = (15 + ex * Math.sin(mRot) + ey * Math.cos(mRot)).toFixed(2), back = Math.sin(a) < 0;
+  for (const m of [moonB, moonF]) { m.setAttribute('cx', x); m.setAttribute('cy', y); }
+  moonB.style.visibility = back ? 'visible' : 'hidden'; moonF.style.visibility = back ? 'hidden' : 'visible';
+}
+addEventListener('resize', resize);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { last = 0; render(); } });
+addEventListener('hashchange', () => { const n = byId[location.hash.slice(1)]; if (n && n !== active) { if (view === 'galaxy') open(n); } else if (!n && view !== 'galaxy') close(); });
+
+function applyLang(l){
+  lang = l; store.set('lang', l);
+  const t = T();
+  root.lang = t.locale; document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll('#nav .chip').forEach(b => { b.textContent = title(b.dataset.id); });
+  document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  $('#nav').setAttribute('aria-label', t.nav); $('#peek').setAttribute('aria-label', t.menu); $('#langs').setAttribute('aria-label', t.langs);
+  $('#perf').setAttribute('aria-label', t.perf); $('#brand').setAttribute('aria-label', t.home); $('#dockSec .beacon').setAttribute('aria-label', t.sec); $('#dockTel .beacon').setAttribute('aria-label', t.tel); cv.setAttribute('aria-label', t.canvas);
+  if (active) { const keep = phov; fillPanel(active); setPhov(keep); }
+  audit(); stats(); render();
+}
+function setLang(l){
+  if (l === lang || warp) return;
+  if (perf || view === 'zoom') { applyLang(l); return; }
+  hover = null; body.classList.add('warping');
+  warp = {t0: performance.now(), dur: 2200, to: l, sw: 0}; render();
+}
+document.querySelectorAll('#langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+
+function setPerf(on){
+  perf = on; store.set('perf', on ? '1' : '0');
+  root.classList.toggle('perf', on); $('#perf').setAttribute('aria-pressed', String(on));
+  buildAll(); resize(); audit();
+}
+$('#perf').addEventListener('click', () => setPerf(!perf));
+
+let violations = 0;
+document.addEventListener('securitypolicyviolation', e => { if (e.blockedURI !== 'eval') { violations++; audit(); } });
+let evalBlocked = true;
+try { new Function('return 1')(); evalBlocked = false; } catch(e){}
+
+function audit(){
+  const A = T().audit;
+  let cookies, cOk = true;
+  try { const n = document.cookie ? document.cookie.split(';').length : 0; cookies = n ? n + A[2][3] : A[2][1]; cOk = !n; } catch(e){ cookies = A[2][2]; }
+  const ext = performance.getEntriesByType('resource').filter(r => { try { return new URL(r.name).origin !== location.origin; } catch(e){ return true; } }).length;
+  const csp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+  const https = location.protocol === 'https:';
+  const rows = [
+    [A[0][0], csp ? A[0][1] : A[0][2], csp], [A[1][0], evalBlocked ? A[1][1] : A[1][2], evalBlocked], [A[2][0], cookies, cOk],
+    [A[3][0], String(ext), ext === 0], [A[4][0], A[4][1], true], [A[5][0], A[5][1], true], [A[6][0], A[6][1], true],
+    [A[7][0], https ? 'HTTPS' : location.protocol.replace(':', '').toUpperCase(), https], [A[8][0], String(violations), violations === 0]
+  ];
+  const ul = $('#audit'); ul.replaceChildren();
+  for (const [k, v, ok] of rows) {
+    const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('b');
+    s.textContent = k; b.textContent = (ok ? '✓ ' : '! ') + v; if (!ok) b.className = 'warn';
+    li.append(s, b); ul.append(li);
+  }
+}
+$('#sec').addEventListener('toggle', audit);
+document.querySelectorAll('.dock').forEach(d => {
+  const det = d.querySelector('details');
+  d.querySelector('.beacon').addEventListener('click', () => d.classList.toggle('show'));
+  det.addEventListener('toggle', () => d.classList.toggle('open', det.open));
+});
+
+// Telemetry: everything here is measured locally and only performance numbers are shown.
+// Deliberately excluded: IP address, user agent, hostnames, device model, location, cookies or storage contents.
+function stats(){
+  const t = T(), L = t.stats, nf = (v, d = 0) => v == null || !isFinite(v) ? '—' : v.toLocaleString(t.locale, {maximumFractionDigits: d});
+  $('#tsum').textContent = perf ? t.ondemand : `${Math.round(fps)} fps`;
+  if (!$('#stats').open) return;
+  const nav = performance.getEntriesByType('navigation')[0] || {};
+  const ttfb = nav.responseStart > nav.requestStart && nav.requestStart > 0 ? nav.responseStart - nav.requestStart : null;
+  const load = nav.loadEventEnd > 0 ? nav.loadEventEnd : null;
+  const size = nav.transferSize || nav.encodedBodySize || null;
+  const rtt = navigator.connection && navigator.connection.rtt > 0 ? navigator.connection.rtt : null;
+  const rows = [
+    [L[0], perf ? t.ondemand : nf(fps) + ' fps'], [L[1], nf(ftime, 1) + ' ms'], [L[2], nf(inLat, 1) + ' ms'],
+    [L[3], ttfb == null ? '—' : nf(ttfb) + ' ms'], [L[4], load == null ? '—' : nf(load) + ' ms'], [L[5], size ? nf(size / 1024, 1) + ' KB' : '—'],
+    [L[6], rtt == null ? '—' : nf(rtt) + ' ms'], [L[7], nf((G().count || 0) + stars.length)], [L[8], perf ? t.ondemand : t.continuous],
+    [L[9], nf(dprUsed, 2) + '×'], [L[10], `${view === 'galaxy' ? G().name : active ? starName(active.id) : '…'} · ${nf(cam.z, 1)}×`]
+  ];
+  const ul = $('#tele'); ul.replaceChildren();
+  for (const [k, v] of rows) { const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('b'); s.textContent = k; b.textContent = v; li.append(s, b); ul.append(li); }
+}
+$('#stats').addEventListener('toggle', () => { store.set('stats', $('#stats').open ? '1' : '0'); stats(); render(); });
+if (store.get('stats') === '1') $('#stats').open = true;
+
+root.classList.toggle('perf', perf);
+$('#perf').setAttribute('aria-pressed', String(perf));
+buildAll(); resize(); applyLang(lang);
+const start = byId[location.hash.slice(1)];
+if (start) open(start, true);
+}
+</script>
+</body>
+</html>

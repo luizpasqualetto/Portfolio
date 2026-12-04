@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rGLiD0g8YkbCiQFxLJjPtklAuPA4eQb+zkbf9xVAfaw='; style-src 'sha256-AV6JEjljYueepzdmgyHhCLlb/7s3eZV8luP5F7jyuuA='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>404 · Swallowed by a black hole · Luiz Pasqualetto</title>
+<style>/* VOICE: calm, a little playful, the same mission-control voice as the portfolio
+   IDEA: the visitor has drifted off the star map into deep space
+   PICTURE: a dark sky with faint distant galaxies and one hero object at the centre
+   COLOUR and TYPE: deep space black; ice blue for "not found", signal red for "forbidden"; system sans, no downloads
+   LAYOUT: full-bleed sky, hero in the upper middle, message and a single way home below */
+:root{--bg:#04050c;--ink:#e9edff;--soft:#c8cff0;--dim:#9aa3c7;--acc:#8fd3ff;--accg:rgba(143,211,255,.3);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+#brand{position:fixed;top:12px;left:max(3vw,14px);display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;z-index:2}
+#brand b{font-size:20px;font-weight:700;color:#ff4a4a;text-shadow:0 0 14px rgba(204,28,28,.75),0 0 2px rgba(204,28,28,.9)}
+#brand svg{filter:drop-shadow(0 0 6px rgba(204,28,28,.8))}
+.lang{position:fixed;top:12px;right:max(3vw,14px);display:flex;gap:2px;padding:3px;border:1px solid rgba(143,211,255,.22);border-radius:999px;background:rgba(8,12,30,.66);z-index:2}
+.lang button{display:grid;place-items:center;min-height:38px;min-width:50px;padding:6px 11px;border:0;border-radius:999px;background:none;cursor:pointer}
+.lang svg{display:block;height:16px;width:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25);opacity:.45;filter:grayscale(.7);transition:opacity .2s,filter .2s}
+.lang button[aria-pressed=true]{background:rgba(143,211,255,.18)}
+.lang button[aria-pressed=true] svg,.lang button:hover svg{opacity:1;filter:none}
+main{position:fixed;left:50%;bottom:max(8vh,40px);transform:translateX(-50%);width:min(560px,90vw);text-align:center;z-index:1}
+.code{margin:0;color:var(--acc);font-size:14px;font-weight:600;text-shadow:0 0 12px var(--accg)}
+h1{margin:.2em 0 .3em;font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:600;text-wrap:balance}
+.msg{margin:0 auto 22px;color:var(--soft);max-width:44ch}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border:1px solid var(--acc);border-radius:999px;color:var(--ink);text-decoration:none;background:rgba(8,12,30,.6);box-shadow:0 0 18px var(--accg),inset 0 0 10px var(--accg);transition:box-shadow .25s}
+.go:hover{box-shadow:0 0 30px var(--accg),inset 0 0 14px var(--accg)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (max-width:600px){#brand b{font-size:17px}main{bottom:max(6vh,28px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</head>
+<body>
+<canvas id="sky" role="img" aria-label="The digits 4, 0, 4 spiralling into a glowing black hole."></canvas>
+<a id="brand" href="/"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="5.5" fill="rgb(204,28,28)"/><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="#ff4a4a" stroke-width="1.4" transform="rotate(-25 15 15)"/><circle cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0"/></svg><b>Luiz Pasqualetto</b></a>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" lang="en-US" aria-label="English (US)" title="English (US)"><svg viewBox="0 0 38 20" aria-hidden="true"><defs><pattern id="usst" width="2.53" height="2.15" patternUnits="userSpaceOnUse"><circle cx="1.26" cy="1.07" r=".45" fill="#fff"/></pattern></defs><rect width="38" height="20" fill="#fff"/><path d="M0 0h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0z" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><rect width="15.2" height="10.77" fill="url(#usst)"/></svg></button><button data-l="pt" lang="pt-BR" aria-label="Português (Brasil)" title="Português (Brasil)"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path d="M6.6 6.2q3.6-.9 6.9 1.1" stroke="#fff" stroke-width=".6" fill="none"/></svg></button></div>
+<main>
+  <p class="code" data-t="code">Error 404 · Page not found</p>
+  <h1 data-t="title">Swallowed by a black hole</h1>
+  <p class="msg" data-t="msg">This page crossed the event horizon. Nothing comes back from there, but you can.</p>
+  <a class="go" href="/" data-t="home">Back to the galaxy</a>
+</main>
+<script>
+{
+const TXT = {"en": {"doc": "404 · Swallowed by a black hole · Luiz Pasqualetto", "code": "Error 404 · Page not found", "title": "Swallowed by a black hole", "msg": "This page crossed the event horizon. Nothing comes back from there, but you can.", "home": "Back to the galaxy", "art": "The digits 4, 0, 4 spiralling into a glowing black hole.", "langs": "Language"}, "pt": {"doc": "404 · Engolida por um buraco negro · Luiz Pasqualetto", "code": "Erro 404 · Página não encontrada", "title": "Engolida por um buraco negro", "msg": "Esta página cruzou o horizonte de eventos. Nada volta de lá, mas você pode.", "home": "Voltar à galáxia", "art": "Os dígitos 4, 0, 4 espiralando para dentro de um buraco negro brilhante.", "langs": "Idioma"}};
+const perf = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Same swirling plasma black hole as the About me page of the portfolio.
+const bh = {cv: document.createElement('canvas'), parts: null, last: 0, n: 0};
+function bhSpawn(p, S, outer){
+  const Rh = S * .14, R = S * .4, r0 = Rh * 1.3;
+  p.r = outer ? R * (.8 + Math.random() * .2) : r0 + Math.pow(Math.random(), .7) * (R - r0);
+  p.a = Math.random() * Math.PI * 2; p.len = .5 + Math.random() * 1.9; p.w = 1 + Math.random() * Math.random() * S * .04;
+  p.b = .35 + Math.random() * .65; p.k = -.05 + Math.random() * .25; p.v = .8 + Math.random() * .5; p.h = (Math.random() - .5) * .2;
+  p.big = Math.random() < .16;
+  if (p.big) { p.w = S * (.035 + Math.random() * .06); p.b *= .45; p.len = 1 + Math.random() * 2; }
+  return p;
+}
+function bhSim(dt){
+  const S = perf ? 240 : 360, N = perf ? 120 : 340, g = bh.cv.getContext('2d');
+  if (bh.cv.width !== S || bh.n !== N) { bh.cv.width = bh.cv.height = S; bh.n = N; bh.parts = Array.from({length: N}, () => bhSpawn({}, S, false)); }
+  const c = S / 2, Rh = S * .14, tb = 2.45; // tb: direction of the Doppler-brightened side (lower left)
+  if (dt > 0) for (const p of bh.parts) {
+    p.a += dt * p.v * 1.15 * Math.pow(Rh * 2 / p.r, 1.5);
+    p.r -= dt * S * .006 * (Rh * 2.4 / p.r);
+    if (p.r < Rh * 1.12) bhSpawn(p, S, true);
+  }
+  g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, S, S);
+  const base = g.createRadialGradient(c, c, Rh, c, c, S * .5);
+  base.addColorStop(0, 'rgba(255,120,30,.35)'); base.addColorStop(.5, 'rgba(170,40,5,.18)'); base.addColorStop(1, 'rgba(80,10,0,0)');
+  g.fillStyle = base; g.fillRect(0, 0, S, S);
+  g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
+  const sub = perf ? 8 : 14;
+  const at = (p, f) => { const th = p.a - p.len * f, rr = p.r * Math.exp(p.k * p.len * f); return {th, rr, x: c + Math.cos(th) * rr, y: c + Math.sin(th) * rr * .9}; };
+  const col = (p, q, fade) => {
+    const dop = Math.pow((1 + Math.cos(q.th - tb)) / 2, 2), fall = Math.min(1, Math.pow(Rh * 2.2 / q.rr, .8));
+    const edge = Math.max(0, Math.min(1, (S * .48 - q.rr) / (S * .1)));
+    const v = p.b * (.18 + .82 * dop) * fall + p.h, al = Math.max(0, v) * .5 * edge * fade;
+    return v > .62 ? `rgba(255,236,170,${al})` : v > .34 ? `rgba(255,150,40,${al})` : `rgba(205,55,10,${al})`;
+  };
+  // each streak is one smooth stroke whose colour and opacity fade from its bright head to its tail
+  for (const p of bh.parts) {
+    const h = at(p, 0), m = at(p, .5), e = at(p, 1);
+    const gr = g.createLinearGradient(h.x, h.y, e.x, e.y);
+    gr.addColorStop(0, col(p, h, 1)); gr.addColorStop(.5, col(p, m, .55)); gr.addColorStop(1, col(p, e, 0));
+    g.strokeStyle = gr; g.lineWidth = p.w;
+    g.beginPath();
+    for (let k = 0; k <= sub; k++) { const q = k ? at(p, k / sub) : h; k ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }
+    g.stroke();
+  }
+  // photon rings: one continuous stroke each, brightest on the Doppler side
+  for (const [rr, lw, k0] of [[1.07, .008, .95], [1.2, .005, .45]]) {
+    let st = `rgba(255,228,170,${k0 * .6})`;
+    if (g.createConicGradient) {
+      st = g.createConicGradient(0, c, c);
+      for (let s = 0; s <= 12; s++) { const a = s / 12 * Math.PI * 2, dop = Math.pow((1 + Math.cos(a - tb)) / 2, 1.5); st.addColorStop(s / 12, `rgba(255,228,170,${k0 * (.2 + .8 * dop)})`); }
+    }
+    g.strokeStyle = st; g.lineWidth = S * lw;
+    g.beginPath(); g.ellipse(c, c, Rh * rr, Rh * rr * .95, 0, 0, Math.PI * 2); g.stroke();
+  }
+  // event horizon shadow, slightly off-centre like the real images
+  g.globalCompositeOperation = 'source-over';
+  const sx = c + S * .015, sy = c - S * .01, sh = g.createRadialGradient(sx, sy, 0, sx, sy, Rh * 1.02);
+  sh.addColorStop(0, 'rgba(0,0,0,1)'); sh.addColorStop(.82, 'rgba(0,0,0,1)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = sh; g.beginPath(); g.arc(sx, sy, Rh * 1.02, 0, 7); g.fill();
+}
+function drawBH(c, D, t){
+  const dt = bh.last && !perf ? Math.min(.05, Math.max(0, t - bh.last)) : 0; bh.last = t;
+  bhSim(dt);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bh.cv, c.x - D / 2, c.y - D / 2, D, D);
+}
+
+function hero(t, cx, cy, S){
+  const D = Math.min(W * (W < 600 ? .98 : .62), H * (W < 600 ? .52 : .62)), rh = D * .14;
+  drawBH({x: cx, y: cy}, D, t);
+  // the digits spiral in, stretch, fade at the event horizon and start over
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ['4', '0', '4'].forEach((d, i) => {
+    const f = still ? .15 + i * .2 : ((t * .07) + i / 3) % 1, rr = rh * (3.3 - f * 2.25), a = -Math.PI / 2 + i * 2.1 + f * 5.5;
+    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * .9, sc = 1 - f * .75;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a + Math.PI / 2); ctx.scale(sc * (1 + f * 1.2), sc * (1 - f * .4));
+    ctx.globalAlpha = Math.min(1, (1 - f) * 2.2) * Math.min(1, f * 8 + .2);
+    ctx.fillStyle = '#eef7ff'; ctx.shadowColor = '#8fd3ff'; ctx.shadowBlur = 16; ctx.font = `800 ${rh * .95}px system-ui,sans-serif`;
+    ctx.fillText(d, 0, 0); ctx.restore();
+  });
+  ctx.restore();
+}
+const $ = s => document.querySelector(s);
+const cv = $('#sky'), ctx = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, stars = [], gals = [], raf = 0, px = 0, py = 0, tx = 0, ty = 0;
+function rng(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function galaxy(seed, tint){
+  const c = document.createElement('canvas'), N = 220, h = N / 2, g = c.getContext('2d'), r = rng(seed), arms = 2 + Math.floor(r() * 2), pitch = 2.4 + r() * 2;
+  c.width = c.height = N; g.globalCompositeOperation = 'lighter';
+  const gl = g.createRadialGradient(h, h, 0, h, h, h * .5); gl.addColorStop(0, `rgba(${tint},.5)`); gl.addColorStop(1, `rgba(${tint},0)`);
+  g.fillStyle = gl; g.fillRect(0, 0, N, N);
+  for (let i = 0; i < 2200; i++) {
+    let x, y; const k = r();
+    if (k < .2) { const a = r() * 7, d = Math.abs(r() + r() - 1) * .18; x = Math.cos(a) * d; y = Math.sin(a) * d; }
+    else { const arm = Math.floor(r() * arms), d = .08 + Math.pow(r(), .8) * .85, th = arm * 2 * Math.PI / arms + Math.log(d / .08) * pitch, sp = .03 + d * .06;
+      x = d * Math.cos(th) + (r() - .5) * sp * 2; y = d * Math.sin(th) + (r() - .5) * sp * 2; }
+    g.fillStyle = `rgba(${k < .2 ? '255,236,210' : tint},${.25 + r() * .5})`; g.fillRect(h + x * h, h + y * h, 1.2, 1.2);
+  }
+  return c;
+}
+function setup(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const r = rng(7); stars = [];
+  for (let i = 0, n = Math.round(W * H / 2600); i < n; i++) stars.push({x: r() * W, y: r() * H, s: r() < .07 ? 1.7 : .4 + r() * 1.1, b: .2 + r() * .7, w: .4 + r() * 2, p: r() * 7, d: [.2, .5, .9][i % 3]});
+  const tints = ['143,211,255', '185,166,255', '255,214,160', '160,200,255', '255,170,190'], gr = rng(21); gals = [];
+  for (let i = 0; i < 9 && gals.length < 7; i++) {
+    const x = gr() * W, y = gr() * H, cx = (x - W / 2) / (W * .3), cy = (y - H * .4) / (H * .3);
+    if (cx * cx + cy * cy < 1.1 || y > H * .7 && Math.abs(x - W / 2) < W * .3) continue;
+    gals.push({img: galaxy(100 + i * 31, tints[i % tints.length]), x, y, s: (40 + gr() * 90) * Math.min(1, W / 900 + .3), tilt: .3 + gr() * .6, rot: gr() * 7, spd: (gr() - .5) * .02, a: .22 + gr() * .3, d: .2 + gr() * .5});
+  }
+}
+function background(t){
+  ctx.fillStyle = '#04050c'; ctx.fillRect(0, 0, W, H);
+  px += (tx - px) * .05; py += (ty - py) * .05;
+  for (const g of gals) {
+    ctx.save(); ctx.globalAlpha = g.a; ctx.translate(g.x + px * g.d, g.y + py * g.d); ctx.scale(1, g.tilt); ctx.rotate(g.rot + t * g.spd);
+    ctx.drawImage(g.img, -g.s, -g.s, g.s * 2, g.s * 2); ctx.restore();
+  }
+  for (const s of stars) {
+    ctx.globalAlpha = still ? s.b : s.b * (.65 + .35 * Math.sin(t * s.w + s.p));
+    ctx.fillStyle = s.s > 1.5 ? '#ffe9c9' : '#dfe6ff'; ctx.fillRect((s.x + px * s.d + W) % W, (s.y + py * s.d + H) % H, s.s, s.s);
+  }
+  ctx.globalAlpha = 1;
+}
+addEventListener('pointermove', e => { tx = (e.clientX / W - .5) * -30; ty = (e.clientY / H - .5) * -30; });
+addEventListener('resize', () => { setup(); if (still) frame(0); });
+function frame(now){
+  raf = 0; const t = now / 1000;
+  background(t); hero(t, W / 2, H * (W < 600 ? .34 : .36), Math.min(W, H));
+  if (!still && !document.hidden) raf = requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !still && !raf) raf = requestAnimationFrame(frame); });
+// language: same stored choice as the portfolio, otherwise the browser's language
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
+function applyLang(l){
+  const t = TXT[l]; document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en-US'; document.title = t.doc;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  $('.lang').setAttribute('aria-label', t.langs); cv.setAttribute('aria-label', t.art);
+}
+let lang = store.get('lang') || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+if (!TXT[lang]) lang = 'en';
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.l; store.set('lang', lang); applyLang(lang); }));
+applyLang(lang); setup(); raf = requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
