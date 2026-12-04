@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ynXFZeMshiNe/p4li0hiTWGkGBZaW2KHoi4aSHRyr+E='; style-src 'sha256-PxUkmPXFv6t7gkSqHezMTHmfb9DqCN4JJ55fd6aWItQ='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y4Qtv8irPI0ntXqaOJvFuvGPVmkrouh+PS49OT4bxiM=' 'report-sample'; style-src 'sha256-um80vdGJN6GN4F+lXb9gsD/n1JJxPibRGTXsH0UNWlE=' 'report-sample'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Luiz Pasqualetto · Portfolio</title>
 <style>
@@ -117,6 +117,16 @@ summary::-webkit-details-marker{display:none}
 #audit li{display:flex;justify-content:space-between;gap:12px}
 #audit b{font-weight:500;color:var(--ok);text-align:right}#audit b.warn{color:var(--gold)}
 .note{margin:8px 0 4px;font-size:12px;line-height:1.45}
+.vbtn{background:none;border:0;padding:4px 0 4px 6px;min-height:28px;font:inherit;font-size:12px;color:var(--ice);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+#viol{max-height:min(46vh,340px);overflow-y:auto;margin:4px -4px 6px;padding:2px 4px;display:grid;gap:8px;font-size:12px}
+#viol[hidden]{display:none}
+.vintro,.vnone{margin:0;color:var(--soft);line-height:1.45}
+.vitem{border-left:2px solid rgba(255,207,138,.7);padding:4px 0 4px 10px}
+.vhead{margin:0 0 4px;color:var(--ink)}.vhead span{color:var(--dim);font-variant-numeric:tabular-nums}
+#viol dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+#viol dt{color:var(--dim)}#viol dd{margin:0;color:var(--soft);overflow-wrap:anywhere}
+#viol dd.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+#viol .crow .go{margin-top:2px}
 /* Footer panels stay tucked below the screen edge; a glowing light marks each corner and the box rises on hover, focus or tap. */
 .dock{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:44px}
 .dock details{transform:translateY(calc(100% + 18px));opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
@@ -177,6 +187,7 @@ summary::-webkit-details-marker{display:none}
   <details id="sec">
     <summary><span class="dot"></span><span data-t="sec"></span></summary>
     <ul id="audit"></ul>
+    <div id="viol" hidden></div>
     <p class="note" data-t="note"></p>
   </details></div>
   <div class="dock right" id="dockTel"><button class="beacon" type="button"></button>
@@ -205,6 +216,16 @@ const UI = {
     telNote:'Measured locally in your browser and never sent anywhere. No identifiers such as IP address, device or location are shown.',
     stats:['Frame rate','Frame time','Input latency','Server response (TTFB)','Page load','Page size','Connection RTT (est.)','Stars rendered','Render mode','Resolution scale','View'],
     canvas:'Interactive galaxy map. Each star system is a section of the portfolio; the buttons above open them with a keyboard.',
+    viol:{self:'this page', details:'details', hide:'hide', none:'No violations so far. Use the test button to see what one looks like.', test:'Run a safe test', clear:'Clear list',
+      intro:'Each entry is something the browser refused to run or load because this page\u2019s Content Security Policy does not allow it. Nothing listed here ran.',
+      times:'×', dir:'Rule', blocked:'Blocked', src:'From', sample:'Code sample', cause:'Likely cause', inline:'inline code', evalw:'eval() (text turned into code)',
+      names:{'script-src':'Scripts','script-src-elem':'Script blocks','script-src-attr':'Inline event handlers','style-src':'Styles','style-src-elem':'Style sheets and <style> blocks','style-src-attr':'Inline style attributes','img-src':'Images','connect-src':'Network requests','font-src':'Fonts','frame-src':'Embedded frames','child-src':'Embedded frames and workers','worker-src':'Workers','object-src':'Plug-ins','media-src':'Audio and video','manifest-src':'App manifests','base-uri':'Base URL changes','form-action':'Form submissions','default-src':'Anything not covered by another rule'},
+      why:{test:'You triggered this with the test button. The policy blocked it exactly as it would block a real attack.',
+           ext:'A browser extension (a password manager, dark mode, translator or ad blocker, for example) tried to add its own code or styles to this page. The policy blocked it; this is normal and harmless.',
+           inject:'Inline code that is not part of this page tried to run. This usually comes from a browser extension, or from whatever is hosting or framing the page. The policy blocked it.',
+           eval:'Something tried to turn text into code with eval() or similar, a classic injection technique. It is always blocked here.',
+           load:'Something tried to load a resource from another address. This page only uses its own code, so the request was stopped before it left your browser.',
+           other:'The browser blocked something the policy does not allow.'}},
     audit:[['Content Security Policy','hash-pinned','missing'],['eval() and injected code','blocked','allowed'],['Cookies','none','blocked by sandbox',' set'],['Third-party requests'],['Trackers and web fonts','none loaded'],['Referrer sent','never'],['Stored on your device','three settings'],['Transport'],['Policy violations caught']]},
   pt: {title:'Luiz Pasqualetto · Portfólio', locale:'pt-BR',
     perf:'Modo desempenho', role:'Engenheiro de Nuvem', home:'Luiz Pasqualetto, voltar à galáxia', back:'← Voltar à galáxia', next:'A página completa deste sistema vem a seguir. Os planetas em órbita são as suas seções.', nextSolo:'A página completa Sobre mim vem a seguir.', verify:'Verificar credencial', copy:'Copiar endereço', copied:'Copiado', copyFail:'Selecione o endereço para copiar', write:'Escrever um e-mail',
@@ -215,6 +236,16 @@ const UI = {
     telNote:'Medido localmente no seu navegador e nunca enviado. Nenhum identificador, como endereço IP, dispositivo ou localização, é exibido.',
     stats:['Taxa de quadros','Tempo de quadro','Latência de entrada','Resposta do servidor (TTFB)','Carregamento da página','Tamanho da página','RTT da conexão (est.)','Estrelas renderizadas','Modo de renderização','Escala de resolução','Visualização'],
     canvas:'Mapa interativo da galáxia. Cada sistema estelar é uma seção do portfólio; os botões acima os abrem pelo teclado.',
+    viol:{self:'esta página', details:'detalhes', hide:'ocultar', none:'Nenhuma violação até agora. Use o botão de teste para ver como uma aparece.', test:'Executar um teste seguro', clear:'Limpar lista',
+      intro:'Cada item é algo que o navegador se recusou a executar ou carregar porque a Política de Segurança de Conteúdo desta página não permite. Nada listado aqui foi executado.',
+      times:'×', dir:'Regra', blocked:'Bloqueado', src:'Origem', sample:'Trecho do código', cause:'Causa provável', inline:'código inline', evalw:'eval() (texto transformado em código)',
+      names:{'script-src':'Scripts','script-src-elem':'Blocos de script','script-src-attr':'Manipuladores de eventos inline','style-src':'Estilos','style-src-elem':'Folhas de estilo e blocos <style>','style-src-attr':'Atributos de estilo inline','img-src':'Imagens','connect-src':'Requisições de rede','font-src':'Fontes','frame-src':'Frames incorporados','child-src':'Frames incorporados e workers','worker-src':'Workers','object-src':'Plug-ins','media-src':'Áudio e vídeo','manifest-src':'Manifestos de app','base-uri':'Alterações da URL base','form-action':'Envios de formulário','default-src':'Tudo que não é coberto por outra regra'},
+      why:{test:'Você disparou isto com o botão de teste. A política bloqueou exatamente como bloquearia um ataque real.',
+           ext:'Uma extensão do navegador (gerenciador de senhas, modo escuro, tradutor ou bloqueador de anúncios, por exemplo) tentou adicionar código ou estilos próprios a esta página. A política bloqueou; isso é normal e inofensivo.',
+           inject:'Um código inline que não faz parte desta página tentou ser executado. Isso geralmente vem de uma extensão do navegador ou de quem está hospedando ou incorporando a página. A política bloqueou.',
+           eval:'Algo tentou transformar texto em código com eval() ou similar, uma técnica clássica de injeção. Aqui isso é sempre bloqueado.',
+           load:'Algo tentou carregar um recurso de outro endereço. Esta página usa apenas o próprio código, então a requisição foi interrompida antes de sair do seu navegador.',
+           other:'O navegador bloqueou algo que a política não permite.'}},
     audit:[['Política de Segurança de Conteúdo','fixada por hash','ausente'],['eval() e código injetado','bloqueado','permitido'],['Cookies','nenhum','bloqueados pelo sandbox',' definidos'],['Requisições de terceiros'],['Rastreadores e fontes web','nenhum carregado'],['Referenciador enviado','nunca'],['Salvo no seu dispositivo','três preferências'],['Transporte'],['Violações de política detectadas']]}
 };
 
@@ -1292,10 +1323,55 @@ function setPerf(on){
 }
 $('#perf').addEventListener('click', () => setPerf(!perf));
 
-let violations = 0;
-document.addEventListener('securitypolicyviolation', e => { if (e.blockedURI !== 'eval') { violations++; audit(); } });
+// ---- Policy violations: every time the browser blocks something under this page's CSP, it fires a
+// securitypolicyviolation event. Each one is kept here (only in this tab, never sent anywhere) so the audit can explain it.
+const VLOG = []; let violations = 0, expectEval = 1, violOpen = false;
+document.addEventListener('securitypolicyviolation', e => {
+  if (e.blockedURI === 'eval' && expectEval > 0) { expectEval--; return; } // the audit's own eval() self-test below
+  const dir = e.effectiveDirective || e.violatedDirective || '', key = [dir, e.blockedURI, e.sourceFile, e.lineNumber, e.sample].join('|');
+  const old = VLOG.find(v => v.key === key);
+  if (old) { old.n++; old.t = new Date(); }
+  else { VLOG.push({key, n: 1, t: new Date(), dir, blocked: e.blockedURI || '', src: e.sourceFile || '', line: e.lineNumber || 0, sample: (e.sample || '').slice(0, 80)}); if (VLOG.length > 30) VLOG.shift(); }
+  violations++; audit();
+});
 let evalBlocked = true;
 try { new Function('return 1')(); evalBlocked = false; } catch(e){}
+function violCause(v){
+  if (/csp-test/.test(v.sample + v.blocked)) return 'test';
+  if (/^(chrome|moz|safari|safari-web|ms-browser)-extension:/.test(v.src + ' ' + v.blocked) || /-extension:\/\//.test(v.src + v.blocked)) return 'ext';
+  if (v.blocked === 'eval') return 'eval';
+  if (v.blocked === 'inline' || v.blocked === '') return 'inject';
+  if (/^(https?|wss?|data|blob):/.test(v.blocked)) return 'load';
+  return 'other';
+}
+const short = u => { try { const x = new URL(u); return (x.origin === location.origin ? '' : x.origin) + x.pathname.slice(0, 50) + (x.hash ? '' : ''); } catch(e){ return String(u).slice(0, 60); } };
+function renderViol(){
+  const box = $('#viol'), V = T().viol; box.hidden = !violOpen; if (!violOpen) return;
+  box.replaceChildren(mk('p', 'vintro', V.intro));
+  if (!VLOG.length) box.append(mk('p', 'vnone', V.none));
+  for (const v of [...VLOG].reverse()) {
+    const base = v.dir.replace(/-(elem|attr)$/, ''), name = V.names[v.dir] || V.names[base] || v.dir, it = mk('div', 'vitem');
+    const head = mk('p', 'vhead'); head.append(mk('b', null, name), mk('span', null, ` ${v.n > 1 ? V.times + v.n + ' · ' : ''}${v.t.toLocaleTimeString(T().locale)}`));
+    const dl = mk('dl');
+    const row = (k, val, code) => { if (!val) return; dl.append(mk('dt', null, k)); const dd = mk('dd', code ? 'code' : null, val); dl.append(dd); };
+    row(V.dir, v.dir);
+    row(V.blocked, v.blocked === 'inline' ? V.inline : v.blocked === 'eval' ? V.evalw : short(v.blocked));
+    const same = v.src && v.src.split('#')[0] === location.href.split('#')[0];
+    row(V.src, v.src ? (same ? V.self : short(v.src)) + (v.line ? ' · ' + (T().locale === 'pt-BR' ? 'linha ' : 'line ') + v.line : '') : '');
+    row(V.sample, v.sample, true);
+    row(V.cause, V.why[violCause(v)]);
+    it.append(head, dl); box.append(it);
+  }
+  const bar = mk('div', 'crow'), test = mk('button', 'go sm', V.test), clr = mk('button', 'go sm', V.clear);
+  test.type = clr.type = 'button';
+  // A safe demonstration: try to inject an inline script and to contact another site. Both are blocked by the policy.
+  test.addEventListener('click', () => {
+    const sc = document.createElement('script'); sc.textContent = '/* csp-test */ window.__cspTest = 1;'; document.body.append(sc); sc.remove();
+    try { fetch('https://example.com/csp-test').catch(() => {}); } catch(e){}
+  });
+  clr.addEventListener('click', () => { VLOG.length = 0; violations = 0; audit(); });
+  bar.append(test, clr); box.append(bar);
+}
 
 function audit(){
   const A = T().audit;
@@ -1310,11 +1386,19 @@ function audit(){
     [A[7][0], https ? 'HTTPS' : location.protocol.replace(':', '').toUpperCase(), https], [A[8][0], String(violations), violations === 0]
   ];
   const ul = $('#audit'); ul.replaceChildren();
-  for (const [k, v, ok] of rows) {
+  rows.forEach(([k, v, ok], i) => {
     const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('b');
     s.textContent = k; b.textContent = (ok ? '✓ ' : '! ') + v; if (!ok) b.className = 'warn';
+    if (i === rows.length - 1) {
+      // the violations row opens the detailed log
+      const btn = mk('button', 'vbtn', `${violOpen ? '\u25be' : '\u25b8'} ${violOpen ? T().viol.hide : T().viol.details}`);
+      btn.type = 'button'; btn.setAttribute('aria-expanded', String(violOpen)); btn.setAttribute('aria-controls', 'viol');
+      btn.addEventListener('click', () => { violOpen = !violOpen; audit(); });
+      b.append(' ', btn);
+    }
     li.append(s, b); ul.append(li);
-  }
+  });
+  renderViol();
 }
 $('#sec').addEventListener('toggle', audit);
 document.querySelectorAll('.dock').forEach(d => {
