@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n7Jmke81HGnCH9QHK/SHWNFqWGtkjL91/fIXbHIqbr4=' 'report-sample'; style-src 'sha256-yE/8lEKdwNgq8S6hNqEDniX+pvEbq3T1Wae/2NO7+4c=' 'report-sample'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OCt7ALYyPlrmbl3cybP81uH90aR7bTrzFDBW3CFkDTg=' 'report-sample'; style-src 'sha256-hrbrVTT+D5Y3ppwbNHYWlrlccTB7eC0vzVF3zB7P2ag=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23cc1c1c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%23ff4a4a%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
 <title>Luiz Pasqualetto · Portfolio</title>
 <style>
 /* VOICE: calm mission control, a professional's portfolio told as a night-sky map
@@ -129,6 +130,9 @@ summary::-webkit-details-marker{display:none}
 #viol .crow .go{margin-top:2px}
 /* Footer panels stay tucked below the screen edge; a glowing light marks each corner and the box rises on hover, focus or tap. */
 .dock{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:44px}
+.dock details[open]{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
+.dock details[open]>summary{position:sticky;top:-6px;z-index:1;background:inherit}
+.dock details[open]{cursor:pointer}.dock details[open] :is(button,a,summary){cursor:pointer}
 .dock details{transform:translateY(calc(100% + 18px));opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .dock:focus-within details,.dock.show details,.dock.open details{transform:none;opacity:1}
 @media (hover:hover){.dock:hover details{transform:none;opacity:1}.dock:hover .beacon{opacity:0;pointer-events:none}}
@@ -1530,7 +1534,7 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
-const VERSION = '1.2';  // bump on every release; shown in the security self-audit
+const VERSION = '1.3';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
@@ -1564,7 +1568,11 @@ addEventListener('pointermove', e => { if (e.pointerType === 'mouse') document.q
 document.querySelectorAll('.dock').forEach(d => {
   const det = d.querySelector('details');
   d.querySelector('.beacon').addEventListener('click', () => d.classList.toggle('show'));
+  det.addEventListener('click', e => {
+    if (det.open && !e.target.closest('button,a,summary,input,textarea,select,label') && !String(getSelection())) det.open = false;
+  });
   det.addEventListener('toggle', () => {
+    if (det.open) document.querySelectorAll('.dock details[open]').forEach(o => { if (o !== det) o.open = false; });
     d.classList.toggle('open', det.open);
     if (!det.open) { d.classList.remove('show'); d.classList.add('hush'); if (d.contains(document.activeElement)) document.activeElement.blur(); }
   });
