@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JJgJ/MHcFSJQMDkAGiCzB3ELWj//mrqA2WPhIGgHMh0=' 'report-sample'; style-src 'sha256-TrXhh8d+spXZ7LNz93ZwK4k1yps8dPq9MbdlQ26FWPA=' 'report-sample'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SQ6tGmVC+e96DD+mnqioS+wVufL5ibmlq+Vw7W1eC0s=' 'report-sample'; style-src 'sha256-zihKbJQeP76jQeGRGrQKFsJ7COHkwhVgZUiNKoYDf2k=' 'report-sample'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Luiz Pasqualetto · Portfolio</title>
 <style>
@@ -156,7 +156,7 @@ summary::-webkit-details-marker{display:none}
 }
 
 /* ===== Interface style: monospace HUD controls with chamfered (diagonally cut) corners ===== */
-:root{--mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--hudFill:rgba(8,14,32,.74);--hudRed:#ff4a4a}
+:root{--mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--boxA:.75;--hudFill:linear-gradient(135deg,rgba(8,14,32,var(--boxA)),rgba(8,14,32,calc(var(--boxA)*.68)));--hudRed:#ff4a4a}
 [data-ui] .chip,[data-ui] .go,[data-ui] .lang,[data-ui] .lang button,[data-ui] details,[data-ui] #planets>li,[data-ui] .tags span,[data-ui] .fld input,[data-ui] .fld textarea,[data-ui] .fout,[data-ui] #panel{border-radius:0}
 [data-ui] .chip,[data-ui] .go,[data-ui] summary,[data-ui] .vbtn,[data-ui] #panel h2,[data-ui] #planets h3,[data-ui] .entry h4,[data-ui] .tags span,[data-ui] .fld label,[data-ui] .coords,[data-ui] #brand b,[data-ui] #brand small,[data-ui] #planets .entry .st,[data-ui] .tsum,[data-ui] #audit b,[data-ui] #tele b,[data-ui] .vhead b{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
 [data-ui] .chip,[data-ui] .go{font-size:13px;font-weight:500;padding:8px 18px}
@@ -185,6 +185,30 @@ summary::-webkit-details-marker{display:none}
 @keyframes chamferBreathe{0%,100%{background-color:rgba(100,10,14,.18);border-color:rgba(204,28,28,.4)}50%{background-color:rgba(140,16,22,.3);border-color:rgba(255,74,74,.85)}}
 [data-ui=c] :is(.chip[aria-current=true],#perf[aria-pressed=true],#planets>li.hl){animation:chamferBreathe 2.1s ease-in-out infinite}
 [data-ui=c] .tags span{border:1px solid var(--hudDim);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+
+/* ===== Star-system layout ===== */
+body.lay-top #panel{top:var(--stage,45%);left:0;right:0;bottom:0;width:auto;height:auto;padding:6px max(18px,calc((100% - 820px)/2)) 60px;background:linear-gradient(180deg,rgba(4,5,12,0),rgba(4,5,12,.82) 34px,rgba(4,5,12,.9));border:0;border-radius:0;transform:translateY(24px)}
+@media (min-width:901px){body.lay-top #panel{bottom:64px}}
+body.lay-top #panel h2{margin-top:.25em}
+.phead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+body.lay-top .phead h2{flex:1 1 auto}
+#planets.acc,#planets.tabs{padding-bottom:22vh}
+#planets .sech{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+#planets .sech::after{content:"+";font-family:var(--mono);font-size:18px;line-height:1;color:var(--hud);transition:transform .3s}
+#planets>li.open .sech::after{content:"\2212"}
+#planets .sech:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+#planets>li{cursor:pointer}#planets>li.open{cursor:auto}
+#planets .secb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease}
+#planets>li.open .secb{grid-template-rows:1fr}
+#planets .secb>div{overflow:hidden;min-height:0}
+#planets>li.open{border-color:rgba(204,28,28,.55)}
+[data-ui=c] #planets>li.open,[data-ui=c] #planets>li.open.hl{--k:var(--hudRed);--f:linear-gradient(135deg,rgba(10,14,30,.92),rgba(16,10,22,.86));border-color:rgba(204,28,28,.55);color:inherit;animation:none;box-shadow:none}
+#planets.tabs>li:not(.open){display:none}
+#planets.tabs .sech{cursor:auto}#planets.tabs .sech::after{display:none}
+#ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+#ptabs[hidden]{display:none}
+#ptabs .chip{min-height:40px;font-size:12px;padding:7px 14px}
+[data-ui=c] #ptabs .chip[aria-selected=true]{--k:var(--hudRed);--f:rgba(100,10,14,.3);border-color:rgba(204,28,28,.6);color:#ffd9d9}
 </style>
 </head>
 <body>
@@ -204,11 +228,12 @@ summary::-webkit-details-marker{display:none}
 <button id="peek" class="peek-a" aria-controls="nav"></button>
 
 <section id="panel" aria-labelledby="pTitle">
-  <button class="chip" id="back" data-t="back"></button>
-  <h2 id="pTitle" tabindex="-1"></h2>
+  <div class="phead"><button class="chip" id="back" data-t="back"></button>
+  <h2 id="pTitle" tabindex="-1"></h2></div>
   <p class="coords" id="pCoords"></p>
   <p id="pIntro"></p>
   <div id="pBio"></div>
+  <div id="ptabs" role="tablist" hidden></div>
   <ul id="planets"></ul>
   <p class="hint" id="pHint"></p>
 </section>
@@ -549,11 +574,14 @@ function hlFx(t){
 }
 function rr(c, x, y, w, h, r){ c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
 const UIS = document.documentElement.dataset.ui || 'a';
+const BOXA = .75;          // fill opacity of label and button boxes (keep in step with --boxA in the CSS)
+const LAYOUT = 'top-acc';  // star-system layout: 'top-acc' | 'top-tabs' | 'side-acc'
 const MONO = 'ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace';
 function monoFont(c, size, weight){ c.font = `${weight || 500} ${size}px ${MONO}`; if ('letterSpacing' in c) c.letterSpacing = '1.4px'; }
 function card(c, x, y, w, h, hl){
   const k = hl ? HLA(Math.min(1, FX.a + .2)) : 'rgba(143,211,255,.85)';
-  c.fillStyle = hl ? 'rgba(42,6,10,.86)' : 'rgba(6,10,24,.84)';
+  if (hl) c.fillStyle = `rgba(42,6,10,${Math.min(.95, BOXA + .06)})`;
+  else { const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, `rgba(6,10,24,${BOXA})`); g.addColorStop(1, `rgba(6,10,24,${BOXA * .68})`); c.fillStyle = g; }
   if (hl) { c.shadowColor = HLA(.85); c.shadowBlur = FX.blur; }
   if (UIS === 'c') {
     const q = Math.min(7, h / 3);
@@ -579,7 +607,7 @@ let perf = store.get('perf') !== null ? store.get('perf') === '1' : matchMedia('
 let lang = store.get('lang') || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
 if (!UI[lang]) lang = 'en';
 let rot = 0, view = 'galaxy', active = null, hover = null, anim = null, dragging = null;
-let planetXY = [], labelRects = [], labOff = [], galOff = {}, phov = -1;
+let planetXY = [], labelRects = [], labOff = [], galOff = {}, phov = -1, psel = -1;
 let warp = null, wx = 0, ws = 1, wa = 1, warpV = 0;
 let dprUsed = 1, ftime = 0, inLat = 0, inTs = 0, lastStats = 0;
 const cam = {z:1, fx:0, fy:0, ox:0, oy:0, px:0, py:0};
@@ -640,12 +668,20 @@ function makeStars(){
   for (let i = 0; i < n; i++) stars.push({x: rnd() * W, y: rnd() * H, d: [.15, .4, .8][i % 3], s: rnd() < .08 ? 1.8 : rnd() * 1.1 + .4, b: .25 + rnd() * .7, w: .5 + rnd() * 2, p: rnd() * 7});
 }
 
-function sysCenter(){ return W > 900 ? {x: (W - 430) / 2, y: H / 2} : {x: W / 2, y: H * .21 + 62}; }
+// The stage is the part of the screen the star system is drawn in; the sections panel takes the rest.
+document.body.classList.add(LAYOUT.startsWith('top') ? 'lay-top' : 'lay-side');
+function stage(){
+  const m = W <= 900;
+  if (LAYOUT.startsWith('top')) { const y = m ? 54 : 44, h = Math.round(m ? Math.min(H * .44, W * 1.1) : Math.max(300, Math.min(H * .5, 560))); return {x: 0, y, w: W, h}; }
+  return m ? {x: 0, y: 56, w: W, h: H * .42} : {x: 0, y: 0, w: W - 430, h: H - 70};
+}
+function sysCenter(){ const s = stage(); return {x: s.x + s.w / 2, y: s.y + s.h / 2}; }
+function placeStage(){ const s = stage(); document.documentElement.style.setProperty('--stage', Math.round(s.y + s.h) + 'px'); }
 function home(){ return {z: 1, fx: 0, fy: 0, ox: W / 2, oy: H / 2, px: 0, py: 0}; }
 
 function resize(){
   const dpr = Math.min(window.devicePixelRatio || 1, perf ? 1 : 2);
-  dprUsed = dpr; W = innerWidth; H = innerHeight; S = Math.min(W, H) * (W < 600 ? .5 : .43);
+  dprUsed = dpr; W = innerWidth; H = innerHeight; placeStage(); S = Math.min(W, H) * (W < 600 ? .5 : .43);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (view === 'galaxy' && !anim) Object.assign(cam, home());
   else if (view === 'system') { const c = sysCenter(); cam.ox = c.x; cam.oy = c.y; }
@@ -816,7 +852,7 @@ function drawBH(c, D, t){
 }
 
 // ---- Stars and planets of each star system ----
-const STAR = 'plasma';    // star style: 'photo' | 'plasma' | 'scifi'
+const STAR = 'prom';    // star style: 'glow' | 'prom' (glow + prominences) | 'corona' | 'scifi'
 const PLANET = 'real';   // planet style: 'real' | 'flat' | 'holo'
 // Each system's star has its own spectral class, so no two look alike.
 const SPECTRAL = {resume:{c:[255,214,140],cls:'G2V',spots:2}, projects:{c:[165,195,255],cls:'B5V',spots:0}, skills:{c:[255,165,95],cls:'K3V',spots:3},
@@ -841,12 +877,6 @@ function starTex(id, sp, Rs){
       const a = rnd() * 7, d = Math.sqrt(rnd()) * r * .98, rad = (.5 + rnd() * 1.3) * S / 150;
       g.fillStyle = rnd() < .5 ? 'rgba(255,255,235,.11)' : 'rgba(70,25,0,.10)';
       g.beginPath(); g.arc(r + Math.cos(a) * d, r + Math.sin(a) * d, rad, 0, 7); g.fill();
-    }
-    for (let k = 0; k < sp.spots; k++) {
-      const a = rnd() * 7, d = rnd() * r * .55, x = r + Math.cos(a) * d, y = r + Math.sin(a) * d, rad = S * (.02 + rnd() * .025);
-      const sg = g.createRadialGradient(x, y, 0, x, y, rad * 1.8);
-      sg.addColorStop(0, 'rgba(35,10,0,.8)'); sg.addColorStop(.45, 'rgba(70,25,5,.5)'); sg.addColorStop(1, 'rgba(70,25,5,0)');
-      g.fillStyle = sg; g.beginPath(); g.arc(x, y, rad * 1.8, 0, 7); g.fill();
     }
   });
 }
@@ -878,40 +908,81 @@ function drawStar(id, c, Rs, Rb, t){
     ctx.fillStyle = rgb(sp.c, 1, .85); ctx.font = `600 11px ${MONO}`; ctx.fillText(sp.cls, c.x + Rs * 1.9, c.y - Rs * 1.9);
     return;
   }
-  // photo and plasma: a granulated photosphere with limb darkening, a glowing corona and soft streamers
+  // A star: layered bloom, a slowly turning granulated photosphere with living plasma on top,
+  // sunspots that drift across the turning sphere and come and go, limb darkening, and (by style) prominences.
+  const tt = perf ? 0 : t, cx = c.x, cy = c.y;
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const cor = ctx.createRadialGradient(c.x, c.y, Rs * .7, c.x, c.y, Rs * 3.4);
-  cor.addColorStop(0, rgb(sp.c, 1, .5)); cor.addColorStop(.35, rgb(sp.c, 1, .14)); cor.addColorStop(1, rgb(sp.c, 1, 0));
-  ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(c.x, c.y, Rs * 3.4, 0, 7); ctx.fill();
-  for (let j = 0; j < 9; j++) {
-    const a = j * 2 * Math.PI / 9 + rnd() * .5 + (perf ? 0 : t * .01), len = Rs * (1.8 + rnd() * 1.6), w = .07 + rnd() * .08;
-    const g = ctx.createRadialGradient(c.x, c.y, Rs * .9, c.x, c.y, len);
-    g.addColorStop(0, rgb(sp.c, 1, .16)); g.addColorStop(1, rgb(sp.c, 1, 0));
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(c.x + Math.cos(a - w) * Rs * .9, c.y + Math.sin(a - w) * Rs * .9);
-    ctx.lineTo(c.x + Math.cos(a) * len, c.y + Math.sin(a) * len); ctx.lineTo(c.x + Math.cos(a + w) * Rs * .9, c.y + Math.sin(a + w) * Rs * .9); ctx.fill();
+  const pulse = STAR === 'corona' ? 1 + .05 * Math.sin(tt * 1.7) + .025 * Math.sin(tt * 4.1) : 1 + .025 * Math.sin(tt * 1.2);
+  for (const [r1, al, wt] of [[1.7, .62, 1.25], [3.3, .26, 1.08], [7, .09, 1]]) {
+    const R = Rs * r1 * pulse, g = ctx.createRadialGradient(cx, cy, Rs * .85, cx, cy, R);
+    g.addColorStop(0, rgb(sp.c, wt, al)); g.addColorStop(.3, rgb(sp.c, 1, al * .4)); g.addColorStop(1, rgb(sp.c, 1, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+  }
+  if (STAR === 'corona') {
+    // a flickering, uneven corona hugging the limb
+    for (let j = 0; j < 40; j++) {
+      const ang = j * Math.PI * 2 / 40 + .05 * Math.sin(tt * .3 + j);
+      const h = .5 + .5 * Math.sin(tt * (.9 + (j * 37 % 11) / 14) + j * 2.3 + 1.4 * Math.sin(tt * .45 + j * .7));
+      const d = Rs * (1.02 + .14 * h), rr2 = Rs * (.16 + .16 * h), x = cx + Math.cos(ang) * d, y = cy + Math.sin(ang) * d;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, rr2);
+      g.addColorStop(0, rgb(sp.c, 1.2, .2 * h + .04)); g.addColorStop(1, rgb(sp.c, 1, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr2, 0, 7); ctx.fill();
+    }
   }
   ctx.restore();
   const tex = starTex(id, sp, Rb);
-  ctx.save(); ctx.beginPath(); ctx.arc(c.x, c.y, Rs, 0, 7); ctx.clip();
-  ctx.translate(c.x, c.y); ctx.rotate(perf ? 0 : t * .03); ctx.drawImage(tex, -Rs, -Rs, Rs * 2, Rs * 2);
-  if (STAR === 'plasma') { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= .3; ctx.rotate(perf ? 0 : -t * .08); ctx.drawImage(tex, -Rs * 1.05, -Rs * 1.05, Rs * 2.1, Rs * 2.1); }
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, Rs, 0, 7); ctx.clip();
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(tt * .03); ctx.drawImage(tex, -Rs, -Rs, Rs * 2, Rs * 2);
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= .3; ctx.rotate(-tt * .11); ctx.drawImage(tex, -Rs * 1.05, -Rs * 1.05, Rs * 2.1, Rs * 2.1);
   ctx.restore();
-  if (STAR === 'plasma') {
+  // sunspots: groups at mid latitudes, carried round by (differential) rotation, foreshortened near the limb, growing and decaying
+  const nS = Math.max(2, (sp.spots || 0) + 2), dark = sp.spots ? 1 : .45, tilt = .22;
+  for (let k = 0; k < nS; k++) {
+    const per = 16 + k * 5, ph = tt / per + k * .43 + (perf ? .5 : 0), cyc = Math.floor(ph), f = ph - cyc, life = Math.pow(Math.sin(f * Math.PI), .6);
+    const r = rng(hashStr(id) + cyc * 31 + k * 977), lat = (r() < .5 ? -1 : 1) * (.14 + r() * .46), lon0 = r() * 7, size = Rs * (.06 + r() * .07) * life;
+    const lon = lon0 - 1.6 + f * 3.2 + tt * .02 * (1 - .3 * Math.sin(lat) ** 2);
+    for (const [dl, sc] of [[0, 1], [.13 + r() * .1, .55 + r() * .3], [-.09 - r() * .06, .35 + r() * .2]]) {
+      const L = lon + dl, x3 = Math.cos(lat) * Math.sin(L), y3 = Math.sin(lat), z = Math.cos(lat) * Math.cos(L);
+      if (z < .04 || size * sc < .6) continue;
+      const xr = x3 * Math.cos(tilt) - y3 * Math.sin(tilt), yr = x3 * Math.sin(tilt) + y3 * Math.cos(tilt);
+      const fade = Math.min(1, (z - .04) / .25) * dark, rad = size * sc;
+      ctx.save(); ctx.translate(cx + xr * Rs, cy + yr * Rs); ctx.rotate(Math.atan2(yr, xr)); ctx.scale(Math.max(.18, z), 1);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rad * 1.9);
+      g.addColorStop(0, `rgba(30,8,0,${.85 * fade})`); g.addColorStop(.32, `rgba(45,14,2,${.75 * fade})`); g.addColorStop(.42, `rgba(90,35,8,${.45 * fade})`); g.addColorStop(1, 'rgba(90,35,8,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rad * 1.9, 0, 7); ctx.fill();
+      // bright faculae just beside the spot, most visible near the limb
+      const fg = ctx.createRadialGradient(rad * 1.6, 0, 0, rad * 1.6, 0, rad * 2.2);
+      fg.addColorStop(0, `rgba(255,250,230,${.12 * (1 - z) * fade / dark})`); fg.addColorStop(1, 'rgba(255,250,230,0)');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(rad * 1.6, 0, rad * 2.2, 0, 7); ctx.fill();
+      ctx.restore();
+    }
+  }
+  // limb darkening, then a hot inner rim so the disc melts into its glow instead of ending at a hard edge
+  const ld = ctx.createRadialGradient(cx, cy, Rs * .45, cx, cy, Rs);
+  ld.addColorStop(0, rgb(sp.c, .35, 0)); ld.addColorStop(.75, rgb(sp.c, .35, .12)); ld.addColorStop(1, rgb(sp.c, .3, .42));
+  ctx.fillStyle = ld; ctx.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
+  ctx.globalCompositeOperation = 'lighter';
+  const rim = ctx.createRadialGradient(cx, cy, Rs * .86, cx, cy, Rs);
+  rim.addColorStop(0, rgb(sp.c, 1, 0)); rim.addColorStop(1, rgb(sp.c, 1.2, .35));
+  ctx.fillStyle = rim; ctx.fillRect(cx - Rs, cy - Rs, Rs * 2, Rs * 2);
+  ctx.restore();
+  if (STAR !== 'glow') {
     // prominences: glowing loops that rise from the edge, arc out and fade, each time somewhere new
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
     for (let j = 0; j < 4; j++) {
-      const ph = (perf ? .5 : t * .11) + j * .27, cyc = Math.floor(ph), f = ph - cyc, life = Math.sin(f * Math.PI);
-      const pr = rng(hashStr(id) + cyc * 13 + j), a0 = pr() * 7, span = .18 + pr() * .3, hgt = Rs * (.25 + pr() * .45) * (.4 + .6 * life);
-      const x0 = c.x + Math.cos(a0) * Rs, y0 = c.y + Math.sin(a0) * Rs, x1 = c.x + Math.cos(a0 + span) * Rs, y1 = c.y + Math.sin(a0 + span) * Rs;
-      const am = a0 + span / 2, cx = c.x + Math.cos(am) * (Rs + hgt * 2), cy = c.y + Math.sin(am) * (Rs + hgt * 2);
-      for (const [lw, al] of [[Rs * .14, .12], [Rs * .06, .35], [Rs * .025, .8]]) {
+      // each loop lives for under half of its cycle, then the spot stays quiet until the next one rises elsewhere
+      const ph = (perf ? .2 : t * .11) + j * .27, cyc = Math.floor(ph), f = (ph - cyc) / .45, life = f < 1 ? Math.sin(f * Math.PI) : 0;
+      if (life <= 0) continue;
+      const pr = rng(hashStr(id) + cyc * 13 + j), a0 = pr() * 7, span = .1 + pr() * .16, hgt = Rs * (.07 + pr() * .13) * (.4 + .6 * life);
+      const x0 = cx + Math.cos(a0) * Rs, y0 = cy + Math.sin(a0) * Rs, x1 = cx + Math.cos(a0 + span) * Rs, y1 = cy + Math.sin(a0 + span) * Rs;
+      const am = a0 + span / 2, qx = cx + Math.cos(am) * (Rs + hgt * 2), qy = cy + Math.sin(am) * (Rs + hgt * 2);
+      for (const [lw, al] of [[Rs * .1, .12], [Rs * .045, .35], [Rs * .02, .8]]) {
         ctx.strokeStyle = rgb(sp.c, 1.15, al * life); ctx.lineWidth = Math.max(1, lw);
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(qx, qy, x1, y1); ctx.stroke();
       }
     }
     ctx.restore();
   }
-  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(c.x, c.y, Rs, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
 }
 
 // Planets: every planet on the site gets its own type and colour scheme, chosen once from its position in the galaxy.
@@ -1022,15 +1093,19 @@ function drawPlanet(sp, x, y, pr, prb, L, t){
 
 function drawSystem(t, a){
   if (a <= 0 || !active) return;
-  const bh = !active.r, small = W < 600, c = {x: cam.ox + wx, y: cam.oy}, R0 = ws * Math.min(W, H) * (W > 900 ? .07 : small ? .09 : .075);
+  const bh = !active.r, small = W < 600, st = stage(), c = {x: cam.ox + wx, y: cam.oy};
+  const Rs0 = Math.max(16, Math.min(st.h * .085, st.w * .06, 42));
   ctx.save(); ctx.globalAlpha = a * wa;
-  if (bh) drawBH(c, ws * (W > 900 ? Math.min(W - 520, H * .82) : Math.min(W * .92, H * .34)), t);
-  else drawStar(active.id, c, R0 * .62, R0 / ws * .62, t);
-  const pls = X(active.id).p, base = 1.9, step = .95;
+  if (bh) drawBH(c, ws * (LAYOUT.startsWith('top') ? Math.min(st.w * .96, st.h * (W > 900 ? 1.3 : 1.85)) : W > 900 ? Math.min(W - 520, H * .82) : Math.min(W * .92, H * .34)), t);
+  else drawStar(active.id, c, Rs0 * ws, Rs0, t);
+  // Orbits fill the stage: the innermost clears the star, the outermost reaches the edge (leaving room for labels).
+  const pls = X(active.id).p, n = pls.length;
+  const rxMax = Math.max(Rs0 * 3, Math.min(st.w / 2 - (small ? 34 : 150), st.h * 1.6)), ryMax = st.h / 2 - (small ? 46 : 30);
+  const k = Math.min(small ? .95 : .45, ryMax / rxMax), rx0 = Math.min(rxMax, Math.max(Rs0 * 2.1, (Rs0 + 20) / k));
   const pts = pls.map((pl, i) => {
-    const rx = R0 * (base + i * step) * (small ? .85 : 1), ry = rx * .42;
-    const ang = i * 2 * Math.PI / pls.length - .9 + (perf ? 0 : t * .35 / (i + 1));
-    const sp = (PSPEC[active.id] || [])[i], prb = sp ? PSIZE[sp.type] * (small ? .8 : 1) : 6;
+    const rx = ws * (n < 2 ? rxMax : rx0 + (rxMax - rx0) * i / (n - 1)), ry = rx * k;
+    const ang = i * 2 * Math.PI / n - .9 + (perf ? 0 : t * .35 / (i + 1));
+    const sp = (PSPEC[active.id] || [])[i], prb = sp ? PSIZE[sp.type] * (small ? 1 : 1.1) : 6;
     return {i, rx, ry, sp, prb, x: c.x + Math.cos(ang) * rx, y: c.y + Math.sin(ang) * ry, pr: prb * ws, name: pl[0]};
   });
   for (const p of pts) {
@@ -1043,6 +1118,7 @@ function drawSystem(t, a){
   for (const p of pts) {
     const dx = c.x - p.x, dy = c.y - p.y, dl = Math.hypot(dx, dy) || 1;
     if (p.sp) drawPlanet(p.sp, p.x, p.y, p.pr, p.prb, {x: dx / dl, y: dy / dl}, t);
+    if (p.i === psel && p.i !== phov) { ctx.strokeStyle = HLA(.6); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(p.x, p.y, p.pr + 6, 0, 7); ctx.stroke(); ctx.lineWidth = 1; }
     if (p.i === phov) { ctx.strokeStyle = HLA(FX.a); ctx.lineWidth = 1.8; ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur * .7; ctx.beginPath(); ctx.arc(p.x, p.y, p.pr + 6, 0, 7); ctx.stroke(); ctx.lineWidth = 1; ctx.shadowBlur = 0; }
   }
   // Labels: default spot beside (or under, on phones) each planet, then nudged apart whenever two would overlap.
@@ -1064,7 +1140,7 @@ function drawSystem(t, a){
   planetXY = [];
   L.forEach((l, i) => {
     const cur = labOff[i] || 0; labOff[i] = cur + (tgt[i] - cur) * (perf ? 1 : .2);
-    const y = l.y + labOff[i], on = l.p.i === phov;
+    const y = l.y + labOff[i], on = l.p.i === phov || l.p.i === psel;
     if (Math.abs(labOff[i]) > 5) {
       ctx.strokeStyle = on ? HLA(.55) : 'rgba(233,237,255,.35)';
       ctx.beginPath(); ctx.moveTo(l.p.x, l.p.y); ctx.lineTo(Math.max(l.x, Math.min(l.x + l.w, l.p.x)), Math.max(y, Math.min(y + l.h, l.p.y))); ctx.stroke();
@@ -1072,7 +1148,7 @@ function drawSystem(t, a){
     card(ctx, l.x, y, l.w, l.h, on);
     monoFont(ctx, 12, 500); ctx.fillStyle = on ? '#ffe3e3' : '#e9edff'; ctx.fillText(l.p.name.toUpperCase(), l.x + 11, y + 16);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    planetXY.push({i: l.p.i, x: l.p.x, y: l.p.y, r: Math.max(20, l.p.pr + 8), lx: l.x, ly: y, lw: l.w, lh: l.h});
+    planetXY.push({i: l.p.i, x: l.p.x, y: l.p.y, r: Math.max(small ? 30 : 22, l.p.pr + 12), lx: l.x, ly: y, lw: l.w, lh: l.h});
   });
   ctx.restore();
 }
@@ -1164,7 +1240,11 @@ function fillPanel(n){
   ul.hidden = !tx.p.length; const hint = tx.p.length && !tx.done; $('#pHint').textContent = hint ? T().next : ''; $('#pHint').hidden = !hint;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   tx.p.forEach(([h, p, x], k) => {
-    const li = el('li'); li.append(el('h3', null, h), el('p', null, p)); ul.append(li);
+    const li = el('li'), hb = el('button', 'sech', h), h3 = el('h3'), body = el('div', 'secb'), box0 = el('div');
+    hb.type = 'button'; hb.id = 'sec' + k; h3.append(hb); body.append(box0);
+    li.append(h3, el('p', 'sum', p), body); ul.append(li);
+    hb.addEventListener('click', e => { e.stopPropagation(); if (!ul.classList.contains('tabs')) selectSec(psel === k ? -1 : k, true); });
+    li.addEventListener('click', e => { if (psel !== k && !e.target.closest('a,button,input,textarea,label')) selectSec(k, true); });
     if (x) {
       for (const en of x.entries || []) {
         const box = el('div', 'entry'); box.append(el('h4', null, en.t));
@@ -1173,17 +1253,37 @@ function fillPanel(n){
         if (en.b) { const bl = el('ul', 'bl'); for (const b of en.b) bl.append(el('li', null, b)); box.append(bl); }
         if (en.tags) { const tg = el('div', 'tags'); for (const t of en.tags) tg.append(el('span', null, t)); box.append(tg); }
         if (en.u && /^https:\/\/[^\s]+$/.test(en.u)) { const a = el('a', 'go sm', T().verify + ' \u2197'); a.href = en.u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.append(a); }
-        li.append(box);
+        box0.append(box);
       }
-      if (x.email) contactEmail(li, x.email);
-      if (x.form) contactForm(li);
+      if (x.email) contactEmail(box0, x.email);
+      if (x.form) contactForm(box0);
       const href = x.link && /^https:\/\/[^\s]+$/.test(x.link.href) ? x.link.href : '';
-      if (href) { const a = el('a', 'go', x.link.label + ' \u2197'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.append(a); }
-      else if ((x.entries ? !x.entries.length : true) && x.empty) li.append(el('p', 'empty', x.empty));
+      if (href) { const a = el('a', 'go', x.link.label + ' \u2197'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; box0.append(a); }
+      else if ((x.entries ? !x.entries.length : true) && x.empty) box0.append(el('p', 'empty', x.empty));
     }
     li.addEventListener('pointerenter', () => setPhov(k));
     li.addEventListener('pointerleave', () => setPhov(-1));
   });
+  const tabs = $('#ptabs'), useTabs = LAYOUT.endsWith('tabs') && tx.p.length > 1;
+  ul.classList.toggle('tabs', useTabs); ul.classList.toggle('acc', !useTabs);
+  tabs.replaceChildren(); tabs.hidden = !useTabs;
+  if (useTabs) tx.p.forEach(([h], k) => {
+    const b = el('button', 'chip', h); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'sec' + k);
+    b.addEventListener('click', () => selectSec(k, false)); b.addEventListener('pointerenter', () => setPhov(k)); b.addEventListener('pointerleave', () => setPhov(-1));
+    tabs.append(b);
+  });
+  selectSec(useTabs || tx.p.length === 1 ? 0 : -1, false);
+}
+function selectSec(i, scroll){
+  psel = i;
+  const lis = [...$('#planets').children];
+  lis.forEach((l, k) => { l.classList.toggle('open', k === i); const b = l.querySelector('.sech'); if (b) b.setAttribute('aria-expanded', String(k === i)); });
+  $('#ptabs').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  if (scroll && i >= 0 && lis[i]) {
+    const li = lis[i], pn = $('#panel');
+    setTimeout(() => li.scrollIntoView({block: li.offsetHeight < pn.clientHeight * .85 ? 'center' : 'start', behavior: perf ? 'auto' : 'smooth'}), perf ? 0 : 400);
+  }
+  render();
 }
 
 // ---- Contact: the page never transmits anything itself. The form only composes a mailto: link
@@ -1292,7 +1392,7 @@ cv.addEventListener('pointerup', e => {
   else if (view === 'system') {
     const hit = pickPlanet(e.clientX, e.clientY);
     setPhov(hit ? hit.i : -1);
-    if (hit) $('#planets').children[hit.i].scrollIntoView({block: 'nearest', behavior: perf ? 'auto' : 'smooth'});
+    if (hit) selectSec(hit.i, true);
   }
 });
 cv.addEventListener('pointercancel', () => { dragging = null; body.classList.remove('dragging'); render(); });
@@ -1350,7 +1450,7 @@ function applyLang(l){
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
   $('#nav').setAttribute('aria-label', t.nav); $('#peek').setAttribute('aria-label', t.menu); $('#langs').setAttribute('aria-label', t.langs);
   $('#perf').setAttribute('aria-label', t.perf); $('#brand').setAttribute('aria-label', t.home); $('#dockSec .beacon').setAttribute('aria-label', t.sec); $('#dockTel .beacon').setAttribute('aria-label', t.tel); cv.setAttribute('aria-label', t.canvas);
-  if (active) { const keep = phov; fillPanel(active); setPhov(keep); }
+  if (active) { const keep = phov, ks = psel; fillPanel(active); setPhov(keep); selectSec(ks, false); }
   audit(); stats(); render();
 }
 function setLang(l){
