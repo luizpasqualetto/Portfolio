@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z13Ir/I78IMNEeOFosNG/6RhOkvkJlcyquINTwsSJbU=' 'report-sample'; style-src 'sha256-FlGIoh6k4bqDsaxNmQggXj2WyUgpSm1QT1++jBWOoaU=' 'report-sample'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n7Jmke81HGnCH9QHK/SHWNFqWGtkjL91/fIXbHIqbr4=' 'report-sample'; style-src 'sha256-yE/8lEKdwNgq8S6hNqEDniX+pvEbq3T1Wae/2NO7+4c=' 'report-sample'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Luiz Pasqualetto · Portfolio</title>
 <style>
@@ -138,6 +138,7 @@ summary::-webkit-details-marker{display:none}
 .dock.right .beacon::after{background:var(--ice);box-shadow:0 0 14px 3px rgba(143,211,255,.5)}
 @keyframes beaconPulse{0%,100%{opacity:.45}50%{opacity:1}}
 .dock:focus-within .beacon,.dock.show .beacon,.dock.open .beacon{opacity:0;pointer-events:none}
+.dock.hush:not(.open) details{transform:translateY(calc(100% + 18px));opacity:0}.dock.hush:not(.open) .beacon{opacity:1;pointer-events:auto}
 @keyframes breathe{0%,100%{box-shadow:0 0 10px rgba(204,28,28,.22),inset 0 0 8px rgba(204,28,28,.08)}50%{box-shadow:0 0 24px rgba(204,28,28,.45),inset 0 0 14px rgba(204,28,28,.16)}}
 .chip[aria-current=true],#perf[aria-pressed=true],#planets>li.hl{animation:breathe 2.1s ease-in-out infinite}
 .perf *,.perf *::before{transition:none!important;animation:none!important;backdrop-filter:none!important}
@@ -269,7 +270,7 @@ const UI = {
     perf:'Performance mode', role:'Cloud Engineer', home:'Luiz Pasqualetto, back to the galaxy', back:'← Back to the galaxy', next:'Full page for this system comes next. Planets in orbit are its sections.', nextSolo:'The full About me page comes next.', verify:'Verify credential', copy:'Copy address', copied:'Copied', copyFail:'Select the address to copy it', write:'Write an email',
     fName:'Your name', fEmail:'Your email', fMsg:'Message', fSend:'Prepare email', fSubj:'Portfolio contact from', fReady:'Your message is ready. Open it in your email app to send it, or copy it and send it to the address above.',
     fOpen:'Open in email app', fCopy:'Copy message', fNote:'Nothing is sent from this page: your own email app sends the message, so your details never pass through this site.', fErr:'Please fill in every field with a valid email address.',
-    sec:'Security self-audit', note:'Checked live in your browser. In production the same rules ship as HTTP headers from the CDN: CSP, HSTS, X-Content-Type-Options and frame-ancestors.',
+    sec:'Security self-audit', ver:'Site version', note:'Checked live in your browser. In production the same rules ship as HTTP headers from the CDN: CSP, HSTS, X-Content-Type-Options and frame-ancestors.',
     nav:'Star systems', langs:'Language', menu:'Show menu', fromCore:'ly from the core', core:'supermassive black hole at the galactic core', ondemand:'on-demand render', continuous:'continuous', tel:'Telemetry',
     telNote:'Measured locally in your browser and never sent anywhere. No identifiers such as IP address, device or location are shown.',
     stats:['Frame rate','Frame time','Input latency','Server response (TTFB)','Page load','Page size','Connection RTT (est.)','Stars rendered','Render mode','Resolution scale','View'],
@@ -289,7 +290,7 @@ const UI = {
     perf:'Modo desempenho', role:'Engenheiro de Nuvem', home:'Luiz Pasqualetto, voltar à galáxia', back:'← Voltar à galáxia', next:'A página completa deste sistema vem a seguir. Os planetas em órbita são as suas seções.', nextSolo:'A página completa Sobre mim vem a seguir.', verify:'Verificar credencial', copy:'Copiar endereço', copied:'Copiado', copyFail:'Selecione o endereço para copiar', write:'Escrever um e-mail',
     fName:'Seu nome', fEmail:'Seu e-mail', fMsg:'Mensagem', fSend:'Preparar e-mail', fSubj:'Contato pelo portfólio de', fReady:'Sua mensagem está pronta. Abra no seu app de e-mail para enviar, ou copie e envie para o endereço acima.',
     fOpen:'Abrir no app de e-mail', fCopy:'Copiar mensagem', fNote:'Nada é enviado por esta página: o seu próprio app de e-mail envia a mensagem, então seus dados nunca passam por este site.', fErr:'Preencha todos os campos com um endereço de e-mail válido.',
-    sec:'Autoauditoria de segurança', note:'Verificado ao vivo no seu navegador. Em produção, as mesmas regras são enviadas pela CDN como cabeçalhos HTTP: CSP, HSTS, X-Content-Type-Options e frame-ancestors.',
+    sec:'Autoauditoria de segurança', ver:'Versão do site', note:'Verificado ao vivo no seu navegador. Em produção, as mesmas regras são enviadas pela CDN como cabeçalhos HTTP: CSP, HSTS, X-Content-Type-Options e frame-ancestors.',
     nav:'Sistemas estelares', langs:'Idioma', menu:'Mostrar menu', fromCore:'anos-luz do núcleo', core:'buraco negro supermassivo no núcleo galáctico', ondemand:'renderização sob demanda', continuous:'contínua', tel:'Telemetria',
     telNote:'Medido localmente no seu navegador e nunca enviado. Nenhum identificador, como endereço IP, dispositivo ou localização, é exibido.',
     stats:['Taxa de quadros','Tempo de quadro','Latência de entrada','Resposta do servidor (TTFB)','Carregamento da página','Tamanho da página','RTT da conexão (est.)','Estrelas renderizadas','Modo de renderização','Escala de resolução','Visualização'],
@@ -685,7 +686,7 @@ function home(){ return {z: 1, fx: 0, fy: 0, ox: W / 2, oy: H / 2, px: 0, py: 0}
 
 function resize(){
   const dpr = Math.min(window.devicePixelRatio || 1, perf ? 1 : 2);
-  dprUsed = dpr; W = innerWidth; H = innerHeight; placeStage(); S = TALL() ? Math.min((W / 2 - 20) / (.88 * .62), (H / 2 - 100) / .88) : WIDE() ? Math.min((W / 2 - 24) / .88, (H / 2 - 34) / (.88 * .6)) : Math.min(W, H) * (W < 600 ? .5 : .43);
+  dprUsed = dpr; W = innerWidth; H = innerHeight; placeStage(); S = TALL() ? Math.min((W / 2 - 20) / (.88 * .62), (H / 2 - 100) / .88) : WIDE() ? Math.min((W / 2 - 24) / .88, (H / 2 - 34) / (.88 * .6)) : W <= 900 ? Math.min((W / 2 - 24) / .88, (H / 2 - 60) / (.88 * .6)) : Math.min(W, H) * .43;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (view === 'galaxy' && !anim) Object.assign(cam, home());
   else if (view === 'system') { const c = sysCenter(); cam.ox = c.x; cam.oy = c.y; }
@@ -1529,6 +1530,7 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
+const VERSION = '1.2';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
@@ -1537,6 +1539,7 @@ function audit(){
   const csp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
   const https = location.protocol === 'https:';
   const rows = [
+    [T().ver, 'v' + VERSION, true],
     [A[0][0], csp ? A[0][1] : A[0][2], csp], [A[1][0], evalBlocked ? A[1][1] : A[1][2], evalBlocked], [A[2][0], cookies, cOk],
     [A[3][0], String(ext), ext === 0], [A[4][0], A[4][1], true], [A[5][0], A[5][1], true], [A[6][0], A[6][1], true],
     [A[7][0], https ? 'HTTPS' : location.protocol.replace(':', '').toUpperCase(), https], [A[8][0], String(violations), violations === 0]
@@ -1557,10 +1560,15 @@ function audit(){
   renderViol();
 }
 $('#sec').addEventListener('toggle', audit);
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') document.querySelectorAll('.dock.hush').forEach(d => { if (!d.matches(':hover')) d.classList.remove('hush'); }); }, {passive: true});
 document.querySelectorAll('.dock').forEach(d => {
   const det = d.querySelector('details');
   d.querySelector('.beacon').addEventListener('click', () => d.classList.toggle('show'));
-  det.addEventListener('toggle', () => d.classList.toggle('open', det.open));
+  det.addEventListener('toggle', () => {
+    d.classList.toggle('open', det.open);
+    if (!det.open) { d.classList.remove('show'); d.classList.add('hush'); if (d.contains(document.activeElement)) document.activeElement.blur(); }
+  });
+  d.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !det.open) d.classList.remove('hush'); });
 });
 
 // Telemetry: everything here is measured locally and only performance numbers are shown.
