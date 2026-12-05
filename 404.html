@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rGLiD0g8YkbCiQFxLJjPtklAuPA4eQb+zkbf9xVAfaw='; style-src 'sha256-AV6JEjljYueepzdmgyHhCLlb/7s3eZV8luP5F7jyuuA='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rGLiD0g8YkbCiQFxLJjPtklAuPA4eQb+zkbf9xVAfaw='; style-src 'sha256-pjaXKFKCfRE2kMyg0KsIC8JGMZA4WEOtifHll3Uh0VA='; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>404 · Swallowed by a black hole · Luiz Pasqualetto</title>
@@ -33,7 +33,23 @@ h1{margin:.2em 0 .3em;font-size:clamp(30px,5vw,46px);line-height:1.05;font-weigh
 .go:hover{box-shadow:0 0 30px var(--accg),inset 0 0 14px var(--accg)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (max-width:600px){#brand b{font-size:17px}main{bottom:max(6vh,28px)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* chamfered monospace controls, matching the portfolio */
+:root{--mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--hudFill:rgba(8,14,32,.74)}
+.code,h1,.go,#brand b{font-family:var(--mono);text-transform:uppercase}
+.code{font-size:13px;letter-spacing:.14em}
+h1{letter-spacing:.06em;font-size:clamp(26px,4.2vw,40px)}
+#brand b{font-size:18px;letter-spacing:.1em}
+.lang{border:0;background:none;padding:0;gap:8px}
+.go,.lang button{--k:var(--hud);--f:var(--hudFill);border:1px solid var(--hudDim);border-radius:0;box-shadow:none;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:
+  linear-gradient(135deg,transparent 6.4px,var(--k) 6.4px 8px,transparent 8px) 0 0/12px 12px no-repeat,
+  linear-gradient(315deg,transparent 6.4px,var(--k) 6.4px 8px,transparent 8px) 100% 100%/12px 12px no-repeat,
+  linear-gradient(var(--k),var(--k)) 10px 0/24px 1.5px no-repeat,linear-gradient(var(--k),var(--k)) calc(100% - 10px) 100%/24px 1.5px no-repeat,var(--f)}
+.go{font-size:13px;letter-spacing:.12em;padding:12px 26px}
+.go:hover{box-shadow:none;border-color:var(--acc);--f:rgba(20,30,60,.85)}
+.lang button[aria-pressed=true]{--k:#ff4a4a;--f:rgba(120,10,14,.38);border-color:rgba(204,28,28,.5)}
+@media (max-width:600px){#brand b{font-size:15px}}</style>
 </head>
 <body>
 <canvas id="sky" role="img" aria-label="The digits 4, 0, 4 spiralling into a glowing black hole."></canvas>

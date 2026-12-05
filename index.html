@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-ui="c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y4Qtv8irPI0ntXqaOJvFuvGPVmkrouh+PS49OT4bxiM=' 'report-sample'; style-src 'sha256-um80vdGJN6GN4F+lXb9gsD/n1JJxPibRGTXsH0UNWlE=' 'report-sample'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JJgJ/MHcFSJQMDkAGiCzB3ELWj//mrqA2WPhIGgHMh0=' 'report-sample'; style-src 'sha256-TrXhh8d+spXZ7LNz93ZwK4k1yps8dPq9MbdlQ26FWPA=' 'report-sample'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Luiz Pasqualetto · Portfolio</title>
 <style>
@@ -154,6 +154,37 @@ summary::-webkit-details-marker{display:none}
  footer{flex-wrap:wrap}footer .dock.open{flex:1 1 100%;order:-1}
  footer{padding:10px 12px}
 }
+
+/* ===== Interface style: monospace HUD controls with chamfered (diagonally cut) corners ===== */
+:root{--mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--hudFill:rgba(8,14,32,.74);--hudRed:#ff4a4a}
+[data-ui] .chip,[data-ui] .go,[data-ui] .lang,[data-ui] .lang button,[data-ui] details,[data-ui] #planets>li,[data-ui] .tags span,[data-ui] .fld input,[data-ui] .fld textarea,[data-ui] .fout,[data-ui] #panel{border-radius:0}
+[data-ui] .chip,[data-ui] .go,[data-ui] summary,[data-ui] .vbtn,[data-ui] #panel h2,[data-ui] #planets h3,[data-ui] .entry h4,[data-ui] .tags span,[data-ui] .fld label,[data-ui] .coords,[data-ui] #brand b,[data-ui] #brand small,[data-ui] #planets .entry .st,[data-ui] .tsum,[data-ui] #audit b,[data-ui] #tele b,[data-ui] .vhead b{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
+[data-ui] .chip,[data-ui] .go{font-size:13px;font-weight:500;padding:8px 18px}
+[data-ui] #panel h2{font-size:clamp(24px,3vw,34px);letter-spacing:.06em;font-weight:600}
+[data-ui] #planets h3{font-size:14px}[data-ui] .entry h4{font-size:13px;letter-spacing:.06em}
+[data-ui] .coords.who{font-size:15px;letter-spacing:.06em}[data-ui] .coords.who span{font-size:13px;letter-spacing:.12em}
+[data-ui] #brand b{font-size:18px;letter-spacing:.1em}[data-ui] #brand small{font-size:11px;letter-spacing:.16em;color:var(--hud)}
+[data-ui] .tags span{font-size:11px;letter-spacing:.08em}
+[data-ui] #audit b,[data-ui] #tele b,[data-ui] .tsum{font-size:12px;letter-spacing:.04em;text-transform:none}
+[data-ui] summary{font-size:12px;letter-spacing:.12em}
+[data-ui] .lang{border:0;background:none;padding:0;gap:8px;backdrop-filter:none}
+[data-ui] .lang button{min-width:52px;border:1px solid var(--hudDim);background:var(--hudFill)}
+[data-ui] .lang button[aria-pressed=true]{background:rgba(120,10,14,.38)}
+[data-ui] .fld input,[data-ui] .fld textarea{font-family:var(--mono);font-size:15px}
+[data-ui] .fld input:focus,[data-ui] .fld textarea:focus{border-color:var(--hud);box-shadow:0 0 0 1px var(--hud),0 0 14px rgba(143,211,255,.25)}
+[data-ui] .chip:hover,[data-ui] .go:hover{border-color:var(--hud)}
+@media (max-width:900px){[data-ui] #panel{border-radius:0}}
+
+/* C: chamfered corners cut on the diagonal, with the cut edges drawn in */
+[data-ui=c] :is(.chip,.go,.lang button,#planets>li,details){--k:var(--hud);--f:var(--hudFill);border:1px solid var(--hudDim);
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:
+  linear-gradient(135deg,transparent 6.4px,var(--k) 6.4px 8px,transparent 8px) 0 0/12px 12px no-repeat,
+  linear-gradient(315deg,transparent 6.4px,var(--k) 6.4px 8px,transparent 8px) 100% 100%/12px 12px no-repeat,
+  linear-gradient(var(--k),var(--k)) 10px 0/24px 1.5px no-repeat,linear-gradient(var(--k),var(--k)) calc(100% - 10px) 100%/24px 1.5px no-repeat,var(--f)}
+[data-ui=c] :is(.chip[aria-current=true],#perf[aria-pressed=true],.lang button[aria-pressed=true],#planets>li.hl,.go.send){--k:var(--hudRed);--f:rgba(100,10,14,.22);border-color:rgba(204,28,28,.5);color:#ffd9d9}
+@keyframes chamferBreathe{0%,100%{background-color:rgba(100,10,14,.18);border-color:rgba(204,28,28,.4)}50%{background-color:rgba(140,16,22,.3);border-color:rgba(255,74,74,.85)}}
+[data-ui=c] :is(.chip[aria-current=true],#perf[aria-pressed=true],#planets>li.hl){animation:chamferBreathe 2.1s ease-in-out infinite}
+[data-ui=c] .tags span{border:1px solid var(--hudDim);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
 </style>
 </head>
 <body>
@@ -517,14 +548,27 @@ function hlFx(t){
   return {a: .75, blur: perf ? 0 : 18, halo: false};
 }
 function rr(c, x, y, w, h, r){ c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+const UIS = document.documentElement.dataset.ui || 'a';
+const MONO = 'ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace';
+function monoFont(c, size, weight){ c.font = `${weight || 500} ${size}px ${MONO}`; if ('letterSpacing' in c) c.letterSpacing = '1.4px'; }
 function card(c, x, y, w, h, hl){
-  if (hl && FX.halo) { c.strokeStyle = HLA(.13); c.lineWidth = 7; rr(c, x - 1, y - 1, w + 2, h + 2, 11); c.stroke(); }
-  c.fillStyle = 'rgba(4,5,12,.8)';
+  const k = hl ? HLA(Math.min(1, FX.a + .2)) : 'rgba(143,211,255,.85)';
+  c.fillStyle = hl ? 'rgba(42,6,10,.86)' : 'rgba(6,10,24,.84)';
   if (hl) { c.shadowColor = HLA(.85); c.shadowBlur = FX.blur; }
-  rr(c, x, y, w, h, 9); c.fill(); c.shadowBlur = 0;
-  c.strokeStyle = hl ? HLA(FX.a * .8) : 'rgba(143,211,255,.3)'; c.lineWidth = hl ? 1.4 : 1;
-  if (hl) { c.shadowColor = HLA(.9); c.shadowBlur = FX.blur * .6; }
-  rr(c, x, y, w, h, 9); c.stroke(); c.shadowBlur = 0; c.lineWidth = 1;
+  if (UIS === 'c') {
+    const q = Math.min(7, h / 3);
+    c.beginPath(); c.moveTo(x + q, y); c.lineTo(x + w, y); c.lineTo(x + w, y + h - q); c.lineTo(x + w - q, y + h); c.lineTo(x, y + h); c.lineTo(x, y + q); c.closePath();
+    c.fill(); c.shadowBlur = 0; c.strokeStyle = hl ? HLA(.5) : 'rgba(143,211,255,.22)'; c.lineWidth = 1; c.stroke();
+    c.strokeStyle = k; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y + q); c.lineTo(x + q, y); c.lineTo(x + q + 14, y); c.moveTo(x + w, y + h - q); c.lineTo(x + w - q, y + h); c.lineTo(x + w - q - 14, y + h); c.stroke();
+  } else {
+    const L = Math.min(8, h / 2.8);
+    c.fillRect(x, y, w, h); c.shadowBlur = 0;
+    c.strokeStyle = hl ? HLA(.45) : 'rgba(143,211,255,.2)'; c.lineWidth = 1; c.strokeRect(x + .5, y + .5, w - 1, h - 1);
+    c.strokeStyle = k; c.lineWidth = 1.6; c.beginPath();
+    for (const [cx, cy, dx, dy] of [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]]) { c.moveTo(cx + dx * L, cy); c.lineTo(cx, cy); c.lineTo(cx, cy + dy * L); }
+    c.stroke();
+  }
+  c.lineWidth = 1;
 }
 const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
 
@@ -666,10 +710,9 @@ function drawNetwork(t, a){
   // First lay out each label card beside its star, then nudge cards apart if any overlap.
   const LB = NODES.map(n => {
     const p = P[n.id], tx = X(n.id), sub = false;
-    const f1 = `600 ${small ? 13 : 14}px system-ui,sans-serif`, f2 = '12px system-ui,sans-serif';
-    ctx.font = f1; let bw = ctx.measureText(tx.l).width;
-    if (sub) { ctx.font = f2; bw = Math.max(bw, ctx.measureText(tx.n).width); }
-    return {n, p, tx, sub, f1, f2, x: p.x + 7, y: p.y - 17, w: bw + 14, h: sub ? 39 : 24};
+    const f1 = small ? 12 : 13, f2 = 12, up = tx.l.toUpperCase(), pre = UIS === 'b' ? '\u203a ' : '';
+    monoFont(ctx, f1, 600); let bw = ctx.measureText(pre + up).width;
+    return {n, p, tx, sub, f1, f2, up, pre, x: p.x + 8, y: p.y - 18, w: bw + 22, h: sub ? 40 : 27};
   });
   const tg = LB.map(() => 0);
   for (let it = 0; it < 8; it++) for (let i = 0; i < LB.length; i++) for (let j = i + 1; j < LB.length; j++) {
@@ -696,8 +739,9 @@ function drawNetwork(t, a){
     }
     card(ctx, L.x, y, L.w, L.h, !!(on || near));
     labelRects.push({n, x: L.x, y, w: L.w, h: L.h});
-    ctx.fillStyle = '#e9edff'; ctx.font = L.f1; ctx.fillText(tx.l, L.x + 7, y + 16);
-    if (L.sub) { ctx.fillStyle = '#9aa3c7'; ctx.font = L.f2; ctx.fillText(tx.n, L.x + 7, y + 31); }
+    monoFont(ctx, L.f1, 600); ctx.fillStyle = on || near ? '#ffe3e3' : '#e9edff';
+    ctx.fillText((on && L.pre ? L.pre : L.pre ? '  ' : '') + L.up, L.x + 11, y + 18);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   });
   ctx.restore();
 }
@@ -831,7 +875,7 @@ function drawStar(id, c, Rs, Rb, t){
     ctx.setLineDash([2, 9]); ctx.strokeStyle = rgb(sp.c, 1, .55); ctx.beginPath(); ctx.arc(0, 0, Rs * 2.55, 0, 7); ctx.stroke(); ctx.setLineDash([]);
     for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; ctx.beginPath(); ctx.moveTo(Math.cos(a) * Rs * 2.4, Math.sin(a) * Rs * 2.4); ctx.lineTo(Math.cos(a) * Rs * 2.75, Math.sin(a) * Rs * 2.75); ctx.stroke(); }
     ctx.restore();
-    ctx.fillStyle = rgb(sp.c, 1, .85); ctx.font = '600 11px system-ui,sans-serif'; ctx.fillText(sp.cls, c.x + Rs * 1.9, c.y - Rs * 1.9);
+    ctx.fillStyle = rgb(sp.c, 1, .85); ctx.font = `600 11px ${MONO}`; ctx.fillText(sp.cls, c.x + Rs * 1.9, c.y - Rs * 1.9);
     return;
   }
   // photo and plasma: a granulated photosphere with limb darkening, a glowing corona and soft streamers
@@ -1002,12 +1046,12 @@ function drawSystem(t, a){
     if (p.i === phov) { ctx.strokeStyle = HLA(FX.a); ctx.lineWidth = 1.8; ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur * .7; ctx.beginPath(); ctx.arc(p.x, p.y, p.pr + 6, 0, 7); ctx.stroke(); ctx.lineWidth = 1; ctx.shadowBlur = 0; }
   }
   // Labels: default spot beside (or under, on phones) each planet, then nudged apart whenever two would overlap.
-  ctx.font = '13px system-ui,sans-serif';
+  monoFont(ctx, 12, 500);
   const L = pts.map(p => {
-    const tw = ctx.measureText(p.name).width;
+    const tw = ctx.measureText(p.name.toUpperCase()).width + 6;
     const tx0 = small ? Math.max(12, Math.min(W - 12 - tw, p.x - tw / 2)) : (p.x + p.pr + 12 + tw > W - 8 ? p.x - p.pr - 12 - tw : p.x + p.pr + 12);
     const ty0 = small ? p.y + p.pr + 19 : p.y + 4;
-    return {p, x: tx0 - 7, y: ty0 - 15, w: tw + 14, h: 22};
+    return {p, x: tx0 - 8, y: ty0 - 16, w: tw + 16, h: 24};
   });
   const tgt = L.map(() => 0);
   for (let it = 0; it < 8; it++) for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
@@ -1026,7 +1070,8 @@ function drawSystem(t, a){
       ctx.beginPath(); ctx.moveTo(l.p.x, l.p.y); ctx.lineTo(Math.max(l.x, Math.min(l.x + l.w, l.p.x)), Math.max(y, Math.min(y + l.h, l.p.y))); ctx.stroke();
     }
     card(ctx, l.x, y, l.w, l.h, on);
-    ctx.fillStyle = '#e9edff'; ctx.fillText(l.p.name, l.x + 7, y + 15);
+    monoFont(ctx, 12, 500); ctx.fillStyle = on ? '#ffe3e3' : '#e9edff'; ctx.fillText(l.p.name.toUpperCase(), l.x + 11, y + 16);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     planetXY.push({i: l.p.i, x: l.p.x, y: l.p.y, r: Math.max(20, l.p.pr + 8), lx: l.x, ly: y, lw: l.w, lh: l.h});
   });
   ctx.restore();
