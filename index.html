@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x239DH5Ac6LmrMW/DdsNo9568MEeabZhwmBHrxh/Fmw=' 'report-sample'; style-src 'sha256-g4GK+S040iOSrn5JAMySe819oZLpPUfrx5yWmMPaMI4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yemj4Egpxe9aPb/PSd20FKhhdhE69gHvYYmRFQFrOYA=' 'report-sample'; style-src 'sha256-g4GK+S040iOSrn5JAMySe819oZLpPUfrx5yWmMPaMI4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23cc1c1c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%23ff4a4a%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
 <title>Luiz Pasqualetto · Portfolio</title>
@@ -381,11 +381,11 @@ const TXT = {
         {t:'Fluid Metering',st:'Dec 2019 – 2024',
          d:'Oversaw the company’s technical growth, bringing new technologies into its existing products and services.'}]}],
       ['Side Projects','Things I build on my own time to learn, experiment and have fun.',{entries:[
-        {t:'Planet Merge',st:'In development · Godot 4 · plays in the browser',d:'A merge puzzle set in space. Drop celestial bodies into a containment field: two of the same kind merge into the next size up, from an asteroid to a Sun, and two Suns collapse into a black hole. It reuses this site\u2019s own planets, stars and colours, so it feels like one more star system.',
+        {t:'Planet Merge',st:'Playable now · Godot 4 · plays in the browser',d:'A merge puzzle set in space. Drop celestial bodies into a containment field: two of the same kind merge into the next size up, from an asteroid to a Sun, and two Suns collapse into a black hole. It reuses this site\u2019s own planets, stars and colours, so it feels like one more star system.',
          b:['Built in Godot 4 with statically typed GDScript, exported to the web with the Compatibility (WebGL 2) renderer as a single-threaded build, so it runs in mobile browsers without special server headers.',
             'Eleven tiers of bodies, physics-based merging, a local top-10 highscore table saved in your browser, and sound that starts only after your first tap.',
-            'Matches the site: English and Brazilian Portuguese (it opens in the language you picked here), touch, mouse and keyboard controls, and a performance mode that turns off glow, particles and rotation.',
-            'Hosting plan: served from this domain under its own path, with its own Content Security Policy, deployed automatically from GitHub to AWS. Later: an online leaderboard on API Gateway, Lambda and DynamoDB that replays each run to check the score.'],
+            'Matches the site: English and Brazilian Portuguese, touch, mouse and keyboard controls, and a performance mode that turns off glow, particles and rotation.',
+            'Hosting: live today on GitHub Pages as its own site. Next it moves to this domain under its own path, with its own Content Security Policy, deployed automatically from GitHub to AWS. Later: an online leaderboard on API Gateway, Lambda and DynamoDB that replays each run to check the score.'],
          tags:['Godot 4','GDScript','WebGL 2','WebAssembly','Game design'],see:'apps'},
         {t:'This website',st:'In development · hosting coming soon',d:'A galaxy-themed portfolio built from scratch as a single hand-written HTML file: no frameworks, no build step and no third-party code. Everything on screen, from the rotating galaxies to the black hole, is drawn live with the Canvas 2D API.',
          b:['Security first: a hash-pinned Content Security Policy lets only this page’s own code run, with no cookies, trackers, web fonts or third-party requests. The self-audit at the bottom of the page checks this live in your browser.',
@@ -438,10 +438,10 @@ const TXT = {
         {t:'Unity Junior Programmer',st:'Learning pathway · Unity Learn'},
         {t:'Unity Essentials',st:'Learning pathway · Unity Learn'},
         {t:'Unity',st:'LinkedIn Skill Assessment · Passed'}]}]]},
-    apps:{done:1,l:'Applications',n:'Orion Launch Bay',i:'Games and tools I build that run right here in your browser. Each one opens as its own page on this site, and nothing needs to be installed.',p:[
+    apps:{done:1,l:'Applications',n:'Orion Launch Bay',i:'Games and tools I build that run right in your browser, with nothing to install.',p:[
       ['Planet Merge','A merge puzzle in space: drop planets, match twins, grow a Sun.',{entries:[
-        {t:'Planet Merge',st:'Coming soon · free · no sign-up',d:'Drop celestial bodies into the field and merge matching pairs into bigger ones, from asteroids all the way to a Sun. Play with touch, mouse or keyboard, in English or Portuguese. Your highscores stay in your own browser.',
-         tags:['Puzzle','Mobile and desktop','EN / PT-BR'],play:{href:'/games/planet-merge/',live:0},see:'projects'}]}]]},
+        {t:'Planet Merge',st:'Free · no sign-up · opens in a new tab',d:'Drop celestial bodies into the field and merge matching pairs into bigger ones, from asteroids all the way to a Sun. Play with touch, mouse or keyboard, in English or Portuguese. Your highscores stay in your own browser.',
+         tags:['Puzzle','Mobile and desktop','EN / PT-BR'],play:{href:'https://luizpasqualetto.github.io/planet-merge/',live:1},see:'projects'}]}]]},
     contact:{done:1,l:'Contact',n:'Deep Space Relay',i:'Open a channel: write to me directly, connect on LinkedIn or compose a message below.',p:[
       ['Email','The most direct way to reach me.',{email:'lfpasqualetto@gmail.com'}],
       ['LinkedIn','Connect with me and see my full professional history.',{link:{href:'https://www.linkedin.com/in/luiz-pasqualetto/',label:'linkedin.com/in/luiz-pasqualetto'}}],
@@ -502,11 +502,11 @@ const TXT = {
         {t:'Fluid Metering',st:'dez 2019 – 2024',
          d:'Supervisionei o crescimento técnico da empresa, aplicando novas tecnologias aos produtos e serviços existentes.'}]}],
       ['Projetos Pessoais','Coisas que construo no meu tempo livre para aprender, experimentar e me divertir.',{entries:[
-        {t:'Planet Merge',st:'Em desenvolvimento · Godot 4 · roda no navegador',d:'Um quebra-cabeça de fusão no espaço. Solte corpos celestes em um campo de contenção: dois do mesmo tipo se fundem no tamanho seguinte, de um asteroide até um Sol, e dois Sóis colapsam em um buraco negro. Ele reaproveita os planetas, estrelas e cores deste site, então parece mais um sistema estelar.',
+        {t:'Planet Merge',st:'Já dá para jogar · Godot 4 · roda no navegador',d:'Um quebra-cabeça de fusão no espaço. Solte corpos celestes em um campo de contenção: dois do mesmo tipo se fundem no tamanho seguinte, de um asteroide até um Sol, e dois Sóis colapsam em um buraco negro. Ele reaproveita os planetas, estrelas e cores deste site, então parece mais um sistema estelar.',
          b:['Feito no Godot 4 com GDScript tipado, exportado para a web com o renderizador Compatibility (WebGL 2) em uma build de thread única, para rodar em navegadores de celular sem cabeçalhos especiais no servidor.',
             'Onze níveis de corpos, fusões com física, um placar local dos 10 melhores salvo no seu navegador e som que só começa depois do seu primeiro toque.',
-            'Combina com o site: inglês e português do Brasil (abre no idioma que você escolheu aqui), controles por toque, mouse e teclado, e um modo desempenho que desliga brilho, partículas e rotação.',
-            'Plano de hospedagem: servido neste domínio em um caminho próprio, com sua própria Política de Segurança de Conteúdo, publicado automaticamente do GitHub para a AWS. Depois: um placar online com API Gateway, Lambda e DynamoDB que reproduz cada partida para conferir a pontuação.'],
+            'Combina com o site: inglês e português do Brasil, controles por toque, mouse e teclado, e um modo desempenho que desliga brilho, partículas e rotação.',
+            'Hospedagem: no ar hoje no GitHub Pages como um site próprio. Depois ele vem para este domínio em um caminho próprio, com sua própria Política de Segurança de Conteúdo, publicado automaticamente do GitHub para a AWS. Mais adiante: um placar online com API Gateway, Lambda e DynamoDB que reproduz cada partida para conferir a pontuação.'],
          tags:['Godot 4','GDScript','WebGL 2','WebAssembly','Design de jogos'],see:'apps'},
         {t:'Este site',st:'Em desenvolvimento · hospedagem em breve',d:'Um portfólio com tema de galáxia, construído do zero como um único arquivo HTML escrito à mão: sem frameworks, sem etapa de build e sem código de terceiros. Tudo na tela, das galáxias girando ao buraco negro, é desenhado em tempo real com a API Canvas 2D.',
          b:['Segurança em primeiro lugar: uma Política de Segurança de Conteúdo fixada por hash permite executar apenas o código da própria página, sem cookies, rastreadores, fontes web ou requisições de terceiros. A autoauditoria no rodapé verifica isso ao vivo no seu navegador.',
@@ -559,10 +559,10 @@ const TXT = {
         {t:'Unity Junior Programmer',st:'Trilha de aprendizado · Unity Learn'},
         {t:'Unity Essentials',st:'Trilha de aprendizado · Unity Learn'},
         {t:'Unity',st:'Avaliação de competências do LinkedIn · Aprovado'}]}]]},
-    apps:{done:1,l:'Aplicações',n:'Base de Lançamento Órion',i:'Jogos e ferramentas que eu crio e que rodam aqui mesmo no seu navegador. Cada um abre como uma página própria deste site, sem precisar instalar nada.',p:[
+    apps:{done:1,l:'Aplicações',n:'Base de Lançamento Órion',i:'Jogos e ferramentas que eu crio e que rodam direto no seu navegador, sem instalar nada.',p:[
       ['Planet Merge','Um quebra-cabeça de fusão no espaço: solte planetas, junte pares, faça crescer um Sol.',{entries:[
-        {t:'Planet Merge',st:'Em breve · gratuito · sem cadastro',d:'Solte corpos celestes no campo e junte pares iguais em corpos maiores, de asteroides até um Sol. Jogue com toque, mouse ou teclado, em português ou inglês. Seus recordes ficam no seu próprio navegador.',
-         tags:['Quebra-cabeça','Celular e computador','PT-BR / EN'],play:{href:'/games/planet-merge/',live:0},see:'projects'}]}]]},
+        {t:'Planet Merge',st:'Gratuito · sem cadastro · abre em uma nova aba',d:'Solte corpos celestes no campo e junte pares iguais em corpos maiores, de asteroides até um Sol. Jogue com toque, mouse ou teclado, em português ou inglês. Seus recordes ficam no seu próprio navegador.',
+         tags:['Quebra-cabeça','Celular e computador','PT-BR / EN'],play:{href:'https://luizpasqualetto.github.io/planet-merge/',live:1},see:'projects'}]}]]},
     contact:{done:1,l:'Contato',n:'Relé do Espaço Profundo',i:'Abra um canal: escreva diretamente para mim, conecte-se no LinkedIn ou escreva uma mensagem abaixo.',p:[
       ['E-mail','A forma mais direta de falar comigo.',{email:'lfpasqualetto@gmail.com'}],
       ['LinkedIn','Conecte-se comigo e veja meu histórico profissional completo.',{link:{href:'https://www.linkedin.com/in/luiz-pasqualetto/',label:'linkedin.com/in/luiz-pasqualetto'}}],
@@ -1295,9 +1295,11 @@ function fillPanel(n){
         if (en.b) { const bl = el('ul', 'bl'); for (const b of en.b) bl.append(el('li', null, b)); box.append(bl); }
         if (en.tags) { const tg = el('div', 'tags'); for (const t of en.tags) tg.append(el('span', null, t)); box.append(tg); }
         if (en.play || en.see) { const row = el('div', 'crow');
-          // Launch link: only a same-origin path under /games/ is accepted, and it opens in the same tab (the game has its own Back to site).
-          if (en.play) { const ok = /^\/games\/[a-z0-9-]+\/$/.test(en.play.href);
-            if (en.play.live && ok) { const a = el('a', 'go play', '\u25B6 ' + T().play); a.href = en.play.href; row.append(a); }
+          // Launch link, allow-listed: a same-origin /games/<name>/ path (same tab; the game has its own Back to site)
+          // or one of my own GitHub Pages sites (new tab, no opener or referrer, like every other external link here).
+          if (en.play) { const own = /^\/games\/[a-z0-9-]+\/$/.test(en.play.href), ext = /^https:\/\/luizpasqualetto\.github\.io\/[a-z0-9-]+\/$/.test(en.play.href);
+            if (en.play.live && (own || ext)) { const a = el('a', 'go play', '\u25B6 ' + T().play + (ext ? ' \u2197' : '')); a.href = en.play.href;
+              if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } row.append(a); }
             else { const s = el('span', 'go soon', '\u25B6 ' + T().soon); s.setAttribute('aria-disabled', 'true'); row.append(s); } }
           if (en.see && byId[en.see]) { const a = el('a', 'go', en.see === 'apps' ? T().toApp : T().toProj); a.href = '#' + en.see;
             a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); goTo(en.see, en.t); }); row.append(a); }
@@ -1575,7 +1577,7 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
-const VERSION = '1.4';  // bump on every release; shown in the security self-audit
+const VERSION = '1.5';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
