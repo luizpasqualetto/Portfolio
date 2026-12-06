@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CbhaoQxgcrbrZVzKvZrkxecvlfGnM8N+OfwWn+wBGvU=' 'report-sample'; style-src 'sha256-qEJHPABXofW0mCW3UFsSwqQKhtsRePiLN15UaQCA6qE=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CDZ8b42zOEVb571K63HqWquctX4RtGJPTenksQIHmEg=' 'report-sample'; style-src 'sha256-99I0JHcRgWg/UGq90GrIQrMch9tQ+AHbaeiJNf8xvMM=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23cc1c1c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%23ff4a4a%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
@@ -15,7 +15,7 @@
    COLOUR and TYPE: deep space black, starlight ice blue, signal red for selection; system sans for reading, self-hosted JetBrains Mono for the console UI
    LAYOUT: full-bleed sky with nothing beside it; details appear on hover and inside each system */
 @font-face{font-family:"JBMono";src:url(/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
-:root{--bg:#04050c;--ink:#e9edff;--dim:#9aa3c7;--soft:#c8cff0;--ice:#8fd3ff;--gold:#ffcf8a;--hl:rgb(204,28,28);--ok:#7dffb0;--line:rgba(143,211,255,.22);--glass:rgba(8,12,30,.66);color-scheme:dark}
+:root{--bg:#04050c;--ink:#e9edff;--dim:#9aa3c7;--soft:#c8cff0;--ice:#8fd3ff;--gold:#ffcf8a;--hl:rgb(204,28,28);--ok:#7dffb0;--line:rgba(143,211,255,.22);--glass:rgba(26,27,32,.8);--gTop:#25272d;--gBot:#131418;--gEdge:rgba(160,166,180,.35);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
@@ -40,7 +40,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 :focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 .hint{font-size:13px;color:var(--dim)}
 .warping #nav{opacity:.25}
-#panel{position:fixed;top:0;right:0;bottom:70px;z-index:3;width:min(430px,100%);padding:100px 26px 90px;overflow-y:auto;background:linear-gradient(90deg,rgba(8,12,30,0),var(--glass) 14%);opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s,transform .45s,visibility .45s}
+#panel{position:fixed;top:0;right:0;bottom:70px;z-index:3;width:min(430px,100%);padding:100px 26px 90px;overflow-y:auto;background:linear-gradient(90deg,rgba(26,27,32,0),var(--glass) 14%);opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s,transform .45s,visibility .45s}
 .sys #panel.open{opacity:1;visibility:visible;transform:none}
 .sys.warping #panel.open{opacity:0;transform:translateX(40px)}
 #panel h2{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:.35em 0 .15em;font-weight:600}
@@ -78,7 +78,7 @@ button.go{background:none;font:inherit;font-size:14px;cursor:pointer}
 .cform{display:grid;gap:12px;margin-top:12px}
 .fld{display:grid;gap:5px}
 .fld label{font-size:13px;color:var(--soft)}
-.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(4,5,12,.6);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;resize:vertical}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(12,12,14,.7);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;resize:vertical}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3px rgba(143,211,255,.18)}
 .send{justify-self:start;margin-top:0}
 #planets .fnote{font-size:12px;color:var(--dim);line-height:1.45}
@@ -117,7 +117,7 @@ summary::-webkit-details-marker{display:none}
 }
 
 /* ===== Interface style: monospace HUD controls with chamfered (diagonally cut) corners ===== */
-:root{--mono:"JBMono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--boxA:.75;--hudFill:linear-gradient(135deg,rgba(8,14,32,var(--boxA)),rgba(8,14,32,calc(var(--boxA)*.68)));--hudRed:#ff4a4a}
+:root{--mono:"JBMono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--boxA:.75;--hudFill:linear-gradient(135deg,rgba(40,42,48,.92),rgba(18,19,23,.9));--hudRed:#ff4a4a}
 [data-ui] .chip,[data-ui] .go,[data-ui] #planets>li,[data-ui] .tags span,[data-ui] .fld input,[data-ui] .fld textarea,[data-ui] .fout,[data-ui] #panel{border-radius:0}
 [data-ui] .chip,[data-ui] .go,[data-ui] summary,[data-ui] .vbtn,[data-ui] #panel h2,[data-ui] #planets h3,[data-ui] .entry h4,[data-ui] .tags span,[data-ui] .fld label,[data-ui] .coords,[data-ui] #brand b,[data-ui] #brand small,[data-ui] #planets .entry .st,[data-ui] .tsum,[data-ui] #audit b,[data-ui] #tele b,[data-ui] .vhead b{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
 [data-ui] .chip,[data-ui] .go{font-size:13px;font-weight:500;padding:8px 18px}
@@ -145,8 +145,8 @@ summary::-webkit-details-marker{display:none}
 [data-ui=c] .tags span{border:1px solid var(--hudDim);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
 
 /* ===== Star-system layout ===== */
-body.lay-top #panel{top:var(--stage,45%);left:0;right:0;bottom:0;width:auto;height:auto;padding:6px max(18px,calc((100% - 820px)/2)) 60px;background:linear-gradient(180deg,rgba(4,5,12,0),rgba(4,5,12,.82) 34px,rgba(4,5,12,.9));border:0;border-radius:0;transform:translateY(24px)}
-body.lay-top.wide #panel{top:var(--hdr,96px);left:50%;right:0;bottom:0;padding:12px 18px 40px;background:linear-gradient(90deg,rgba(4,5,12,0),rgba(4,5,12,.86) 28px,rgba(4,5,12,.92));transform:translateX(24px)}
+body.lay-top #panel{top:var(--stage,45%);left:0;right:0;bottom:0;width:auto;height:auto;padding:6px max(18px,calc((100% - 820px)/2)) 60px;background:linear-gradient(180deg,rgba(10,10,12,0),rgba(14,15,18,.9) 34px,rgba(10,10,12,.95));border:0;border-radius:0;transform:translateY(24px)}
+body.lay-top.wide #panel{top:var(--hdr,96px);left:50%;right:0;bottom:0;padding:12px 18px 40px;background:linear-gradient(90deg,rgba(10,10,12,0),rgba(14,15,18,.9) 28px,rgba(10,10,12,.95));transform:translateX(24px)}
 body.lay-top #panel h2{margin-top:.25em}
 .phead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 body.lay-top .phead h2{flex:1 1 auto}
@@ -160,7 +160,7 @@ body.lay-top .phead h2{flex:1 1 auto}
 #planets>li.open .secb{grid-template-rows:1fr}
 #planets .secb>div{overflow:hidden;min-height:0}
 #planets>li.open{border-color:rgba(204,28,28,.55)}
-[data-ui=c] #planets>li.open,[data-ui=c] #planets>li.open.hl{--k:var(--hudRed);--f:linear-gradient(135deg,rgba(10,14,30,.92),rgba(16,10,22,.86));border-color:rgba(204,28,28,.55);color:inherit;animation:none;box-shadow:none}
+[data-ui=c] #planets>li.open,[data-ui=c] #planets>li.open.hl{--k:var(--hudRed);--f:linear-gradient(135deg,rgba(70,16,20,.75),rgba(30,31,36,.95) 45%,rgba(16,17,20,.95));border-color:rgba(204,28,28,.55);color:inherit;animation:none;box-shadow:none}
 #planets.tabs>li:not(.open){display:none}
 #planets.tabs .sech{cursor:auto}#planets.tabs .sech::after{display:none}
 #ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
@@ -170,8 +170,8 @@ body.lay-top .phead h2{flex:1 1 auto}
 /* ===== Console bar (v1.6): name and controls on row 1, a cd prompt listing the star systems on row 2 =====
    Audit and telemetry are dropdowns of the bar. Under 1024 px the controls fold into one SYS menu and the
    systems into a cd list, so nothing wraps, overlaps or runs off the screen. */
-#bar{position:fixed;top:8px;left:max(1.5vw,8px);right:max(1.5vw,8px);z-index:6;border:1px solid rgba(143,211,255,.3);background:rgba(6,9,22,.9);font-family:var(--mono);backdrop-filter:blur(6px)}
-.perf #bar{background:#060916}
+#bar{position:fixed;top:8px;left:max(1.5vw,8px);right:max(1.5vw,8px);z-index:6;border:1px solid var(--gEdge);background:linear-gradient(180deg,rgba(37,39,45,.95),rgba(19,20,24,.95));font-family:var(--mono);backdrop-filter:blur(6px)}
+.perf #bar{background:var(--gBot)}
 #bar .r1{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 10px}
 #bar .ctl{display:flex;align-items:center;gap:6px}
 .tb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:6px 10px;border:1px solid var(--hudDim);background:transparent;color:var(--ink);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer;list-style:none}
@@ -186,12 +186,12 @@ body.lay-top .phead h2{flex:1 1 auto}
 .car::after{content:"\25be";color:var(--ice)}
 details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b4"}
 #bar .tsum{margin:0;color:var(--soft)}#ssum{color:var(--ok)!important}
-.pnl{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,calc(100vw - 24px));max-height:calc(100vh - var(--hdr,100px) - 16px);max-height:calc(100dvh - var(--hdr,100px) - 16px);overflow-y:auto;overscroll-behavior:contain;padding:10px 14px;background:rgba(6,9,22,.97);border:1px solid rgba(143,211,255,.4);box-shadow:0 14px 34px rgba(0,0,0,.55);font:13px/1.5 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--dim);cursor:pointer}
+.pnl{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,calc(100vw - 24px));max-height:calc(100vh - var(--hdr,100px) - 16px);max-height:calc(100dvh - var(--hdr,100px) - 16px);overflow-y:auto;overscroll-behavior:contain;padding:10px 14px;background:linear-gradient(180deg,#1f2126,#111215);border:1px solid var(--gEdge);box-shadow:0 14px 34px rgba(0,0,0,.55);font:13px/1.5 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--dim);cursor:pointer}
 .pnl :is(button,a){cursor:pointer}
 .ptl{margin:0 0 6px;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
 .ptl::before{content:"$ "}
 #sysBtn,#cur,#navlist .pr2{display:none}
-#nav{display:flex;align-items:center;gap:2px;padding:3px 8px;border-top:1px dashed rgba(143,211,255,.22);transition:opacity .5s}
+#nav{display:flex;align-items:center;gap:2px;padding:3px 8px;border-top:1px dashed rgba(160,166,180,.25);transition:opacity .5s}
 #nav .pr{flex:none;color:var(--ice);font-size:12px;white-space:nowrap;padding-right:6px}
 #navlist{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
 #navlist::-webkit-scrollbar{display:none}
@@ -207,7 +207,7 @@ details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b
  #bar{top:6px;left:6px;right:6px}
  #sysBtn,#cur{display:inline-flex}
  #bar .r1{position:static;padding:2px 8px}
- #bar .ctl{display:none;position:absolute;right:-1px;top:calc(100% + 6px);width:min(380px,calc(100vw - 12px));max-height:calc(100vh - var(--hdr,110px) - 14px);max-height:calc(100dvh - var(--hdr,110px) - 14px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:8px;padding:10px;background:rgba(6,9,22,.98);border:1px solid rgba(143,211,255,.4);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ #bar .ctl{display:none;position:absolute;right:-1px;top:calc(100% + 6px);width:min(380px,calc(100vw - 12px));max-height:calc(100vh - var(--hdr,110px) - 14px);max-height:calc(100dvh - var(--hdr,110px) - 14px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:8px;padding:10px;background:linear-gradient(180deg,#1f2126,#111215);border:1px solid var(--gEdge);box-shadow:0 14px 34px rgba(0,0,0,.55)}
  .sysopen #bar .ctl{display:flex}
  #bar .ctl .tb{width:100%;justify-content:flex-start;min-height:44px}
  #bar .ctl .tsum{margin-left:auto}
@@ -219,7 +219,7 @@ details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b
  #cur{flex:1;justify-content:space-between;min-height:40px;text-transform:none;letter-spacing:.02em;overflow:hidden}
  #cur .cl{overflow:hidden;text-overflow:ellipsis}
  .sys #cur{color:#ffd9d9;border-color:rgba(255,74,74,.5)}
- #navlist{display:none;position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);flex-direction:column;gap:2px;padding:8px;max-height:calc(100vh - var(--hdr,110px) - 14px);max-height:calc(100dvh - var(--hdr,110px) - 14px);overflow-y:auto;background:rgba(6,9,22,.98);border:1px solid rgba(143,211,255,.4);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ #navlist{display:none;position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);flex-direction:column;gap:2px;padding:8px;max-height:calc(100vh - var(--hdr,110px) - 14px);max-height:calc(100dvh - var(--hdr,110px) - 14px);overflow-y:auto;background:linear-gradient(180deg,#1f2126,#111215);border:1px solid var(--gEdge);box-shadow:0 14px 34px rgba(0,0,0,.55)}
  .navopen #navlist{display:flex}
  #navlist .cd{min-height:44px;text-align:left;font-size:14px;padding:8px 10px}
  .pn{padding-left:0}.pn .tb{min-width:44px;min-height:40px}
@@ -612,8 +612,8 @@ const MONO = '"JBMono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Li
 function monoFont(c, size, weight){ c.font = `${weight || 500} ${size}px ${MONO}`; if ('letterSpacing' in c) c.letterSpacing = '1.4px'; }
 function card(c, x, y, w, h, hl){
   const k = hl ? HLA(Math.min(1, FX.a + .2)) : 'rgba(143,211,255,.85)';
-  if (hl) c.fillStyle = `rgba(42,6,10,${Math.min(.95, BOXA + .06)})`;
-  else { const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, `rgba(6,10,24,${BOXA})`); g.addColorStop(1, `rgba(6,10,24,${BOXA * .68})`); c.fillStyle = g; }
+  if (hl) c.fillStyle = `rgba(52,14,18,${Math.min(.95, BOXA + .1)})`;
+  else { const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, `rgba(40,42,48,${BOXA + .1})`); g.addColorStop(1, `rgba(18,19,23,${BOXA + .05})`); c.fillStyle = g; }
   if (hl) { c.shadowColor = HLA(.85); c.shadowBlur = FX.blur; }
   if (UIS === 'c') {
     const q = Math.min(7, h / 3);
