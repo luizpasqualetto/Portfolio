@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r8tUXBYsMRHqgCjqSBti5tsRZmGzO4UwzawHP9vXcPI=' 'report-sample'; style-src 'sha256-99I0JHcRgWg/UGq90GrIQrMch9tQ+AHbaeiJNf8xvMM=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rhwtN7pfydjPLHwMT0EvFac0tzAk1+s5ciH6TnZilZ4=' 'report-sample'; style-src 'sha256-CS7wUC7dm/mb3n/JsKDiRzwzD6yqllr7b9mY6Vb6bKo=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23cc1c1c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%23ff4a4a%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%2334d67c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%237dffb0%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
 <title>Luiz Pasqualetto · Portfolio</title>
 <style>
 /* VOICE: calm mission control, a professional's portfolio told as a night-sky map
@@ -15,7 +15,7 @@
    COLOUR and TYPE: deep space black, starlight ice blue, signal red for selection; system sans for reading, self-hosted JetBrains Mono for the console UI
    LAYOUT: full-bleed sky with nothing beside it; details appear on hover and inside each system */
 @font-face{font-family:"JBMono";src:url(/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
-:root{--bg:#04050c;--ink:#e9edff;--dim:#9aa3c7;--soft:#c8cff0;--ice:#8fd3ff;--gold:#ffcf8a;--hl:rgb(204,28,28);--ok:#7dffb0;--line:rgba(143,211,255,.22);--glass:rgba(26,27,32,.8);--gTop:#25272d;--gBot:#131418;--gEdge:rgba(160,166,180,.35);color-scheme:dark}
+:root{--bg:#04050c;--ink:#e9edff;--dim:#9aa3c7;--soft:#c8cff0;--ice:#8fd3ff;--gold:#ffcf8a;--hl:rgb(0,184,230);--ok:#7dffb0;--line:rgba(143,211,255,.22);--glass:rgba(26,27,32,.8);--gTop:#25272d;--gBot:#131418;--gEdge:rgba(160,166,180,.35);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
@@ -23,20 +23,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next"
 #sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 .dragging #sky{cursor:grabbing}.hovering #sky{cursor:pointer}
 #brand{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
-#brand svg{flex:none;filter:drop-shadow(0 0 6px rgba(204,28,28,.8))}
-#brand b{display:block;font-size:21px;font-weight:700;line-height:1.15;color:#ff4a4a;text-shadow:0 0 14px rgba(204,28,28,.75),0 0 2px rgba(204,28,28,.9)}
+#brand svg{flex:none;filter:drop-shadow(0 0 6px rgba(52,214,124,.8))}
+#brand b{display:block;font-size:21px;font-weight:700;line-height:1.15;color:#7dffb0;text-shadow:0 0 14px rgba(52,214,124,.75),0 0 2px rgba(52,214,124,.9)}
 #brand small{display:block;font-size:12px;color:var(--soft)}
-@keyframes brandBreathe{0%,100%{text-shadow:0 0 10px rgba(204,28,28,.55),0 0 2px rgba(204,28,28,.8)}50%{text-shadow:0 0 22px rgba(204,28,28,.95),0 0 4px rgba(204,28,28,1)}}
+@keyframes brandBreathe{0%,100%{text-shadow:0 0 10px rgba(52,214,124,.55),0 0 2px rgba(52,214,124,.8)}50%{text-shadow:0 0 22px rgba(52,214,124,.95),0 0 4px rgba(52,214,124,1)}}
 @keyframes caretBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
 #brand b{animation:brandBreathe 2.1s ease-in-out infinite}
 #brand .mono{display:none}
-#brand .caret{display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.1em;background:#ff4a4a;box-shadow:0 0 6px rgba(204,28,28,.9);animation:caretBlink .9s step-end infinite}
+#brand .caret{display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.1em;background:#7dffb0;box-shadow:0 0 6px rgba(52,214,124,.9);animation:caretBlink .9s step-end infinite}
 #brand .caret[hidden]{display:none}
-#brand:hover b{text-shadow:0 0 22px rgba(204,28,28,.95),0 0 3px rgba(204,28,28,1)}
+#brand:hover b{text-shadow:0 0 22px rgba(52,214,124,.95),0 0 3px rgba(52,214,124,1)}
 button{font:inherit;color:var(--ink);cursor:pointer}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:14px;backdrop-filter:blur(6px)}
 .chip:hover{border-color:var(--ice)}
-.chip[aria-current=true]{border-color:rgba(204,28,28,.6);background:rgba(204,28,28,.1);box-shadow:0 0 16px rgba(204,28,28,.35),inset 0 0 10px rgba(204,28,28,.12)}
+.chip[aria-current=true]{border-color:rgba(0,184,230,.6);background:rgba(0,184,230,.1);box-shadow:0 0 16px rgba(0,184,230,.35),inset 0 0 10px rgba(0,184,230,.12)}
 :focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 .hint{font-size:13px;color:var(--dim)}
 .warping #nav{opacity:.25}
@@ -54,7 +54,7 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 #planets{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
 #planets>li{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);transition:border-color .25s,background .25s,box-shadow .25s}
 #planets[hidden]{display:none}
-#planets>li.hl{border-color:rgba(204,28,28,.6);background:rgba(204,28,28,.07);box-shadow:0 0 20px rgba(204,28,28,.3),inset 0 0 14px rgba(204,28,28,.1)}
+#planets>li.hl{border-color:rgba(0,184,230,.6);background:rgba(0,184,230,.07);box-shadow:0 0 20px rgba(0,184,230,.3),inset 0 0 14px rgba(0,184,230,.1)}
 #planets h3{margin:0 0 3px;font-size:16px}#planets p{margin:0;color:var(--soft);font-size:15px}
 .entry{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .entry h4{margin:0;font-size:15px}
@@ -65,8 +65,8 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags span{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ice)}
 #planets .empty{margin-top:10px;font-size:13px;color:var(--dim);font-style:italic}
-.go.play{border-color:rgba(204,28,28,.6);box-shadow:0 0 14px rgba(204,28,28,.25)}
-.go.play:hover{border-color:#ff4a4a}
+.go.play{border-color:rgba(0,184,230,.6);box-shadow:0 0 14px rgba(0,184,230,.25)}
+.go.play:hover{border-color:#33d6ff}
 .go.soon{color:var(--dim);border-style:dashed;cursor:default;opacity:.6}
 .perf .go.play{box-shadow:none}
 .go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
@@ -108,7 +108,7 @@ summary::-webkit-details-marker{display:none}
 #viol dd.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
 #viol .crow .go{margin-top:2px}
 .dock.hush:not(.open) details{transform:translateY(calc(100% + 18px));opacity:0}.dock.hush:not(.open) .beacon{opacity:1;pointer-events:auto}
-@keyframes breathe{0%,100%{box-shadow:0 0 10px rgba(204,28,28,.22),inset 0 0 8px rgba(204,28,28,.08)}50%{box-shadow:0 0 24px rgba(204,28,28,.45),inset 0 0 14px rgba(204,28,28,.16)}}
+@keyframes breathe{0%,100%{box-shadow:0 0 10px rgba(0,184,230,.22),inset 0 0 8px rgba(0,184,230,.08)}50%{box-shadow:0 0 24px rgba(0,184,230,.45),inset 0 0 14px rgba(0,184,230,.16)}}
 .chip[aria-current=true],#planets>li.hl{animation:breathe 2.1s ease-in-out infinite}
 .perf *,.perf *::before{transition:none!important;animation:none!important;backdrop-filter:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -117,7 +117,7 @@ summary::-webkit-details-marker{display:none}
 }
 
 /* ===== Interface style: monospace HUD controls with chamfered (diagonally cut) corners ===== */
-:root{--mono:"JBMono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--boxA:.75;--hudFill:linear-gradient(135deg,rgba(40,42,48,.92),rgba(18,19,23,.9));--hudRed:#ff4a4a}
+:root{--mono:"JBMono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--boxA:.75;--hudFill:linear-gradient(135deg,rgba(40,42,48,.92),rgba(18,19,23,.9));--hudRed:#33d6ff}
 [data-ui] .chip,[data-ui] .go,[data-ui] #planets>li,[data-ui] .tags span,[data-ui] .fld input,[data-ui] .fld textarea,[data-ui] .fout,[data-ui] #panel{border-radius:0}
 [data-ui] .chip,[data-ui] .go,[data-ui] summary,[data-ui] .vbtn,[data-ui] #panel h2,[data-ui] #planets h3,[data-ui] .entry h4,[data-ui] .tags span,[data-ui] .fld label,[data-ui] .coords,[data-ui] #brand b,[data-ui] #brand small,[data-ui] #planets .entry .st,[data-ui] .tsum,[data-ui] #audit b,[data-ui] #tele b,[data-ui] .vhead b{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
 [data-ui] .chip,[data-ui] .go{font-size:13px;font-weight:500;padding:8px 18px}
@@ -139,8 +139,8 @@ summary::-webkit-details-marker{display:none}
   linear-gradient(135deg,transparent 6.4px,var(--k) 6.4px 8px,transparent 8px) 0 0/12px 12px no-repeat,
   linear-gradient(315deg,transparent 6.4px,var(--k) 6.4px 8px,transparent 8px) 100% 100%/12px 12px no-repeat,
   linear-gradient(var(--k),var(--k)) 10px 0/24px 1.5px no-repeat,linear-gradient(var(--k),var(--k)) calc(100% - 10px) 100%/24px 1.5px no-repeat,var(--f)}
-[data-ui=c] :is(.chip[aria-current=true],#planets>li.hl,.go.send){--k:var(--hudRed);--f:rgba(100,10,14,.22);border-color:rgba(204,28,28,.5);color:#ffd9d9}
-@keyframes chamferBreathe{0%,100%{background-color:rgba(100,10,14,.18);border-color:rgba(204,28,28,.4)}50%{background-color:rgba(140,16,22,.3);border-color:rgba(255,74,74,.85)}}
+[data-ui=c] :is(.chip[aria-current=true],#planets>li.hl,.go.send){--k:var(--hudRed);--f:rgba(0,52,72,.22);border-color:rgba(0,184,230,.5);color:#d6f7ff}
+@keyframes chamferBreathe{0%,100%{background-color:rgba(0,52,72,.18);border-color:rgba(0,184,230,.4)}50%{background-color:rgba(0,52,72,.3);border-color:rgba(51,214,255,.85)}}
 [data-ui=c] :is(.chip[aria-current=true],#planets>li.hl){animation:chamferBreathe 2.1s ease-in-out infinite}
 [data-ui=c] .tags span{border:1px solid var(--hudDim);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
 
@@ -159,14 +159,14 @@ body.lay-top .phead h2{flex:1 1 auto}
 #planets .secb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease}
 #planets>li.open .secb{grid-template-rows:1fr}
 #planets .secb>div{overflow:hidden;min-height:0}
-#planets>li.open{border-color:rgba(204,28,28,.55)}
-[data-ui=c] #planets>li.open,[data-ui=c] #planets>li.open.hl{--k:var(--hudRed);--f:linear-gradient(135deg,rgba(70,16,20,.75),rgba(30,31,36,.95) 45%,rgba(16,17,20,.95));border-color:rgba(204,28,28,.55);color:inherit;animation:none;box-shadow:none}
+#planets>li.open{border-color:rgba(0,184,230,.55)}
+[data-ui=c] #planets>li.open,[data-ui=c] #planets>li.open.hl{--k:var(--hudRed);--f:linear-gradient(135deg,rgba(0,52,72,.75),rgba(30,31,36,.95) 45%,rgba(16,17,20,.95));border-color:rgba(0,184,230,.55);color:inherit;animation:none;box-shadow:none}
 #planets.tabs>li:not(.open){display:none}
 #planets.tabs .sech{cursor:auto}#planets.tabs .sech::after{display:none}
 #ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 #ptabs[hidden]{display:none}
 #ptabs .chip{min-height:40px;font-size:12px;padding:7px 14px}
-[data-ui=c] #ptabs .chip[aria-selected=true]{--k:var(--hudRed);--f:rgba(100,10,14,.3);border-color:rgba(204,28,28,.6);color:#ffd9d9}
+[data-ui=c] #ptabs .chip[aria-selected=true]{--k:var(--hudRed);--f:rgba(0,52,72,.3);border-color:rgba(0,184,230,.6);color:#d6f7ff}
 /* ===== Console bar (v1.6): name and controls on row 1, a cd prompt listing the star systems on row 2 =====
    Audit and telemetry are dropdowns of the bar. Under 1024 px the controls fold into one SYS menu and the
    systems into a cd list, so nothing wraps, overlaps or runs off the screen. */
@@ -177,7 +177,7 @@ body.lay-top .phead h2{flex:1 1 auto}
 .tb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:6px 10px;border:1px solid var(--hudDim);background:transparent;color:var(--ink);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer;list-style:none}
 .tb:hover{border-color:var(--hud)}
 .tb::-webkit-details-marker{display:none}
-#perf[aria-pressed=true]{border-color:rgba(255,74,74,.6);background:rgba(204,28,28,.22);color:#ffd9d9}
+#perf[aria-pressed=true]{border-color:rgba(51,214,255,.6);background:rgba(0,184,230,.22);color:#d6f7ff}
 #langs{display:flex;gap:4px}#langs .tb{min-width:44px}
 #langs .tb[aria-pressed=true]{border-color:var(--hud);background:rgba(143,211,255,.16)}
 .dd{position:relative}
@@ -198,11 +198,11 @@ details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b
 .cd{flex:none;min-height:34px;padding:5px 8px;border:0;background:none;color:var(--soft);font:400 12px/1 var(--mono);white-space:nowrap;cursor:pointer}
 .cd b{font-weight:400;color:var(--dim)}
 .cd:hover{color:var(--ink);background:rgba(143,211,255,.08)}
-.cd[aria-current=true]{color:#ffd9d9;background:rgba(204,28,28,.25);box-shadow:inset 0 0 0 1px rgba(255,74,74,.6)}
-.cd[aria-current=true] b{color:#ff6b6b}
+.cd[aria-current=true]{color:#d6f7ff;background:rgba(0,184,230,.25);box-shadow:inset 0 0 0 1px rgba(51,214,255,.6)}
+.cd[aria-current=true] b{color:#33d6ff}
 .pn{flex:none;margin-left:auto;display:flex;gap:4px;padding-left:8px}
 .pn .tb{min-width:40px;min-height:34px;padding:4px 8px;font-size:15px}
-[data-ui] #bar #brand b{font-size:17px}
+[data-ui] #bar #brand b{font-size:20px;line-height:1.05}[data-ui] #bar #brand small{margin-top:1px}
 @media (max-width:1023px){
  #bar{top:6px;left:6px;right:6px}
  #sysBtn,#cur{display:inline-flex}
@@ -218,7 +218,7 @@ details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b
  #nav .pr{padding:0}
  #cur{flex:1;justify-content:space-between;min-height:40px;text-transform:none;letter-spacing:.02em;overflow:hidden}
  #cur .cl{overflow:hidden;text-overflow:ellipsis}
- .sys #cur{color:#ffd9d9;border-color:rgba(255,74,74,.5)}
+ .sys #cur{color:#d6f7ff;border-color:rgba(51,214,255,.5)}
  #navlist{display:none;position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);flex-direction:column;gap:2px;padding:8px;max-height:calc(100vh - var(--hdr,110px) - 14px);max-height:calc(100dvh - var(--hdr,110px) - 14px);overflow-y:auto;background:linear-gradient(180deg,#1f2126,#111215);border:1px solid var(--gEdge);box-shadow:0 14px 34px rgba(0,0,0,.55)}
  .navopen #navlist{display:flex}
  #navlist .cd{min-height:44px;text-align:left;font-size:14px;padding:8px 10px}
@@ -228,8 +228,8 @@ details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b
 @media (max-width:600px){#nav .pf{display:none}}
 /* phones held sideways: both rows share one line so the bar stays short */
 @media (max-height:540px) and (min-width:640px) and (max-width:1023px){#bar{display:flex;align-items:center}#bar .r1{flex:none}#nav{flex:1;border-top:0;border-left:1px dashed rgba(143,211,255,.22)}#nav .pf{display:none}}
-@media (max-width:600px){[data-ui] #bar #brand b{font-size:14px;letter-spacing:.07em}[data-ui] #bar #brand small{font-size:10px;letter-spacing:.12em}#bar #brand svg{width:24px;height:24px}#bar #brand{gap:7px}}
-@media (max-width:340px){[data-ui] #bar #brand b{font-size:12.5px;letter-spacing:.05em}#sysBtn .sl{display:none}}
+@media (max-width:600px){[data-ui] #bar #brand b{font-size:16px;letter-spacing:.06em}[data-ui] #bar #brand small{font-size:10px;letter-spacing:.12em}#bar #brand svg{width:24px;height:24px}#bar #brand{gap:7px}}
+@media (max-width:340px){[data-ui] #bar #brand b{font-size:14px;letter-spacing:.04em}#sysBtn .sl{display:none}}
 </style>
 </head>
 <body>
@@ -238,7 +238,7 @@ details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b
 
 <header id="bar">
   <div class="r1">
-  <a id="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle id="moonB" cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0" opacity=".55"/><circle cx="15" cy="15" r="5.5" fill="rgb(204,28,28)"/><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="#ff4a4a" stroke-width="1.4" transform="rotate(-25 15 15)"/><circle id="moonF" cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0"/></svg><span><b><span class="full">Luiz Pasqualetto</span><span class="mono">LP</span><i class="caret"></i></b><small data-t="role">Cloud Engineer</small></span></a>
+  <a id="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle id="moonB" cx="26.3" cy="9.7" r="1.8" fill="#d9ffe9" opacity=".55"/><circle cx="15" cy="15" r="5.5" fill="rgb(52,214,124)"/><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="#7dffb0" stroke-width="1.4" transform="rotate(-25 15 15)"/><circle id="moonF" cx="26.3" cy="9.7" r="1.8" fill="#d9ffe9"/></svg><span><b><span class="full">Luiz Pasqualetto</span><span class="mono">LP</span><i class="caret"></i></b><small data-t="role">Cloud Engineer</small></span></a>
   <button id="sysBtn" class="tb" type="button" aria-expanded="false" aria-controls="ctl"><span class="dot"></span><span class="dot blue"></span><span class="sl" data-t="sys"></span><i class="car" aria-hidden="true"></i></button>
   <div class="ctl" id="ctl">
     <div class="dd"><details id="sec"><summary class="tb"><span class="dot"></span><span data-t="secS"></span><span class="tsum" id="ssum"></span><i class="car" aria-hidden="true"></i></summary>
@@ -595,7 +595,7 @@ const LINKS = (() => {
   }
   return [...E].map(k => k.split('-').map(x => NODES[+x].id));
 })();
-const ZMAX = 10, HL = 'rgb(204,28,28)', HLA = a => `rgba(204,28,28,${a})`;
+const ZMAX = 10, HL = 'rgb(0,184,230)', HLA = a => `rgba(0,184,230,${a})`;
 const LINK = 'glow'; // connection lines: 'bright' | 'glow' | 'glowdash'
 const HLS = 'pulse';    // red highlight: 'soft' | 'layer' | 'pulse'
 let FX = {a: .75, blur: 18, halo: false};
@@ -612,7 +612,7 @@ const MONO = '"JBMono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Li
 function monoFont(c, size, weight){ c.font = `${weight || 500} ${size}px ${MONO}`; if ('letterSpacing' in c) c.letterSpacing = '1.4px'; }
 function card(c, x, y, w, h, hl){
   const k = hl ? HLA(Math.min(1, FX.a + .2)) : 'rgba(143,211,255,.85)';
-  if (hl) c.fillStyle = `rgba(52,14,18,${Math.min(.95, BOXA + .1)})`;
+  if (hl) c.fillStyle = `rgba(0,52,72,${Math.min(.95, BOXA + .1)})`;
   else { const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, `rgba(40,42,48,${BOXA + .1})`); g.addColorStop(1, `rgba(18,19,23,${BOXA + .05})`); c.fillStyle = g; }
   if (hl) { c.shadowColor = HLA(.85); c.shadowBlur = FX.blur; }
   if (UIS === 'c') {
@@ -641,7 +641,9 @@ if (!UI[lang]) lang = 'en';
 let rot = 0, view = 'galaxy', active = null, hover = null, anim = null, dragging = null;
 let planetXY = [], labelRects = [], labOff = [], galOff = {}, phov = -1, psel = -1;
 let warp = null, wx = 0, ws = 1, wa = 1, warpV = 0;
-let sysT0 = 0, lockT0 = 0;  // when the current system's orbits start drawing in, and when the reticle last locked on
+let sysT0 = 0, lockT0 = 0, orbT = 0;
+// Orbit speed (radians per second for the inner planet; outer ones are slower). Kept slow so planets are easy to click or tap.
+const ORB = .12;  // when the current system's orbits start drawing in, and when the reticle last locked on
 let dprUsed = 1, ftime = 0, inLat = 0, inTs = 0, lastStats = 0;
 const cam = {z:1, fx:0, fy:0, ox:0, oy:0, px:0, py:0};
 const par = {x:0, y:0, tx:0, ty:0}, sky = {x:0, y:0};
@@ -818,7 +820,7 @@ function drawNetwork(t, a){
     }
     card(ctx, L.x, y, L.w, L.h, !!(on || near));
     labelRects.push({n, x: L.x, y, w: L.w, h: L.h});
-    monoFont(ctx, L.f1, 600); ctx.fillStyle = on || near ? '#ffe3e3' : '#e9edff';
+    monoFont(ctx, L.f1, 600); ctx.fillStyle = on || near ? '#d6f7ff' : '#e9edff';
     ctx.fillText((on && L.pre ? L.pre : L.pre ? '  ' : '') + L.up, L.x + 11, y + 18);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   });
@@ -1147,7 +1149,7 @@ function drawSystem(t, a){
   const k = Math.min(small ? .95 : .45, ryMax / rxMax), rx0 = Math.min(rxMax, Math.max(Rs0 * 2.1, (Rs0 + 20) / k));
   const pts = pls.map((pl, i) => {
     const rx = ws * (n < 2 ? rxMax : rx0 + (rxMax - rx0) * i / (n - 1)), ry = rx * k;
-    const ang = i * 2 * Math.PI / n - .9 + (perf ? 0 : t * .35 / (i + 1));
+    const ang = i * 2 * Math.PI / n - .9 + (perf ? 0 : orbT * ORB / (i + 1));
     const sp = (PSPEC[active.id] || [])[i], prb = sp ? PSIZE[sp.type] * (small ? 1 : 1.1) : 6;
     return {i, rx, ry, sp, prb, x: c.x + Math.cos(ang) * rx, y: c.y + Math.sin(ang) * ry, pr: prb * ws, name: pl[0]};
   });
@@ -1194,9 +1196,9 @@ function drawSystem(t, a){
       ctx.beginPath(); ctx.moveTo(l.p.x, l.p.y); ctx.lineTo(Math.max(l.x, Math.min(l.x + l.w, l.p.x)), Math.max(y, Math.min(y + l.h, l.p.y))); ctx.stroke();
     }
     card(ctx, l.x, y, l.w, l.h, on);
-    monoFont(ctx, 12, 500); ctx.fillStyle = on ? '#ffe3e3' : '#e9edff'; ctx.fillText(l.p.name.toUpperCase(), l.x + 11, y + 16);
+    monoFont(ctx, 12, 500); ctx.fillStyle = on ? '#d6f7ff' : '#e9edff'; ctx.fillText(l.p.name.toUpperCase(), l.x + 11, y + 16);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    planetXY.push({i: l.p.i, x: l.p.x, y: l.p.y, r: Math.max(small ? 30 : 22, l.p.pr + 12), lx: l.x, ly: y, lw: l.w, lh: l.h});
+    planetXY.push({i: l.p.i, x: l.p.x, y: l.p.y, r: Math.max(small ? 36 : 28, l.p.pr + 16), lx: l.x, ly: y, lw: l.w, lh: l.h});
   });
   ctx.restore();
 }
@@ -1238,7 +1240,8 @@ function frame(now){
     const f = perf ? 0 : .86; cam.px *= f; cam.py *= f;
     if (Math.abs(cam.px) + Math.abs(cam.py) < .4) cam.px = cam.py = 0;
   }
-  if (!perf && view === 'galaxy' && !anim) rot += dt * .012;
+  if (!perf && view === 'galaxy' && !anim && !hover) rot += dt * .012;  // the galaxy holds still while a star is pointed at
+  if (view !== 'galaxy' && phov < 0 && !dragging) orbT += dt;          // planets pause while one is hovered, locked on or being tapped
   const pe = perf ? 1 : .08; par.x += (par.tx - par.x) * pe; par.y += (par.ty - par.y) * pe;
   ctx.clearRect(0, 0, W, H);
   drawStars(t);
@@ -1628,7 +1631,7 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
-const VERSION = '1.6.1';  // bump on every release; shown in the security self-audit
+const VERSION = '1.7';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
