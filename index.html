@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yemj4Egpxe9aPb/PSd20FKhhdhE69gHvYYmRFQFrOYA=' 'report-sample'; style-src 'sha256-g4GK+S040iOSrn5JAMySe819oZLpPUfrx5yWmMPaMI4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CbhaoQxgcrbrZVzKvZrkxecvlfGnM8N+OfwWn+wBGvU=' 'report-sample'; style-src 'sha256-qEJHPABXofW0mCW3UFsSwqQKhtsRePiLN15UaQCA6qE=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23cc1c1c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%23ff4a4a%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
 <title>Luiz Pasqualetto · Portfolio</title>
 <style>
 /* VOICE: calm mission control, a professional's portfolio told as a night-sky map
    IDEA: a star chart wired like a network topology; each language is its own galaxy
    PICTURE: the rotating galaxy itself; a supermassive black hole at the centre, each section a star system
-   COLOUR and TYPE: deep space black, starlight ice blue, signal red for selection; system sans, no font downloads
+   COLOUR and TYPE: deep space black, starlight ice blue, signal red for selection; system sans for reading, self-hosted JetBrains Mono for the console UI
    LAYOUT: full-bleed sky with nothing beside it; details appear on hover and inside each system */
+@font-face{font-family:"JBMono";src:url(/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
 :root{--bg:#04050c;--ink:#e9edff;--dim:#9aa3c7;--soft:#c8cff0;--ice:#8fd3ff;--gold:#ffcf8a;--hl:rgb(204,28,28);--ok:#7dffb0;--line:rgba(143,211,255,.22);--glass:rgba(8,12,30,.66);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -20,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next"
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 .dragging #sky{cursor:grabbing}.hovering #sky{cursor:pointer}
-#brand{position:fixed;top:10px;left:max(3vw,14px);z-index:6;display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
+#brand{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
 #brand svg{flex:none;filter:drop-shadow(0 0 6px rgba(204,28,28,.8))}
 #brand b{display:block;font-size:21px;font-weight:700;line-height:1.15;color:#ff4a4a;text-shadow:0 0 14px rgba(204,28,28,.75),0 0 2px rgba(204,28,28,.9)}
 #brand small{display:block;font-size:12px;color:var(--soft)}
@@ -31,35 +33,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next"
 #brand .caret{display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.1em;background:#ff4a4a;box-shadow:0 0 6px rgba(204,28,28,.9);animation:caretBlink .9s step-end infinite}
 #brand .caret[hidden]{display:none}
 #brand:hover b{text-shadow:0 0 22px rgba(204,28,28,.95),0 0 3px rgba(204,28,28,1)}
-@media (min-width:901px){header{padding-left:calc(max(3vw,14px) + 250px)!important}}
-@media (max-width:600px){#brand b{font-size:22px;letter-spacing:.04em}#brand .full,#brand small{display:none}#brand .mono{display:inline}#brand svg{width:26px;height:26px}}
-header{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(3vw,14px) 26px;background:linear-gradient(rgba(4,5,12,.92),transparent);pointer-events:none;transform:translateY(-110%);opacity:0;visibility:hidden;transition:transform .35s,opacity .35s,visibility .35s}
-.top header{transform:none;opacity:1;visibility:visible}
-/* Menu tab: no shape of its own, just light along the centre of the top edge. A thin beam that fades at both ends. */
-#peek{position:fixed;top:0;left:50%;z-index:5;transform:translateX(-50%);width:240px;height:34px;padding:0;border:0;background:none;cursor:pointer;transition:opacity .3s}
-#peek::before,#peek::after{content:'';position:absolute;top:0;pointer-events:none;transition:opacity .3s,filter .3s}
-#peek:hover::before,#peek:focus-visible::before{filter:brightness(1.35) drop-shadow(0 0 6px rgba(143,211,255,.9))}
-@keyframes peekPulse{0%,100%{opacity:.5}50%{opacity:1}}
-.peek-a::before{left:24px;right:24px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,rgba(143,211,255,.9) 30%,#fff 50%,rgba(143,211,255,.9) 70%,transparent);filter:drop-shadow(0 0 5px rgba(143,211,255,.8));animation:peekPulse 3s ease-in-out infinite}
-.peek-a::after{left:50px;right:50px;height:20px;background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(143,211,255,.28),transparent 75%)}
-
-.top #peek{opacity:0;pointer-events:none}
-header>*{pointer-events:auto}
-nav{flex:1;order:-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;transition:opacity .5s}
-nav::-webkit-scrollbar{display:none}
 button{font:inherit;color:var(--ink);cursor:pointer}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:14px;backdrop-filter:blur(6px)}
 .chip:hover{border-color:var(--ice)}
 .chip[aria-current=true]{border-color:rgba(204,28,28,.6);background:rgba(204,28,28,.1);box-shadow:0 0 16px rgba(204,28,28,.35),inset 0 0 10px rgba(204,28,28,.12)}
-#perf[aria-pressed=true]{border-color:rgba(204,28,28,.6);background:rgba(204,28,28,.1);box-shadow:0 0 16px rgba(204,28,28,.35),inset 0 0 10px rgba(204,28,28,.12)}
-.lang{margin-left:auto;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(6px)}
-.lang button{display:grid;place-items:center;min-height:38px;min-width:50px;padding:6px 11px;border:0;border-radius:999px;background:none}
-.lang svg{display:block;height:16px;width:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25);opacity:.45;filter:grayscale(.7);transition:opacity .2s,filter .2s}
-.lang button[aria-pressed=true]{background:rgba(143,211,255,.18)}
-.lang button[aria-pressed=true] svg,.lang button:hover svg{opacity:1;filter:none}
 :focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 .hint{font-size:13px;color:var(--dim)}
-.warping nav{opacity:.25}
+.warping #nav{opacity:.25}
 #panel{position:fixed;top:0;right:0;bottom:70px;z-index:3;width:min(430px,100%);padding:100px 26px 90px;overflow-y:auto;background:linear-gradient(90deg,rgba(8,12,30,0),var(--glass) 14%);opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s,transform .45s,visibility .45s}
 .sys #panel.open{opacity:1;visibility:visible;transform:none}
 .sys.warping #panel.open{opacity:0;transform:translateX(40px)}
@@ -105,16 +85,11 @@ button.go{background:none;font:inherit;font-size:14px;cursor:pointer}
 #planets .ferr{font-size:13px;color:#ff8080}
 .fout{padding:12px;border:1px solid rgba(143,211,255,.35);border-radius:12px;background:rgba(143,211,255,.06);display:grid;gap:10px}
 .fout .go{margin-top:0}
-footer{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:10px max(3vw,14px);font-size:13px;color:var(--dim);pointer-events:none}
-footer>*{pointer-events:auto}
-footer{align-items:flex-end}
-#stats{width:300px}
 .tsum{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dot.blue{background:var(--ice);box-shadow:0 0 8px var(--ice)}
 #tele{list-style:none;margin:6px 0;padding:0;display:grid;gap:5px}
 #tele li{display:flex;justify-content:space-between;gap:12px}
 #tele b{font-weight:500;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-details{width:360px;max-width:100%;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:6px 14px;backdrop-filter:blur(6px)}
 summary{cursor:pointer;color:var(--ink);min-height:36px;display:flex;align-items:center;gap:8px;list-style:none}
 summary::-webkit-details-marker{display:none}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
@@ -132,41 +107,18 @@ summary::-webkit-details-marker{display:none}
 #viol dt{color:var(--dim)}#viol dd{margin:0;color:var(--soft);overflow-wrap:anywhere}
 #viol dd.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
 #viol .crow .go{margin-top:2px}
-/* Footer panels stay tucked below the screen edge; a glowing light marks each corner and the box rises on hover, focus or tap. */
-.dock{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:44px}
-.dock details[open]{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain}
-.dock details[open]>summary{position:sticky;top:-6px;z-index:1;background:inherit}
-.dock details[open]{cursor:pointer}.dock details[open] :is(button,a,summary){cursor:pointer}
-.dock details{transform:translateY(calc(100% + 18px));opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.dock:focus-within details,.dock.show details,.dock.open details{transform:none;opacity:1}
-@media (hover:hover){.dock:hover details{transform:none;opacity:1}.dock:hover .beacon{opacity:0;pointer-events:none}}
-.beacon{position:absolute;bottom:-10px;left:0;width:96px;height:44px;padding:0;border:0;background:none;cursor:pointer;transition:opacity .3s}
-.dock.right .beacon{left:auto;right:0}
-.beacon::after{content:'';position:absolute;left:18px;right:18px;bottom:14px;height:5px;border-radius:5px;background:var(--ok);box-shadow:0 0 14px 3px rgba(125,255,176,.5);animation:beaconPulse 3s ease-in-out infinite}
-.dock.right .beacon::after{background:var(--ice);box-shadow:0 0 14px 3px rgba(143,211,255,.5)}
-@keyframes beaconPulse{0%,100%{opacity:.45}50%{opacity:1}}
-.dock:focus-within .beacon,.dock.show .beacon,.dock.open .beacon{opacity:0;pointer-events:none}
 .dock.hush:not(.open) details{transform:translateY(calc(100% + 18px));opacity:0}.dock.hush:not(.open) .beacon{opacity:1;pointer-events:auto}
 @keyframes breathe{0%,100%{box-shadow:0 0 10px rgba(204,28,28,.22),inset 0 0 8px rgba(204,28,28,.08)}50%{box-shadow:0 0 24px rgba(204,28,28,.45),inset 0 0 14px rgba(204,28,28,.16)}}
-.chip[aria-current=true],#perf[aria-pressed=true],#planets>li.hl{animation:breathe 2.1s ease-in-out infinite}
+.chip[aria-current=true],#planets>li.hl{animation:breathe 2.1s ease-in-out infinite}
 .perf *,.perf *::before{transition:none!important;animation:none!important;backdrop-filter:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:900px){
- nav{order:3;flex:none;width:100%}
  #panel{top:auto;bottom:0;height:58%;width:100%;padding:18px 18px 40px;background:var(--glass);border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(30px)}
- .sys footer{display:none}
-}
-@media (max-width:600px){
- #stats{width:auto}
- #perf .ptxt{display:none}#perf{padding:8px 13px}
- details{width:100%}.dock{flex:1}
- footer{flex-wrap:wrap}footer .dock.open{flex:1 1 100%;order:-1}
- footer{padding:10px 12px}
 }
 
 /* ===== Interface style: monospace HUD controls with chamfered (diagonally cut) corners ===== */
-:root{--mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--boxA:.75;--hudFill:linear-gradient(135deg,rgba(8,14,32,var(--boxA)),rgba(8,14,32,calc(var(--boxA)*.68)));--hudRed:#ff4a4a}
-[data-ui] .chip,[data-ui] .go,[data-ui] .lang,[data-ui] .lang button,[data-ui] details,[data-ui] #planets>li,[data-ui] .tags span,[data-ui] .fld input,[data-ui] .fld textarea,[data-ui] .fout,[data-ui] #panel{border-radius:0}
+:root{--mono:"JBMono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;--hud:rgba(143,211,255,.85);--hudDim:rgba(143,211,255,.2);--boxA:.75;--hudFill:linear-gradient(135deg,rgba(8,14,32,var(--boxA)),rgba(8,14,32,calc(var(--boxA)*.68)));--hudRed:#ff4a4a}
+[data-ui] .chip,[data-ui] .go,[data-ui] #planets>li,[data-ui] .tags span,[data-ui] .fld input,[data-ui] .fld textarea,[data-ui] .fout,[data-ui] #panel{border-radius:0}
 [data-ui] .chip,[data-ui] .go,[data-ui] summary,[data-ui] .vbtn,[data-ui] #panel h2,[data-ui] #planets h3,[data-ui] .entry h4,[data-ui] .tags span,[data-ui] .fld label,[data-ui] .coords,[data-ui] #brand b,[data-ui] #brand small,[data-ui] #planets .entry .st,[data-ui] .tsum,[data-ui] #audit b,[data-ui] #tele b,[data-ui] .vhead b{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em}
 [data-ui] .chip,[data-ui] .go{font-size:13px;font-weight:500;padding:8px 18px}
 [data-ui] #panel h2{font-size:clamp(24px,3vw,34px);letter-spacing:.06em;font-weight:600}
@@ -176,30 +128,25 @@ summary::-webkit-details-marker{display:none}
 [data-ui] .tags span{font-size:11px;letter-spacing:.08em}
 [data-ui] #audit b,[data-ui] #tele b,[data-ui] .tsum{font-size:12px;letter-spacing:.04em;text-transform:none}
 [data-ui] summary{font-size:12px;letter-spacing:.12em}
-[data-ui] .lang{border:0;background:none;padding:0;gap:8px;backdrop-filter:none}
-[data-ui] .lang button{min-width:52px;border:1px solid var(--hudDim);background:var(--hudFill)}
-[data-ui] .lang button[aria-pressed=true]{background:rgba(120,10,14,.38)}
 [data-ui] .fld input,[data-ui] .fld textarea{font-family:var(--mono);font-size:15px}
 [data-ui] .fld input:focus,[data-ui] .fld textarea:focus{border-color:var(--hud);box-shadow:0 0 0 1px var(--hud),0 0 14px rgba(143,211,255,.25)}
 [data-ui] .chip:hover,[data-ui] .go:hover{border-color:var(--hud)}
 @media (max-width:900px){[data-ui] #panel{border-radius:0}}
 
 /* C: chamfered corners cut on the diagonal, with the cut edges drawn in */
-[data-ui=c] :is(.chip,.go,.lang button,#planets>li,details){--k:var(--hud);--f:var(--hudFill);border:1px solid var(--hudDim);
+[data-ui=c] :is(.chip,.go,#planets>li){--k:var(--hud);--f:var(--hudFill);border:1px solid var(--hudDim);
   clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:
   linear-gradient(135deg,transparent 6.4px,var(--k) 6.4px 8px,transparent 8px) 0 0/12px 12px no-repeat,
   linear-gradient(315deg,transparent 6.4px,var(--k) 6.4px 8px,transparent 8px) 100% 100%/12px 12px no-repeat,
   linear-gradient(var(--k),var(--k)) 10px 0/24px 1.5px no-repeat,linear-gradient(var(--k),var(--k)) calc(100% - 10px) 100%/24px 1.5px no-repeat,var(--f)}
-[data-ui=c] :is(.chip[aria-current=true],#perf[aria-pressed=true],.lang button[aria-pressed=true],#planets>li.hl,.go.send){--k:var(--hudRed);--f:rgba(100,10,14,.22);border-color:rgba(204,28,28,.5);color:#ffd9d9}
+[data-ui=c] :is(.chip[aria-current=true],#planets>li.hl,.go.send){--k:var(--hudRed);--f:rgba(100,10,14,.22);border-color:rgba(204,28,28,.5);color:#ffd9d9}
 @keyframes chamferBreathe{0%,100%{background-color:rgba(100,10,14,.18);border-color:rgba(204,28,28,.4)}50%{background-color:rgba(140,16,22,.3);border-color:rgba(255,74,74,.85)}}
-[data-ui=c] :is(.chip[aria-current=true],#perf[aria-pressed=true],#planets>li.hl){animation:chamferBreathe 2.1s ease-in-out infinite}
+[data-ui=c] :is(.chip[aria-current=true],#planets>li.hl){animation:chamferBreathe 2.1s ease-in-out infinite}
 [data-ui=c] .tags span{border:1px solid var(--hudDim);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
 
 /* ===== Star-system layout ===== */
 body.lay-top #panel{top:var(--stage,45%);left:0;right:0;bottom:0;width:auto;height:auto;padding:6px max(18px,calc((100% - 820px)/2)) 60px;background:linear-gradient(180deg,rgba(4,5,12,0),rgba(4,5,12,.82) 34px,rgba(4,5,12,.9));border:0;border-radius:0;transform:translateY(24px)}
-@media (min-width:901px){body.lay-top #panel{bottom:64px}}
-body.lay-top.wide #panel{top:0;left:50%;right:0;bottom:0;padding:52px 18px 40px;background:linear-gradient(90deg,rgba(4,5,12,0),rgba(4,5,12,.86) 28px,rgba(4,5,12,.92));transform:translateX(24px)}
-.sys.wide footer{display:none}
+body.lay-top.wide #panel{top:var(--hdr,96px);left:50%;right:0;bottom:0;padding:12px 18px 40px;background:linear-gradient(90deg,rgba(4,5,12,0),rgba(4,5,12,.86) 28px,rgba(4,5,12,.92));transform:translateX(24px)}
 body.lay-top #panel h2{margin-top:.25em}
 .phead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 body.lay-top .phead h2{flex:1 1 auto}
@@ -220,23 +167,90 @@ body.lay-top .phead h2{flex:1 1 auto}
 #ptabs[hidden]{display:none}
 #ptabs .chip{min-height:40px;font-size:12px;padding:7px 14px}
 [data-ui=c] #ptabs .chip[aria-selected=true]{--k:var(--hudRed);--f:rgba(100,10,14,.3);border-color:rgba(204,28,28,.6);color:#ffd9d9}
+/* ===== Console bar (v1.6): name and controls on row 1, a cd prompt listing the star systems on row 2 =====
+   Audit and telemetry are dropdowns of the bar. Under 1024 px the controls fold into one SYS menu and the
+   systems into a cd list, so nothing wraps, overlaps or runs off the screen. */
+#bar{position:fixed;top:8px;left:max(1.5vw,8px);right:max(1.5vw,8px);z-index:6;border:1px solid rgba(143,211,255,.3);background:rgba(6,9,22,.9);font-family:var(--mono);backdrop-filter:blur(6px)}
+.perf #bar{background:#060916}
+#bar .r1{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 10px}
+#bar .ctl{display:flex;align-items:center;gap:6px}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:6px 10px;border:1px solid var(--hudDim);background:transparent;color:var(--ink);font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;cursor:pointer;list-style:none}
+.tb:hover{border-color:var(--hud)}
+.tb::-webkit-details-marker{display:none}
+#perf[aria-pressed=true]{border-color:rgba(255,74,74,.6);background:rgba(204,28,28,.22);color:#ffd9d9}
+#langs{display:flex;gap:4px}#langs .tb{min-width:44px}
+#langs .tb[aria-pressed=true]{border-color:var(--hud);background:rgba(143,211,255,.16)}
+.dd{position:relative}
+.dd>details{display:block}
+.dd details[open]>summary,#sysBtn[aria-expanded=true],#cur[aria-expanded=true]{border-color:var(--hud);background:rgba(143,211,255,.12)}
+.car::after{content:"\25be";color:var(--ice)}
+details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b4"}
+#bar .tsum{margin:0;color:var(--soft)}#ssum{color:var(--ok)!important}
+.pnl{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,calc(100vw - 24px));max-height:calc(100vh - var(--hdr,100px) - 16px);max-height:calc(100dvh - var(--hdr,100px) - 16px);overflow-y:auto;overscroll-behavior:contain;padding:10px 14px;background:rgba(6,9,22,.97);border:1px solid rgba(143,211,255,.4);box-shadow:0 14px 34px rgba(0,0,0,.55);font:13px/1.5 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--dim);cursor:pointer}
+.pnl :is(button,a){cursor:pointer}
+.ptl{margin:0 0 6px;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+.ptl::before{content:"$ "}
+#sysBtn,#cur,#navlist .pr2{display:none}
+#nav{display:flex;align-items:center;gap:2px;padding:3px 8px;border-top:1px dashed rgba(143,211,255,.22);transition:opacity .5s}
+#nav .pr{flex:none;color:var(--ice);font-size:12px;white-space:nowrap;padding-right:6px}
+#navlist{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+#navlist::-webkit-scrollbar{display:none}
+.cd{flex:none;min-height:34px;padding:5px 8px;border:0;background:none;color:var(--soft);font:400 12px/1 var(--mono);white-space:nowrap;cursor:pointer}
+.cd b{font-weight:400;color:var(--dim)}
+.cd:hover{color:var(--ink);background:rgba(143,211,255,.08)}
+.cd[aria-current=true]{color:#ffd9d9;background:rgba(204,28,28,.25);box-shadow:inset 0 0 0 1px rgba(255,74,74,.6)}
+.cd[aria-current=true] b{color:#ff6b6b}
+.pn{flex:none;margin-left:auto;display:flex;gap:4px;padding-left:8px}
+.pn .tb{min-width:40px;min-height:34px;padding:4px 8px;font-size:15px}
+[data-ui] #bar #brand b{font-size:17px}
+@media (max-width:1023px){
+ #bar{top:6px;left:6px;right:6px}
+ #sysBtn,#cur{display:inline-flex}
+ #bar .r1{position:static;padding:2px 8px}
+ #bar .ctl{display:none;position:absolute;right:-1px;top:calc(100% + 6px);width:min(380px,calc(100vw - 12px));max-height:calc(100vh - var(--hdr,110px) - 14px);max-height:calc(100dvh - var(--hdr,110px) - 14px);overflow-y:auto;flex-direction:column;align-items:stretch;gap:8px;padding:10px;background:rgba(6,9,22,.98);border:1px solid rgba(143,211,255,.4);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ .sysopen #bar .ctl{display:flex}
+ #bar .ctl .tb{width:100%;justify-content:flex-start;min-height:44px}
+ #bar .ctl .tsum{margin-left:auto}
+ #langs .tb{flex:1;justify-content:center}
+ .pnl{position:static;width:auto;max-height:none;margin-top:6px;box-shadow:none}
+ #perf .ptxt{display:inline}#perf .ps{display:none}
+ #nav{position:static;gap:6px}
+ #nav .pr{padding:0}
+ #cur{flex:1;justify-content:space-between;min-height:40px;text-transform:none;letter-spacing:.02em;overflow:hidden}
+ #cur .cl{overflow:hidden;text-overflow:ellipsis}
+ .sys #cur{color:#ffd9d9;border-color:rgba(255,74,74,.5)}
+ #navlist{display:none;position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);flex-direction:column;gap:2px;padding:8px;max-height:calc(100vh - var(--hdr,110px) - 14px);max-height:calc(100dvh - var(--hdr,110px) - 14px);overflow-y:auto;background:rgba(6,9,22,.98);border:1px solid rgba(143,211,255,.4);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ .navopen #navlist{display:flex}
+ #navlist .cd{min-height:44px;text-align:left;font-size:14px;padding:8px 10px}
+ .pn{padding-left:0}.pn .tb{min-width:44px;min-height:40px}
+}
+@media (min-width:1024px){#perf .ptxt{display:none}}
+@media (max-width:600px){#nav .pf{display:none}}
+/* phones held sideways: both rows share one line so the bar stays short */
+@media (max-height:540px) and (min-width:640px) and (max-width:1023px){#bar{display:flex;align-items:center}#bar .r1{flex:none}#nav{flex:1;border-top:0;border-left:1px dashed rgba(143,211,255,.22)}#nav .pf{display:none}}
+@media (max-width:600px){[data-ui] #bar #brand b{font-size:14px;letter-spacing:.07em}[data-ui] #bar #brand small{font-size:10px;letter-spacing:.12em}#bar #brand svg{width:24px;height:24px}#bar #brand{gap:7px}}
+@media (max-width:340px){[data-ui] #bar #brand b{font-size:12.5px;letter-spacing:.05em}#sysBtn .sl{display:none}}
 </style>
 </head>
 <body>
 <h1 class="sr">Luiz Pasqualetto</h1>
 <canvas id="sky"></canvas>
-<a id="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle id="moonB" cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0" opacity=".55"/><circle cx="15" cy="15" r="5.5" fill="rgb(204,28,28)"/><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="#ff4a4a" stroke-width="1.4" transform="rotate(-25 15 15)"/><circle id="moonF" cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0"/></svg><span><b><span class="full">Luiz Pasqualetto</span><span class="mono">LP</span><i class="caret"></i></b><small data-t="role">Cloud Engineer</small></span></a>
 
-<header>
-  <div class="lang" role="group" id="langs">
-    <button data-l="en" lang="en-US" aria-label="English (US)" title="English (US)"><svg viewBox="0 0 38 20" aria-hidden="true"><defs><pattern id="usst" width="2.53" height="2.15" patternUnits="userSpaceOnUse"><circle cx="1.26" cy="1.07" r=".45" fill="#fff"/></pattern></defs><rect width="38" height="20" fill="#fff"/><path d="M0 0h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0zm0 3.08h38v1.54H0z" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><rect width="15.2" height="10.77" fill="url(#usst)"/></svg></button>
-    <button data-l="pt" lang="pt-BR" aria-label="Português (Brasil)" title="Português (Brasil)"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path d="M6.6 6.2q3.6-.9 6.9 1.1" stroke="#fff" stroke-width=".6" fill="none"/></svg></button>
+<header id="bar">
+  <div class="r1">
+  <a id="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle id="moonB" cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0" opacity=".55"/><circle cx="15" cy="15" r="5.5" fill="rgb(204,28,28)"/><ellipse cx="15" cy="15" rx="13" ry="5" fill="none" stroke="#ff4a4a" stroke-width="1.4" transform="rotate(-25 15 15)"/><circle id="moonF" cx="26.3" cy="9.7" r="1.8" fill="#ffd0d0"/></svg><span><b><span class="full">Luiz Pasqualetto</span><span class="mono">LP</span><i class="caret"></i></b><small data-t="role">Cloud Engineer</small></span></a>
+  <button id="sysBtn" class="tb" type="button" aria-expanded="false" aria-controls="ctl"><span class="dot"></span><span class="dot blue"></span><span class="sl" data-t="sys"></span><i class="car" aria-hidden="true"></i></button>
+  <div class="ctl" id="ctl">
+    <div class="dd"><details id="sec"><summary class="tb"><span class="dot"></span><span data-t="secS"></span><span class="tsum" id="ssum"></span><i class="car" aria-hidden="true"></i></summary>
+      <div class="pnl"><p class="ptl" data-t="sec"></p><ul id="audit"></ul><div id="viol" hidden></div><p class="note" data-t="note"></p></div></details></div>
+    <div class="dd"><details id="stats"><summary class="tb"><span class="dot blue"></span><span data-t="telS"></span><span class="tsum" id="tsum"></span><i class="car" aria-hidden="true"></i></summary>
+      <div class="pnl"><p class="ptl" data-t="tel"></p><ul id="tele"></ul><p class="note" data-t="telNote"></p></div></details></div>
+    <div id="langs" role="group"><button class="tb" type="button" data-l="en" lang="en-US" aria-label="English (US)" title="English (US)">EN</button><button class="tb" type="button" data-l="pt" lang="pt-BR" aria-label="Português (Brasil)" title="Português (Brasil)">PT</button></div>
+    <button class="tb" type="button" id="perf" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span class="ps" data-t="perfS"></span><span class="ptxt" data-t="perf"></span></button>
   </div>
-  <button class="chip" id="perf" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span class="ptxt" data-t="perf">Performance mode</span></button>
-  <nav id="nav"></nav>
+  </div>
+  <nav id="nav"><span class="pr" aria-hidden="true"><span class="pf">~/galaxy </span>$ cd</span><button id="cur" class="tb" type="button" aria-expanded="false" aria-controls="navlist"><span class="cl"></span><i class="car" aria-hidden="true"></i></button><div id="navlist"></div><span class="pn"><button id="prev" class="tb" type="button">‹</button><button id="next" class="tb" type="button">›</button></span></nav>
 </header>
-
-<button id="peek" class="peek-a" aria-controls="nav"></button>
 
 <section id="panel" aria-labelledby="pTitle">
   <div class="phead"><button class="chip" id="back" data-t="back"></button>
@@ -249,21 +263,6 @@ body.lay-top .phead h2{flex:1 1 auto}
   <p class="hint" id="pHint"></p>
 </section>
 
-<footer>
-  <div class="dock" id="dockSec"><button class="beacon" type="button"></button>
-  <details id="sec">
-    <summary><span class="dot"></span><span data-t="sec"></span></summary>
-    <ul id="audit"></ul>
-    <div id="viol" hidden></div>
-    <p class="note" data-t="note"></p>
-  </details></div>
-  <div class="dock right" id="dockTel"><button class="beacon" type="button"></button>
-  <details id="stats">
-    <summary><span class="dot blue"></span><span data-t="tel"></span><span class="tsum" id="tsum"></span></summary>
-    <ul id="tele"></ul>
-    <p class="note" data-t="telNote"></p>
-  </details></div>
-</footer>
 
 <script>
 {
@@ -275,7 +274,7 @@ const store = {
 
 const UI = {
   en: {title:'Luiz Pasqualetto · Portfolio', locale:'en-US',
-    perf:'Performance mode', role:'Cloud Engineer', home:'Luiz Pasqualetto, back to the galaxy', back:'← Back to the galaxy', next:'Full page for this system comes next. Planets in orbit are its sections.', nextSolo:'The full About me page comes next.', verify:'Verify credential', play:'Play', soon:'Coming soon', toProj:'Read the project write-up', toApp:'Open in Applications', copy:'Copy address', copied:'Copied', copyFail:'Select the address to copy it', write:'Write an email',
+    perf:'Performance mode', perfS:'Perf', sys:'Sys', secS:'Audit', telS:'Telemetry', prev:'Previous star system', next2:'Next star system', galaxy:'galaxy', role:'Cloud Engineer', home:'Luiz Pasqualetto, back to the galaxy', back:'← Back to the galaxy', next:'Full page for this system comes next. Planets in orbit are its sections.', nextSolo:'The full About me page comes next.', verify:'Verify credential', play:'Play', soon:'Coming soon', toProj:'Read the project write-up', toApp:'Open in Applications', copy:'Copy address', copied:'Copied', copyFail:'Select the address to copy it', write:'Write an email',
     fName:'Your name', fEmail:'Your email', fMsg:'Message', fSend:'Prepare email', fSubj:'Portfolio contact from', fReady:'Your message is ready. Open it in your email app to send it, or copy it and send it to the address above.',
     fOpen:'Open in email app', fCopy:'Copy message', fNote:'Nothing is sent from this page: your own email app sends the message, so your details never pass through this site.', fErr:'Please fill in every field with a valid email address.',
     sec:'Security self-audit', ver:'Site version', note:'Checked live in your browser. In production the same rules ship as HTTP headers from the CDN: CSP, HSTS, X-Content-Type-Options and frame-ancestors.',
@@ -293,9 +292,9 @@ const UI = {
            eval:'Something tried to turn text into code with eval() or similar, a classic injection technique. It is always blocked here.',
            load:'Something tried to load a resource from another address. This page only uses its own code, so the request was stopped before it left your browser.',
            other:'The browser blocked something the policy does not allow.'}},
-    audit:[['Content Security Policy','hash-pinned','missing'],['eval() and injected code','blocked','allowed'],['Cookies','none','blocked by sandbox',' set'],['Third-party requests'],['Trackers and web fonts','none loaded'],['Referrer sent','never'],['Stored on your device','three settings'],['Transport'],['Policy violations caught']]},
+    audit:[['Content Security Policy','hash-pinned','missing'],['eval() and injected code','blocked','allowed'],['Cookies','none','blocked by sandbox',' set'],['Third-party requests'],['Trackers and third-party fonts','none loaded'],['Referrer sent','never'],['Stored on your device','three settings'],['Transport'],['Policy violations caught']]},
   pt: {title:'Luiz Pasqualetto · Portfólio', locale:'pt-BR',
-    perf:'Modo desempenho', role:'Engenheiro de Nuvem', home:'Luiz Pasqualetto, voltar à galáxia', back:'← Voltar à galáxia', next:'A página completa deste sistema vem a seguir. Os planetas em órbita são as suas seções.', nextSolo:'A página completa Sobre mim vem a seguir.', verify:'Verificar credencial', play:'Jogar', soon:'Em breve', toProj:'Ler sobre o projeto', toApp:'Abrir em Aplicações', copy:'Copiar endereço', copied:'Copiado', copyFail:'Selecione o endereço para copiar', write:'Escrever um e-mail',
+    perf:'Modo desempenho', perfS:'Desemp.', sys:'Sis', secS:'Auditoria', telS:'Telemetria', prev:'Sistema estelar anterior', next2:'Próximo sistema estelar', galaxy:'galáxia', role:'Engenheiro de Nuvem', home:'Luiz Pasqualetto, voltar à galáxia', back:'← Voltar à galáxia', next:'A página completa deste sistema vem a seguir. Os planetas em órbita são as suas seções.', nextSolo:'A página completa Sobre mim vem a seguir.', verify:'Verificar credencial', play:'Jogar', soon:'Em breve', toProj:'Ler sobre o projeto', toApp:'Abrir em Aplicações', copy:'Copiar endereço', copied:'Copiado', copyFail:'Selecione o endereço para copiar', write:'Escrever um e-mail',
     fName:'Seu nome', fEmail:'Seu e-mail', fMsg:'Mensagem', fSend:'Preparar e-mail', fSubj:'Contato pelo portfólio de', fReady:'Sua mensagem está pronta. Abra no seu app de e-mail para enviar, ou copie e envie para o endereço acima.',
     fOpen:'Abrir no app de e-mail', fCopy:'Copiar mensagem', fNote:'Nada é enviado por esta página: o seu próprio app de e-mail envia a mensagem, então seus dados nunca passam por este site.', fErr:'Preencha todos os campos com um endereço de e-mail válido.',
     sec:'Autoauditoria de segurança', ver:'Versão do site', note:'Verificado ao vivo no seu navegador. Em produção, as mesmas regras são enviadas pela CDN como cabeçalhos HTTP: CSP, HSTS, X-Content-Type-Options e frame-ancestors.',
@@ -313,7 +312,7 @@ const UI = {
            eval:'Algo tentou transformar texto em código com eval() ou similar, uma técnica clássica de injeção. Aqui isso é sempre bloqueado.',
            load:'Algo tentou carregar um recurso de outro endereço. Esta página usa apenas o próprio código, então a requisição foi interrompida antes de sair do seu navegador.',
            other:'O navegador bloqueou algo que a política não permite.'}},
-    audit:[['Política de Segurança de Conteúdo','fixada por hash','ausente'],['eval() e código injetado','bloqueado','permitido'],['Cookies','nenhum','bloqueados pelo sandbox',' definidos'],['Requisições de terceiros'],['Rastreadores e fontes web','nenhum carregado'],['Referenciador enviado','nunca'],['Salvo no seu dispositivo','três preferências'],['Transporte'],['Violações de política detectadas']]}
+    audit:[['Política de Segurança de Conteúdo','fixada por hash','ausente'],['eval() e código injetado','bloqueado','permitido'],['Cookies','nenhum','bloqueados pelo sandbox',' definidos'],['Requisições de terceiros'],['Rastreadores e fontes de terceiros','nenhum carregado'],['Referenciador enviado','nunca'],['Salvo no seu dispositivo','três preferências'],['Transporte'],['Violações de política detectadas']]}
 };
 
 // The first node is the galactic centre (a supermassive black hole); it opens the About me page.
@@ -388,7 +387,7 @@ const TXT = {
             'Hosting: live today on GitHub Pages as its own site. Next it moves to this domain under its own path, with its own Content Security Policy, deployed automatically from GitHub to AWS. Later: an online leaderboard on API Gateway, Lambda and DynamoDB that replays each run to check the score.'],
          tags:['Godot 4','GDScript','WebGL 2','WebAssembly','Game design'],see:'apps'},
         {t:'This website',st:'In development · hosting coming soon',d:'A galaxy-themed portfolio built from scratch as a single hand-written HTML file: no frameworks, no build step and no third-party code. Everything on screen, from the rotating galaxies to the black hole, is drawn live with the Canvas 2D API.',
-         b:['Security first: a hash-pinned Content Security Policy lets only this page’s own code run, with no cookies, trackers, web fonts or third-party requests. The self-audit at the bottom of the page checks this live in your browser.',
+         b:['Security first: a hash-pinned Content Security Policy lets only this page’s own code run, with no cookies, trackers or third-party requests (even the font is self-hosted). The self-audit in the top bar checks this live in your browser.',
             'Performance: a performance mode trims animation and detail, and rendering pauses whenever the tab is hidden.',
             'Bilingual and accessible: full English and Brazilian Portuguese versions, keyboard navigation and support for reduced-motion settings.',
             'Built and maintained iteratively with AI pair programming (Claude), with every change tested on desktop and phone before publishing.',
@@ -509,7 +508,7 @@ const TXT = {
             'Hospedagem: no ar hoje no GitHub Pages como um site próprio. Depois ele vem para este domínio em um caminho próprio, com sua própria Política de Segurança de Conteúdo, publicado automaticamente do GitHub para a AWS. Mais adiante: um placar online com API Gateway, Lambda e DynamoDB que reproduz cada partida para conferir a pontuação.'],
          tags:['Godot 4','GDScript','WebGL 2','WebAssembly','Design de jogos'],see:'apps'},
         {t:'Este site',st:'Em desenvolvimento · hospedagem em breve',d:'Um portfólio com tema de galáxia, construído do zero como um único arquivo HTML escrito à mão: sem frameworks, sem etapa de build e sem código de terceiros. Tudo na tela, das galáxias girando ao buraco negro, é desenhado em tempo real com a API Canvas 2D.',
-         b:['Segurança em primeiro lugar: uma Política de Segurança de Conteúdo fixada por hash permite executar apenas o código da própria página, sem cookies, rastreadores, fontes web ou requisições de terceiros. A autoauditoria no rodapé verifica isso ao vivo no seu navegador.',
+         b:['Segurança em primeiro lugar: uma Política de Segurança de Conteúdo fixada por hash permite executar apenas o código da própria página, sem cookies, rastreadores ou requisições de terceiros (até a fonte é hospedada aqui). A autoauditoria na barra superior verifica isso ao vivo no seu navegador.',
             'Desempenho: um modo desempenho reduz animações e detalhes, e a renderização pausa sempre que a aba fica oculta.',
             'Bilíngue e acessível: versões completas em inglês e português do Brasil, navegação por teclado e suporte à configuração de movimento reduzido.',
             'Construído e mantido de forma iterativa com programação em par com IA (Claude), com cada alteração testada no desktop e no celular antes de publicar.',
@@ -609,7 +608,7 @@ function rr(c, x, y, w, h, r){ c.beginPath(); c.roundRect ? c.roundRect(x, y, w,
 const UIS = document.documentElement.dataset.ui || 'a';
 const BOXA = .75;          // fill opacity of label and button boxes (keep in step with --boxA in the CSS)
 const LAYOUT = 'top-acc';  // star-system layout: 'top-acc' | 'top-tabs' | 'side-acc'
-const MONO = 'ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace';
+const MONO = '"JBMono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace';
 function monoFont(c, size, weight){ c.font = `${weight || 500} ${size}px ${MONO}`; if ('letterSpacing' in c) c.letterSpacing = '1.4px'; }
 function card(c, x, y, w, h, hl){
   const k = hl ? HLA(Math.min(1, FX.a + .2)) : 'rgba(143,211,255,.85)';
@@ -642,6 +641,7 @@ if (!UI[lang]) lang = 'en';
 let rot = 0, view = 'galaxy', active = null, hover = null, anim = null, dragging = null;
 let planetXY = [], labelRects = [], labOff = [], galOff = {}, phov = -1, psel = -1;
 let warp = null, wx = 0, ws = 1, wa = 1, warpV = 0;
+let sysT0 = 0, lockT0 = 0;  // when the current system's orbits start drawing in, and when the reticle last locked on
 let dprUsed = 1, ftime = 0, inLat = 0, inTs = 0, lastStats = 0;
 const cam = {z:1, fx:0, fy:0, ox:0, oy:0, px:0, py:0};
 const par = {x:0, y:0, tx:0, ty:0}, sky = {x:0, y:0};
@@ -704,15 +704,16 @@ function makeStars(){
 // The stage is the part of the screen the star system is drawn in; the sections panel takes the rest.
 document.body.classList.add(LAYOUT.startsWith('top') ? 'lay-top' : 'lay-side');
 const SFR = .36, SMIN = 240, SMAX = 380;  // browser stage height: share of the window, min and max (px)
+let hdrH = 0;  // bottom edge of the console bar, measured on resize
 function stage(){
   const m = W <= 900;
-  if (WIDE()) return {x: 0, y: 44, w: Math.round(W * .5), h: H - 56};  // phones held sideways: system left, page right
-  if (LAYOUT.startsWith('top')) { const y = m ? 54 : 44, h = Math.round(m ? Math.min(H * .44, W * 1.1) : Math.max(SMIN, Math.min(H * SFR, SMAX))); return {x: 0, y, w: W, h}; }
+  if (WIDE()) return {x: 0, y: hdrH + 4, w: Math.round(W * .5), h: H - hdrH - 12};  // phones held sideways: system left, page right
+  if (LAYOUT.startsWith('top')) { const y = hdrH + (m ? 6 : 4), h = Math.round(m ? Math.min(H * .42, W * 1.1) : Math.max(SMIN, Math.min(H * SFR, SMAX))); return {x: 0, y, w: W, h}; }
   return m ? {x: 0, y: 56, w: W, h: H * .42} : {x: 0, y: 0, w: W - 430, h: H - 70};
 }
 function sysCenter(){ const s = stage(); return {x: s.x + s.w / 2, y: s.y + s.h / 2}; }
-function placeStage(){ document.body.classList.toggle('wide', WIDE()); const s = stage(); document.documentElement.style.setProperty('--stage', Math.round(s.y + s.h) + 'px'); }
-function home(){ return {z: 1, fx: 0, fy: 0, ox: W / 2, oy: H / 2, px: 0, py: 0}; }
+function placeStage(){ document.body.classList.toggle('wide', WIDE()); hdrH = Math.round($('#bar').getBoundingClientRect().bottom); root.style.setProperty('--hdr', hdrH + 'px'); const s = stage(); document.documentElement.style.setProperty('--stage', Math.round(s.y + s.h) + 'px'); }
+function home(){ return {z: 1, fx: 0, fy: 0, ox: W / 2, oy: (H + hdrH * .6) / 2, px: 0, py: 0}; }
 
 function resize(){
   const dpr = Math.min(window.devicePixelRatio || 1, perf ? 1 : 2);
@@ -1150,18 +1151,23 @@ function drawSystem(t, a){
     const sp = (PSPEC[active.id] || [])[i], prb = sp ? PSIZE[sp.type] * (small ? 1 : 1.1) : 6;
     return {i, rx, ry, sp, prb, x: c.x + Math.cos(ang) * rx, y: c.y + Math.sin(ang) * ry, pr: prb * ws, name: pl[0]};
   });
+  // Orbit trace: each path draws itself in, inner orbits first, as the system comes into view.
+  const now = performance.now();
   for (const p of pts) {
-    const on = p.i === phov;
+    const on = p.i === phov, k = perf ? 1 : Math.max(0, Math.min(1, (now - sysT0 - p.i * 140) / 1100)), e = 1 - Math.pow(1 - k, 3);
+    if (e <= 0) continue;
+    const a0 = -Math.PI / 2 - p.i * .7, a1 = a0 + e * 2 * Math.PI;
     ctx.strokeStyle = on ? HLA(.5) : 'rgba(143,211,255,.25)'; ctx.lineWidth = on ? 1.4 : 1;
     if (on) { ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur * .6; }
-    ctx.beginPath(); ctx.ellipse(c.x, c.y, p.rx, p.ry, 0, 0, 7); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.ellipse(c.x, c.y, p.rx, p.ry, 0, a0, a1); ctx.stroke(); ctx.shadowBlur = 0;
+    if (e < 1) { ctx.fillStyle = 'rgba(207,232,255,.95)'; ctx.beginPath(); ctx.arc(c.x + Math.cos(a1) * p.rx, c.y + Math.sin(a1) * p.ry, 1.8, 0, 7); ctx.fill(); }
   }
   ctx.lineWidth = 1;
   for (const p of pts) {
     const dx = c.x - p.x, dy = c.y - p.y, dl = Math.hypot(dx, dy) || 1;
     if (p.sp) drawPlanet(p.sp, p.x, p.y, p.pr, p.prb, {x: dx / dl, y: dy / dl}, t);
-    if (p.i === psel && p.i !== phov) { ctx.strokeStyle = HLA(.6); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(p.x, p.y, p.pr + 6, 0, 7); ctx.stroke(); ctx.lineWidth = 1; }
-    if (p.i === phov) { ctx.strokeStyle = HLA(FX.a); ctx.lineWidth = 1.8; ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur * .7; ctx.beginPath(); ctx.arc(p.x, p.y, p.pr + 6, 0, 7); ctx.stroke(); ctx.lineWidth = 1; ctx.shadowBlur = 0; }
+    if (p.i === psel && p.i !== phov) lockOn(p.x, p.y, p.pr, 1, false);
+    if (p.i === phov) lockOn(p.x, p.y, p.pr, perf ? 1 : Math.min(1, (now - lockT0) / 320), true);
   }
   // Labels: default spot beside (or under, on phones) each planet, then nudged apart whenever two would overlap.
   monoFont(ctx, 12, 500);
@@ -1195,6 +1201,16 @@ function drawSystem(t, a){
   ctx.restore();
 }
 
+// Lock-on reticle: four corner brackets close in on a planet when it is hovered, focused or tapped.
+function lockOn(x, y, pr, k, hot){
+  const e = 1 - Math.pow(1 - k, 3), s = Math.max(pr, 9) + 7 + (1 - e) * (pr + 18), L = Math.max(5, Math.min(10, s * .45));
+  ctx.save(); ctx.globalAlpha *= .35 + .65 * e;
+  ctx.strokeStyle = HLA(hot ? FX.a + .2 : .6); ctx.lineWidth = hot ? 1.8 : 1.4;
+  if (hot) { ctx.shadowColor = HLA(.9); ctx.shadowBlur = FX.blur * .6; }
+  ctx.beginPath();
+  for (const [dx, dy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const cx = x + dx * s, cy = y + dy * s; ctx.moveTo(cx, cy - dy * L); ctx.lineTo(cx, cy); ctx.lineTo(cx - dx * L, cy); }
+  ctx.stroke(); ctx.restore();
+}
 function render(){ if (!raf) raf = requestAnimationFrame(frame); }
 function ease(k){ return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
 
@@ -1243,12 +1259,12 @@ function fly(to, dur, done){
 
 function open(n, instant){
   if (!n || warp) return;
-  active = n; hover = null; labOff = []; view = 'zoom'; body.classList.add('sys'); body.classList.remove('hovering');
+  active = n; hover = null; labOff = []; view = 'zoom'; sysT0 = performance.now() + (instant || perf ? -5000 : 700); body.classList.add('sys'); body.classList.remove('hovering');
   fillPanel(n); markNav(n.id);
   try { if (location.hash !== '#' + n.id) location.hash = n.id; } catch(e){}
   const p = q(n), c = sysCenter();
   fly({z: ZMAX, fx: p.x, fy: p.y, ox: c.x, oy: c.y, px: 0, py: 0}, instant ? 0 : 1400, () => {
-    view = 'system'; $('#panel').classList.add('open'); $('#pTitle').focus({preventScroll: true});
+    view = 'system'; $('#panel').classList.add('open'); decode($('#pTitle'), title(n.id), 2); $('#pTitle').focus({preventScroll: true});
   });
 }
 function close(){
@@ -1260,7 +1276,7 @@ function close(){
 
 function setPhov(i){
   if (i === phov) return;
-  phov = i;
+  phov = i; lockT0 = performance.now();
   document.querySelectorAll('#planets > li').forEach((l, k) => l.classList.toggle('hl', k === i));
   render();
 }
@@ -1390,13 +1406,46 @@ function contactForm(li){
   li.append(f);
 }
 
-function markNav(id){ document.querySelectorAll('#nav .chip').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id))); }
-$('#nav').append(...NAV.map(id => byId[id]).map(n => {
-  const b = document.createElement('button'); b.className = 'chip'; b.dataset.id = n.id;
+// Signal decode: text settles out of random glyphs, like a transmission locking in. Plain textContent only;
+// skipped in performance mode and with reduced motion. Each new call on an element cancels the one before.
+const GLY = '#%&*+=/<>\\01\u2591\u2592\u2593', RM = matchMedia('(prefers-reduced-motion: reduce)');
+function decode(el, text, delay = 0){
+  const id = el._dec = (el._dec || 0) + 1, ch = [...text];
+  if (perf || RM.matches) { el.textContent = text; el.removeAttribute('aria-label'); return; }
+  let f = 0; el.setAttribute('aria-label', text);  // assistive tech reads the real text, never the glyphs
+  const tick = () => {
+    if (el._dec !== id) return;
+    const k = Math.max(0, ++f - delay) * 1.3;
+    el.textContent = k >= ch.length ? text : ch.map((c, i) => c === ' ' || i < k ? c : GLY[(i * 7 + f * 3) % GLY.length]).join('');
+    if (k < ch.length) setTimeout(tick, 30); else el.removeAttribute('aria-label');
+  };
+  tick();
+}
+const slug = id => title(id).toLowerCase().replace(/\s+/g, '-');
+const num = id => String(NAV.indexOf(id) + 1).padStart(2, '0') + '-';
+function markNav(id){
+  document.querySelectorAll('#navlist .cd').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id)));
+  const cl = $('#cur .cl'), txt = id ? num(id) + slug(id) : '~/' + T().galaxy; if (cl.textContent !== txt) decode(cl, txt);
+}
+function menus(which){
+  body.classList.toggle('navopen', which === 'nav'); body.classList.toggle('sysopen', which === 'sys');
+  $('#cur').setAttribute('aria-expanded', String(which === 'nav')); $('#sysBtn').setAttribute('aria-expanded', String(which === 'sys'));
+}
+function closeMenus(){ menus(null); document.querySelectorAll('#bar details[open]').forEach(d => { d.open = false; }); }
+function goSys(n){ if (warp || !n) return; menus(null); view === 'galaxy' ? open(n) : (active !== n && (close(), setTimeout(() => open(n), perf ? 0 : 1250))); }
+function step(d){ const i = active ? NAV.indexOf(active.id) : (d > 0 ? -1 : 0); goSys(byId[NAV[(i + d + NAV.length) % NAV.length]]); }
+$('#prev').addEventListener('click', () => step(-1)); $('#next').addEventListener('click', () => step(1));
+$('#cur').addEventListener('click', () => menus(body.classList.contains('navopen') ? null : 'nav'));
+$('#sysBtn').addEventListener('click', () => menus(body.classList.contains('sysopen') ? null : 'sys'));
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#bar')) closeMenus(); });
+$('#navlist').append(...NAV.map(id => byId[id]).map(n => {
+  const b = document.createElement('button'); b.className = 'cd'; b.type = 'button'; b.dataset.id = n.id;
+  b.append(document.createElement('b'), document.createElement('span'));
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') decode(b.lastChild, slug(n.id)); });
   const hi = on => { if (view === 'galaxy' && !warp) { hover = on ? n : null; render(); } };
   b.addEventListener('pointerenter', () => hi(true)); b.addEventListener('pointerleave', () => hi(false));
   b.addEventListener('focus', () => hi(true)); b.addEventListener('blur', () => hi(false));
-  b.addEventListener('click', () => { if (warp) return; view === 'galaxy' ? open(n) : (active !== n && (close(), setTimeout(() => open(n), perf ? 0 : 1250))); });
+  b.addEventListener('click', () => goSys(n));
   return b;
 }));
 
@@ -1417,7 +1466,6 @@ function pickPlanet(x, y){
 
 const soft = (v, L) => L * Math.tanh(v / L);
 cv.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse') { showTop(false); document.querySelectorAll('.dock.show').forEach(d => d.classList.remove('show')); }
   dragging = {x: e.clientX, y: e.clientY, px: cam.px, py: cam.py, sx: sky.x, sy: sky.y, moved: false};
   cv.setPointerCapture(e.pointerId); body.classList.add('dragging');
 });
@@ -1465,14 +1513,15 @@ cv.addEventListener('wheel', e => {
   if (view !== 'galaxy' || warp) return;
   e.preventDefault(); cam.z = Math.max(.8, Math.min(1.8, cam.z * Math.exp(-e.deltaY * .0012))); render();
 }, {passive: false});
-addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Tab') showTop(true); });
-const hdr = $('header'), showTop = on => body.classList.toggle('top', on);
-addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse' || (!e.clientX && !e.clientY)) return;
-  if (e.clientY < 64) showTop(true);
-  else if (e.clientY > hdr.offsetHeight + 30 && !hdr.contains(document.activeElement)) showTop(false);
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const m = $('#bar details[open]') || body.classList.contains('navopen') || body.classList.contains('sysopen');
+  if (m) {
+    const f = document.activeElement; closeMenus();
+    if (f && $('#bar').contains(f)) { const t = f.closest('#navlist') ? $('#cur') : f.closest('#ctl') && getComputedStyle($('#sysBtn')).display !== 'none' ? $('#sysBtn') : f.closest('details') && f.closest('details').querySelector('summary'); (t || f).focus(); }
+  }
+  else close();
 });
-$('#peek').addEventListener('click', () => showTop(!body.classList.contains('top')));
 $('#back').addEventListener('click', close);
 $('#brand').addEventListener('click', e => { e.preventDefault(); close(); });
 // Name types itself out on load (skipped in performance mode or with reduced motion), then the caret fades away.
@@ -1505,10 +1554,12 @@ function applyLang(l){
   const t = T();
   root.lang = t.locale; document.title = t.title;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
-  document.querySelectorAll('#nav .chip').forEach(b => { b.textContent = title(b.dataset.id); });
+  document.querySelectorAll('#navlist .cd').forEach(b => { b.firstChild.textContent = num(b.dataset.id); b.lastChild.textContent = slug(b.dataset.id); b.setAttribute('aria-label', title(b.dataset.id)); });
+  $('#cur .cl').textContent = ''; markNav(active && view !== 'galaxy' ? active.id : null);
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
-  $('#nav').setAttribute('aria-label', t.nav); $('#peek').setAttribute('aria-label', t.menu); $('#langs').setAttribute('aria-label', t.langs);
-  $('#perf').setAttribute('aria-label', t.perf); $('#brand').setAttribute('aria-label', t.home); $('#dockSec .beacon').setAttribute('aria-label', t.sec); $('#dockTel .beacon').setAttribute('aria-label', t.tel); cv.setAttribute('aria-label', t.canvas);
+  $('#nav').setAttribute('aria-label', t.nav); $('#cur').setAttribute('aria-label', t.nav); $('#sysBtn').setAttribute('aria-label', t.sec + ', ' + t.tel + ', ' + t.langs + ', ' + t.perf); $('#langs').setAttribute('aria-label', t.langs);
+  $('#prev').setAttribute('aria-label', t.prev); $('#next').setAttribute('aria-label', t.next2); $('#prev').title = t.prev; $('#next').title = t.next2;
+  $('#perf').setAttribute('aria-label', t.perf); $('#brand').setAttribute('aria-label', t.home); cv.setAttribute('aria-label', t.canvas);
   if (active) { const keep = phov, ks = psel; fillPanel(active); setPhov(keep); selectSec(ks, false); }
   audit(); stats(); render();
 }
@@ -1577,7 +1628,7 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
-const VERSION = '1.5';  // bump on every release; shown in the security self-audit
+const VERSION = '1.6';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
@@ -1591,6 +1642,7 @@ function audit(){
     [A[3][0], String(ext), ext === 0], [A[4][0], A[4][1], true], [A[5][0], A[5][1], true], [A[6][0], A[6][1], true],
     [A[7][0], https ? 'HTTPS' : location.protocol.replace(':', '').toUpperCase(), https], [A[8][0], String(violations), violations === 0]
   ];
+  $('#ssum').textContent = rows.filter(r => r[2]).length + '/' + rows.length;
   const ul = $('#audit'); ul.replaceChildren();
   rows.forEach(([k, v, ok], i) => {
     const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('b');
@@ -1607,19 +1659,13 @@ function audit(){
   renderViol();
 }
 $('#sec').addEventListener('toggle', audit);
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') document.querySelectorAll('.dock.hush').forEach(d => { if (!d.matches(':hover')) d.classList.remove('hush'); }); }, {passive: true});
-document.querySelectorAll('.dock').forEach(d => {
-  const det = d.querySelector('details');
-  d.querySelector('.beacon').addEventListener('click', () => d.classList.toggle('show'));
+// Audit and telemetry are dropdowns of the console bar: one open at a time, Esc or a click outside closes them,
+// and a click on an empty part of an open panel folds it away (as the old footer panels did).
+document.querySelectorAll('#bar details').forEach(det => {
   det.addEventListener('click', e => {
-    if (det.open && !e.target.closest('button,a,summary,input,textarea,select,label') && !String(getSelection())) det.open = false;
+    if (det.open && e.target.closest('.pnl') && !e.target.closest('button,a,input,textarea,select,label') && !String(getSelection())) det.open = false;
   });
-  det.addEventListener('toggle', () => {
-    if (det.open) document.querySelectorAll('.dock details[open]').forEach(o => { if (o !== det) o.open = false; });
-    d.classList.toggle('open', det.open);
-    if (!det.open) { d.classList.remove('show'); d.classList.add('hush'); if (d.contains(document.activeElement)) document.activeElement.blur(); }
-  });
-  d.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !det.open) d.classList.remove('hush'); });
+  det.addEventListener('toggle', () => { if (det.open) document.querySelectorAll('#bar details[open]').forEach(o => { if (o !== det) o.open = false; }); });
 });
 
 // Telemetry: everything here is measured locally and only performance numbers are shown.
@@ -1643,11 +1689,12 @@ function stats(){
   for (const [k, v] of rows) { const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('b'); s.textContent = k; b.textContent = v; li.append(s, b); ul.append(li); }
 }
 $('#stats').addEventListener('toggle', () => { store.set('stats', $('#stats').open ? '1' : '0'); stats(); render(); });
-if (store.get('stats') === '1') $('#stats').open = true;
+if (store.get('stats') === '1' && innerWidth >= 1024) $('#stats').open = true;
 
 root.classList.toggle('perf', perf);
 $('#perf').setAttribute('aria-pressed', String(perf));
 buildAll(); resize(); applyLang(lang);
+if (document.fonts) document.fonts.ready.then(() => { resize(); });
 const start = byId[location.hash.slice(1)];
 if (start) open(start, true);
 }
