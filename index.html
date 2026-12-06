@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OCt7ALYyPlrmbl3cybP81uH90aR7bTrzFDBW3CFkDTg=' 'report-sample'; style-src 'sha256-hrbrVTT+D5Y3ppwbNHYWlrlccTB7eC0vzVF3zB7P2ag=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x239DH5Ac6LmrMW/DdsNo9568MEeabZhwmBHrxh/Fmw=' 'report-sample'; style-src 'sha256-g4GK+S040iOSrn5JAMySe819oZLpPUfrx5yWmMPaMI4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%23cc1c1c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%23ff4a4a%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
 <title>Luiz Pasqualetto · Portfolio</title>
@@ -85,6 +85,10 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tags span{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ice)}
 #planets .empty{margin-top:10px;font-size:13px;color:var(--dim);font-style:italic}
+.go.play{border-color:rgba(204,28,28,.6);box-shadow:0 0 14px rgba(204,28,28,.25)}
+.go.play:hover{border-color:#ff4a4a}
+.go.soon{color:var(--dim);border-style:dashed;cursor:default;opacity:.6}
+.perf .go.play{box-shadow:none}
 .go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
 .go:hover{border-color:var(--ice)}
 .go.sm{min-height:36px;padding:6px 13px;font-size:13px}
@@ -271,7 +275,7 @@ const store = {
 
 const UI = {
   en: {title:'Luiz Pasqualetto · Portfolio', locale:'en-US',
-    perf:'Performance mode', role:'Cloud Engineer', home:'Luiz Pasqualetto, back to the galaxy', back:'← Back to the galaxy', next:'Full page for this system comes next. Planets in orbit are its sections.', nextSolo:'The full About me page comes next.', verify:'Verify credential', copy:'Copy address', copied:'Copied', copyFail:'Select the address to copy it', write:'Write an email',
+    perf:'Performance mode', role:'Cloud Engineer', home:'Luiz Pasqualetto, back to the galaxy', back:'← Back to the galaxy', next:'Full page for this system comes next. Planets in orbit are its sections.', nextSolo:'The full About me page comes next.', verify:'Verify credential', play:'Play', soon:'Coming soon', toProj:'Read the project write-up', toApp:'Open in Applications', copy:'Copy address', copied:'Copied', copyFail:'Select the address to copy it', write:'Write an email',
     fName:'Your name', fEmail:'Your email', fMsg:'Message', fSend:'Prepare email', fSubj:'Portfolio contact from', fReady:'Your message is ready. Open it in your email app to send it, or copy it and send it to the address above.',
     fOpen:'Open in email app', fCopy:'Copy message', fNote:'Nothing is sent from this page: your own email app sends the message, so your details never pass through this site.', fErr:'Please fill in every field with a valid email address.',
     sec:'Security self-audit', ver:'Site version', note:'Checked live in your browser. In production the same rules ship as HTTP headers from the CDN: CSP, HSTS, X-Content-Type-Options and frame-ancestors.',
@@ -291,7 +295,7 @@ const UI = {
            other:'The browser blocked something the policy does not allow.'}},
     audit:[['Content Security Policy','hash-pinned','missing'],['eval() and injected code','blocked','allowed'],['Cookies','none','blocked by sandbox',' set'],['Third-party requests'],['Trackers and web fonts','none loaded'],['Referrer sent','never'],['Stored on your device','three settings'],['Transport'],['Policy violations caught']]},
   pt: {title:'Luiz Pasqualetto · Portfólio', locale:'pt-BR',
-    perf:'Modo desempenho', role:'Engenheiro de Nuvem', home:'Luiz Pasqualetto, voltar à galáxia', back:'← Voltar à galáxia', next:'A página completa deste sistema vem a seguir. Os planetas em órbita são as suas seções.', nextSolo:'A página completa Sobre mim vem a seguir.', verify:'Verificar credencial', copy:'Copiar endereço', copied:'Copiado', copyFail:'Selecione o endereço para copiar', write:'Escrever um e-mail',
+    perf:'Modo desempenho', role:'Engenheiro de Nuvem', home:'Luiz Pasqualetto, voltar à galáxia', back:'← Voltar à galáxia', next:'A página completa deste sistema vem a seguir. Os planetas em órbita são as suas seções.', nextSolo:'A página completa Sobre mim vem a seguir.', verify:'Verificar credencial', play:'Jogar', soon:'Em breve', toProj:'Ler sobre o projeto', toApp:'Abrir em Aplicações', copy:'Copiar endereço', copied:'Copiado', copyFail:'Selecione o endereço para copiar', write:'Escrever um e-mail',
     fName:'Seu nome', fEmail:'Seu e-mail', fMsg:'Mensagem', fSend:'Preparar e-mail', fSubj:'Contato pelo portfólio de', fReady:'Sua mensagem está pronta. Abra no seu app de e-mail para enviar, ou copie e envie para o endereço acima.',
     fOpen:'Abrir no app de e-mail', fCopy:'Copiar mensagem', fNote:'Nada é enviado por esta página: o seu próprio app de e-mail envia a mensagem, então seus dados nunca passam por este site.', fErr:'Preencha todos os campos com um endereço de e-mail válido.',
     sec:'Autoauditoria de segurança', ver:'Versão do site', note:'Verificado ao vivo no seu navegador. Em produção, as mesmas regras são enviadas pela CDN como cabeçalhos HTTP: CSP, HSTS, X-Content-Type-Options e frame-ancestors.',
@@ -316,8 +320,10 @@ const UI = {
 const NODES = [
   {id:'about',r:0,a:0,c:'#ffe2b0'}, {id:'resume',r:.52,a:200,c:'#ffd68c'},
   {id:'projects',r:.4,a:20,c:'#a5c3ff'}, {id:'skills',r:.75,a:300,c:'#ffa55f'}, {id:'certs',r:.33,a:250,c:'#eef2ff'},
-  {id:'contact',r:.88,a:60,c:'#ff7355'}
+  {id:'contact',r:.88,a:60,c:'#ff7355'}, {id:'apps',r:.66,a:135,c:'#fff0c8'}
 ];
+// Order of the buttons in the top menu (Contact stays last).
+const NAV = ['about', 'resume', 'projects', 'skills', 'certs', 'apps', 'contact'];
 // l: bold label, n: second line, t: page title (defaults to l), s: star name (defaults to n)
 const TXT = {
   en: {
@@ -375,6 +381,12 @@ const TXT = {
         {t:'Fluid Metering',st:'Dec 2019 – 2024',
          d:'Oversaw the company’s technical growth, bringing new technologies into its existing products and services.'}]}],
       ['Side Projects','Things I build on my own time to learn, experiment and have fun.',{entries:[
+        {t:'Planet Merge',st:'In development · Godot 4 · plays in the browser',d:'A merge puzzle set in space. Drop celestial bodies into a containment field: two of the same kind merge into the next size up, from an asteroid to a Sun, and two Suns collapse into a black hole. It reuses this site\u2019s own planets, stars and colours, so it feels like one more star system.',
+         b:['Built in Godot 4 with statically typed GDScript, exported to the web with the Compatibility (WebGL 2) renderer as a single-threaded build, so it runs in mobile browsers without special server headers.',
+            'Eleven tiers of bodies, physics-based merging, a local top-10 highscore table saved in your browser, and sound that starts only after your first tap.',
+            'Matches the site: English and Brazilian Portuguese (it opens in the language you picked here), touch, mouse and keyboard controls, and a performance mode that turns off glow, particles and rotation.',
+            'Hosting plan: served from this domain under its own path, with its own Content Security Policy, deployed automatically from GitHub to AWS. Later: an online leaderboard on API Gateway, Lambda and DynamoDB that replays each run to check the score.'],
+         tags:['Godot 4','GDScript','WebGL 2','WebAssembly','Game design'],see:'apps'},
         {t:'This website',st:'In development · hosting coming soon',d:'A galaxy-themed portfolio built from scratch as a single hand-written HTML file: no frameworks, no build step and no third-party code. Everything on screen, from the rotating galaxies to the black hole, is drawn live with the Canvas 2D API.',
          b:['Security first: a hash-pinned Content Security Policy lets only this page’s own code run, with no cookies, trackers, web fonts or third-party requests. The self-audit at the bottom of the page checks this live in your browser.',
             'Performance: a performance mode trims animation and detail, and rendering pauses whenever the tab is hidden.',
@@ -426,6 +438,10 @@ const TXT = {
         {t:'Unity Junior Programmer',st:'Learning pathway · Unity Learn'},
         {t:'Unity Essentials',st:'Learning pathway · Unity Learn'},
         {t:'Unity',st:'LinkedIn Skill Assessment · Passed'}]}]]},
+    apps:{done:1,l:'Applications',n:'Orion Launch Bay',i:'Games and tools I build that run right here in your browser. Each one opens as its own page on this site, and nothing needs to be installed.',p:[
+      ['Planet Merge','A merge puzzle in space: drop planets, match twins, grow a Sun.',{entries:[
+        {t:'Planet Merge',st:'Coming soon · free · no sign-up',d:'Drop celestial bodies into the field and merge matching pairs into bigger ones, from asteroids all the way to a Sun. Play with touch, mouse or keyboard, in English or Portuguese. Your highscores stay in your own browser.',
+         tags:['Puzzle','Mobile and desktop','EN / PT-BR'],play:{href:'/games/planet-merge/',live:0},see:'projects'}]}]]},
     contact:{done:1,l:'Contact',n:'Deep Space Relay',i:'Open a channel: write to me directly, connect on LinkedIn or compose a message below.',p:[
       ['Email','The most direct way to reach me.',{email:'lfpasqualetto@gmail.com'}],
       ['LinkedIn','Connect with me and see my full professional history.',{link:{href:'https://www.linkedin.com/in/luiz-pasqualetto/',label:'linkedin.com/in/luiz-pasqualetto'}}],
@@ -486,6 +502,12 @@ const TXT = {
         {t:'Fluid Metering',st:'dez 2019 – 2024',
          d:'Supervisionei o crescimento técnico da empresa, aplicando novas tecnologias aos produtos e serviços existentes.'}]}],
       ['Projetos Pessoais','Coisas que construo no meu tempo livre para aprender, experimentar e me divertir.',{entries:[
+        {t:'Planet Merge',st:'Em desenvolvimento · Godot 4 · roda no navegador',d:'Um quebra-cabeça de fusão no espaço. Solte corpos celestes em um campo de contenção: dois do mesmo tipo se fundem no tamanho seguinte, de um asteroide até um Sol, e dois Sóis colapsam em um buraco negro. Ele reaproveita os planetas, estrelas e cores deste site, então parece mais um sistema estelar.',
+         b:['Feito no Godot 4 com GDScript tipado, exportado para a web com o renderizador Compatibility (WebGL 2) em uma build de thread única, para rodar em navegadores de celular sem cabeçalhos especiais no servidor.',
+            'Onze níveis de corpos, fusões com física, um placar local dos 10 melhores salvo no seu navegador e som que só começa depois do seu primeiro toque.',
+            'Combina com o site: inglês e português do Brasil (abre no idioma que você escolheu aqui), controles por toque, mouse e teclado, e um modo desempenho que desliga brilho, partículas e rotação.',
+            'Plano de hospedagem: servido neste domínio em um caminho próprio, com sua própria Política de Segurança de Conteúdo, publicado automaticamente do GitHub para a AWS. Depois: um placar online com API Gateway, Lambda e DynamoDB que reproduz cada partida para conferir a pontuação.'],
+         tags:['Godot 4','GDScript','WebGL 2','WebAssembly','Design de jogos'],see:'apps'},
         {t:'Este site',st:'Em desenvolvimento · hospedagem em breve',d:'Um portfólio com tema de galáxia, construído do zero como um único arquivo HTML escrito à mão: sem frameworks, sem etapa de build e sem código de terceiros. Tudo na tela, das galáxias girando ao buraco negro, é desenhado em tempo real com a API Canvas 2D.',
          b:['Segurança em primeiro lugar: uma Política de Segurança de Conteúdo fixada por hash permite executar apenas o código da própria página, sem cookies, rastreadores, fontes web ou requisições de terceiros. A autoauditoria no rodapé verifica isso ao vivo no seu navegador.',
             'Desempenho: um modo desempenho reduz animações e detalhes, e a renderização pausa sempre que a aba fica oculta.',
@@ -537,6 +559,10 @@ const TXT = {
         {t:'Unity Junior Programmer',st:'Trilha de aprendizado · Unity Learn'},
         {t:'Unity Essentials',st:'Trilha de aprendizado · Unity Learn'},
         {t:'Unity',st:'Avaliação de competências do LinkedIn · Aprovado'}]}]]},
+    apps:{done:1,l:'Aplicações',n:'Base de Lançamento Órion',i:'Jogos e ferramentas que eu crio e que rodam aqui mesmo no seu navegador. Cada um abre como uma página própria deste site, sem precisar instalar nada.',p:[
+      ['Planet Merge','Um quebra-cabeça de fusão no espaço: solte planetas, junte pares, faça crescer um Sol.',{entries:[
+        {t:'Planet Merge',st:'Em breve · gratuito · sem cadastro',d:'Solte corpos celestes no campo e junte pares iguais em corpos maiores, de asteroides até um Sol. Jogue com toque, mouse ou teclado, em português ou inglês. Seus recordes ficam no seu próprio navegador.',
+         tags:['Quebra-cabeça','Celular e computador','PT-BR / EN'],play:{href:'/games/planet-merge/',live:0},see:'projects'}]}]]},
     contact:{done:1,l:'Contato',n:'Relé do Espaço Profundo',i:'Abra um canal: escreva diretamente para mim, conecte-se no LinkedIn ou escreva uma mensagem abaixo.',p:[
       ['E-mail','A forma mais direta de falar comigo.',{email:'lfpasqualetto@gmail.com'}],
       ['LinkedIn','Conecte-se comigo e veja meu histórico profissional completo.',{link:{href:'https://www.linkedin.com/in/luiz-pasqualetto/',label:'linkedin.com/in/luiz-pasqualetto'}}],
@@ -871,7 +897,7 @@ function drawBH(c, D, t){
 const STAR = 'prom';    // star style: 'glow' | 'prom' (glow + prominences) | 'corona' | 'scifi'
 const PLANET = 'real';   // planet style: 'real' | 'flat' | 'holo'
 // Each system's star has its own spectral class, so no two look alike.
-const SPECTRAL = {resume:{c:[255,214,140],cls:'G2V',spots:2}, projects:{c:[165,195,255],cls:'B5V',spots:0}, skills:{c:[255,165,95],cls:'K3V',spots:3},
+const SPECTRAL = {apps:{c:[255,240,200],cls:'F5V',spots:1}, resume:{c:[255,214,140],cls:'G2V',spots:2}, projects:{c:[165,195,255],cls:'B5V',spots:0}, skills:{c:[255,165,95],cls:'K3V',spots:3},
   certs:{c:[238,242,255],cls:'A0V',spots:0}, contact:{c:[255,115,85],cls:'M4V',spots:4}};
 const rgb = (c, k = 1, a = 1) => `rgba(${c.map(v => Math.min(255, Math.round(v * k))).join(',')},${a})`;
 const TEX = new Map();
@@ -1268,6 +1294,14 @@ function fillPanel(n){
         if (en.d) box.append(el('p', null, en.d));
         if (en.b) { const bl = el('ul', 'bl'); for (const b of en.b) bl.append(el('li', null, b)); box.append(bl); }
         if (en.tags) { const tg = el('div', 'tags'); for (const t of en.tags) tg.append(el('span', null, t)); box.append(tg); }
+        if (en.play || en.see) { const row = el('div', 'crow');
+          // Launch link: only a same-origin path under /games/ is accepted, and it opens in the same tab (the game has its own Back to site).
+          if (en.play) { const ok = /^\/games\/[a-z0-9-]+\/$/.test(en.play.href);
+            if (en.play.live && ok) { const a = el('a', 'go play', '\u25B6 ' + T().play); a.href = en.play.href; row.append(a); }
+            else { const s = el('span', 'go soon', '\u25B6 ' + T().soon); s.setAttribute('aria-disabled', 'true'); row.append(s); } }
+          if (en.see && byId[en.see]) { const a = el('a', 'go', en.see === 'apps' ? T().toApp : T().toProj); a.href = '#' + en.see;
+            a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); goTo(en.see, en.t); }); row.append(a); }
+          box.append(row); }
         if (en.u && /^https:\/\/[^\s]+$/.test(en.u)) { const a = el('a', 'go sm', T().verify + ' \u2197'); a.href = en.u; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.append(a); }
         box0.append(box);
       }
@@ -1288,7 +1322,14 @@ function fillPanel(n){
     b.addEventListener('click', () => selectSec(k, false)); b.addEventListener('pointerenter', () => setPhov(k)); b.addEventListener('pointerleave', () => setPhov(-1));
     tabs.append(b);
   });
-  selectSec(useTabs || tx.p.length === 1 ? 0 : -1, false);
+  const want = pendingEntry == null ? -1 : tx.p.findIndex(s => s[2] && (s[2].entries || []).some(e => e.t === pendingEntry));
+  pendingEntry = null;
+  selectSec(want >= 0 ? want : useTabs || tx.p.length === 1 ? 0 : -1, want >= 0);
+}
+let pendingEntry = null;
+function goTo(id, entry){
+  const n = byId[id]; if (!n || warp || n === active) return;
+  pendingEntry = entry; close(); setTimeout(() => open(n), perf ? 0 : 1250);
 }
 function selectSec(i, scroll){
   psel = i;
@@ -1348,7 +1389,7 @@ function contactForm(li){
 }
 
 function markNav(id){ document.querySelectorAll('#nav .chip').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id))); }
-$('#nav').append(...NODES.map(n => {
+$('#nav').append(...NAV.map(id => byId[id]).map(n => {
   const b = document.createElement('button'); b.className = 'chip'; b.dataset.id = n.id;
   const hi = on => { if (view === 'galaxy' && !warp) { hover = on ? n : null; render(); } };
   b.addEventListener('pointerenter', () => hi(true)); b.addEventListener('pointerleave', () => hi(false));
@@ -1534,7 +1575,7 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
-const VERSION = '1.3';  // bump on every release; shown in the security self-audit
+const VERSION = '1.4';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
