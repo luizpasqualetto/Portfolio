@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h4t9BgHLYrjGAnhFNPFiaykWodkVDA5Mqx4LQ/I0ZBY=' 'report-sample'; style-src 'sha256-X8mKhiMva9R3344khrkdFzagw0MxhDxHvGaMp0McsD4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2zb5FF6ls/0NpO+PelL6KltkxYbe1Tv6ToSi4Py5sHA=' 'report-sample'; style-src 'sha256-X8mKhiMva9R3344khrkdFzagw0MxhDxHvGaMp0McsD4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%2334d67c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%237dffb0%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
@@ -1567,7 +1567,7 @@ cv.addEventListener('pointerup', e => {
 // Click 29 shows a warning; click 30 pulls the whole interface into the hole and lands on the 404 page.
 // Only same-origin navigation and Web Animations (CSSOM, allowed by the CSP); nothing is stored.
 // About me portrait (orbit badge). Self-hosted, EXIF stripped, ~400px WebP; stays hidden while null.
-const PHOTO = null;
+const PHOTO = 'img/luiz.webp';
 const egg = {n: 0, last: 0, ring: 0, gone: false};
 function pokeRing(c, r){
   const k = (performance.now() - egg.ring) / 450;
