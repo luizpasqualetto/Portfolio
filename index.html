@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2zb5FF6ls/0NpO+PelL6KltkxYbe1Tv6ToSi4Py5sHA=' 'report-sample'; style-src 'sha256-X8mKhiMva9R3344khrkdFzagw0MxhDxHvGaMp0McsD4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Owv5e6iPlG7wt1FhsoC1n188AtrYDFuSuf3AluEQRww=' 'report-sample'; style-src 'sha256-X8mKhiMva9R3344khrkdFzagw0MxhDxHvGaMp0McsD4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%2334d67c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%237dffb0%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
@@ -1496,7 +1496,7 @@ function step(d){ const i = active ? NAV.indexOf(active.id) : (d > 0 ? -1 : 0); 
 $('#prev').addEventListener('click', () => step(-1)); $('#next').addEventListener('click', () => step(1));
 $('#cur').addEventListener('click', () => menus(body.classList.contains('navopen') ? null : 'nav'));
 $('#sysBtn').addEventListener('click', () => menus(body.classList.contains('sysopen') ? null : 'sys'));
-document.addEventListener('pointerdown', e => { if (!e.target.closest('#bar')) closeMenus(); if (e.target !== cv && egg.n && !egg.gone) { egg.n = 0; $('#abyss').hidden = true; } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#bar')) closeMenus(); if (e.target !== cv && egg.n && !egg.gone && performance.now() >= egg.lock) { egg.n = 0; $('#abyss').hidden = true; } });
 $('#navlist').append(...NAV.map(id => byId[id]).map(n => {
   const b = document.createElement('button'); b.className = 'cd'; b.type = 'button'; b.dataset.id = n.id;
   b.append(document.createElement('b'), document.createElement('span'));
@@ -1564,11 +1564,11 @@ cv.addEventListener('pointerup', e => {
 });
 // ---- Easter egg: poke the black hole ----
 // 30 clicks in a row on the dark centre of the About me black hole (each within 4 s of the last, no clicks elsewhere).
-// Click 29 shows a warning; click 30 pulls the whole interface into the hole and lands on the 404 page.
+// Click 29 shows a warning and ignores clicks for 3 s; click 30 pulls the whole interface into the hole and lands on the 404 page.
 // Only same-origin navigation and Web Animations (CSSOM, allowed by the CSP); nothing is stored.
 // About me portrait (orbit badge). Self-hosted, EXIF stripped, ~400px WebP; stays hidden while null.
 const PHOTO = 'img/luiz.webp';
-const egg = {n: 0, last: 0, ring: 0, gone: false};
+const egg = {n: 0, last: 0, ring: 0, lock: 0, gone: false};
 function pokeRing(c, r){
   const k = (performance.now() - egg.ring) / 450;
   if (perf || k < 0 || k > 1) return;
@@ -1577,13 +1577,13 @@ function pokeRing(c, r){
 }
 function poke(inHole){
   const now = performance.now(), w = $('#abyss');
-  if (egg.gone) return;
+  if (egg.gone || now < egg.lock) return;   // after the warning, clicks are ignored for 3 s so it can be read
   if (!inHole || now - egg.last > 4000) { egg.n = 0; w.hidden = true; }
   if (!inHole) return;
   egg.n++; egg.last = egg.ring = now; render();
   if (egg.n === 29) {
     w.style.left = bhHit.x + 'px'; w.style.top = (bhHit.y + bhHit.r * 1.25) + 'px';
-    w.hidden = false; decode(w, T().abyss);
+    w.hidden = false; decode(w, T().abyss); egg.lock = egg.last = now + 3000;
   }
   if (egg.n >= 30) collapse();
 }
@@ -1746,7 +1746,7 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
-const VERSION = '1.8';  // bump on every release; shown in the security self-audit
+const VERSION = '1.8.1';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
