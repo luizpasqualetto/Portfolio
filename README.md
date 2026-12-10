@@ -40,7 +40,7 @@ A galaxy-themed personal portfolio, in English and Brazilian Portuguese. Each se
 Because of the hash-pinned policy, **any edit to a page's `<script>` or `<style>` must be followed by re-pinning**, or the browser will refuse to run the page and it will appear blank:
 
 ```sh
-python3 scripts/pin_csp.py index.html 404.html 403.html
+python3 scripts/pin_csp.py site/index.html site/404.html site/403.html
 ```
 
 ## Deploying (Amazon S3 + CloudFront)
