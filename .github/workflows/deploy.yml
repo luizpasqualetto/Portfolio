@@ -25,13 +25,13 @@ jobs:
       - name: Upload assets (cached 1 day)
         run: |
           aws s3 sync ./site s3://${{ vars.S3_BUCKET }} --delete \
-            --exclude "*.html" \
+            --exclude "*.html" --exclude "dz-cekl70n14g/*" \
             --cache-control "public, max-age=86400"
 
       - name: Upload HTML (always revalidated)
         run: |
           aws s3 sync ./site s3://${{ vars.S3_BUCKET }} --delete \
-            --exclude "*" --include "*.html" \
+            --exclude "*" --include "*.html" --exclude "dz-cekl70n14g/*" \
             --cache-control "public, max-age=0, must-revalidate"
 
       - name: Clear the CloudFront cache

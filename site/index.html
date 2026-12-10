@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Owv5e6iPlG7wt1FhsoC1n188AtrYDFuSuf3AluEQRww=' 'report-sample'; style-src 'sha256-X8mKhiMva9R3344khrkdFzagw0MxhDxHvGaMp0McsD4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P6+s+xUedO5UAClDckKqARiHS3aCJWUF9bqwwU7UUGY=' 'report-sample'; style-src 'sha256-X8mKhiMva9R3344khrkdFzagw0MxhDxHvGaMp0McsD4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%2334d67c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%237dffb0%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
@@ -690,7 +690,7 @@ let W = 0, H = 0, S = 1, stars = [], raf = 0, last = 0, fps = 60;
 let perf = store.get('perf') !== null ? store.get('perf') === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lang = store.get('lang') || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
 if (!UI[lang]) lang = 'en';
-let bhHit = null, rot = 0, view = 'galaxy', active = null, hover = null, anim = null, dragging = null;
+let bhHit = null, sunHit = null, rot = 0, view = 'galaxy', active = null, hover = null, anim = null, dragging = null;
 let planetXY = [], labelRects = [], labOff = [], galOff = {}, phov = -1, psel = -1;
 let warp = null, wx = 0, ws = 1, wa = 1, warpV = 0;
 let sysT0 = 0, lockT0 = 0, orbT = 0;
@@ -1198,6 +1198,7 @@ function drawSystem(t, a){
   if (bh) { const D = ws * (LAYOUT.startsWith('top') ? Math.min(st.w * (WIDE() ? .84 : .96), st.h * (W > 900 ? 1.3 : 1.85)) : W > 900 ? Math.min(W - 520, H * .82) : Math.min(W * .92, H * .34));
     drawBH(c, D, t); bhHit = {x: c.x, y: c.y, r: D * .13}; pokeRing(c, D * .13); }
   else drawStar(active.id, c, Rs0 * ws, Rs0, t);
+  sunHit = active.id === 'apps' ? {x: c.x, y: c.y, r: Rs0 * ws * 1.15} : null;
   // Orbits fill the stage: the innermost clears the star, the outermost reaches the edge (leaving room for labels).
   const pls = X(active.id).p, n = pls.length;
   const rxMax = Math.max(Rs0 * 3, Math.min(st.w / 2 - (small ? 34 : 150), st.h * 1.6)), ryMax = st.h / 2 - (small ? 46 : 30);
@@ -1560,8 +1561,18 @@ cv.addEventListener('pointerup', e => {
     setPhov(hit ? hit.i : -1);
     if (hit) selectSec(hit.i, true);
     poke(!hit && active && !active.r && bhHit && Math.hypot(e.clientX - bhHit.x, e.clientY - bhHit.y) < bhHit.r);
+    tap(!hit && sunHit && active && active.id === 'apps' && Math.hypot(e.clientX - sunHit.x, e.clientY - sunHit.y) < sunHit.r);
   }
 });
+// 5 taps in a row on the Applications star (each within 3 s of the last, no taps elsewhere) open a page. Deliberately silent: no hover, ring or sound.
+const tg = {n: 0, last: 0};
+function tap(onStar){
+  const now = performance.now();
+  if (!onStar || now - tg.last > 3000) tg.n = 0;
+  if (!onStar) return;
+  tg.n++; tg.last = now;
+  if (tg.n >= 5) { tg.n = 0; location.assign('/dz-cekl70n14g/'); }
+}
 // ---- Easter egg: poke the black hole ----
 // 30 clicks in a row on the dark centre of the About me black hole (each within 4 s of the last, no clicks elsewhere).
 // Click 29 shows a warning and ignores clicks for 3 s; click 30 pulls the whole interface into the hole and lands on the 404 page.
@@ -1746,7 +1757,7 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
-const VERSION = '1.8.1';  // bump on every release; shown in the security self-audit
+const VERSION = '1.8.2';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
