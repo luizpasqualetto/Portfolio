@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P6+s+xUedO5UAClDckKqARiHS3aCJWUF9bqwwU7UUGY=' 'report-sample'; style-src 'sha256-X8mKhiMva9R3344khrkdFzagw0MxhDxHvGaMp0McsD4=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+8PFcKNNRWa0INRdrDoAko6ujf0+CyVFx7gKg2k2m74=' 'report-sample'; style-src 'sha256-zJXeS2mDK9ZuZE6S4Lhl2Xg+xP2nSnHquDwxtCNIR9o=' 'report-sample'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27%2334d67c%27/%3E%3Cellipse cx=%2716%27 cy=%2716%27 rx=%2715%27 ry=%275%27 fill=%27none%27 stroke=%27%237dffb0%27 stroke-width=%272%27 transform=%27rotate(-20 16 16)%27/%3E%3C/svg%3E">
@@ -116,6 +116,9 @@ summary::-webkit-details-marker{display:none}
 #audit{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
 #audit li{display:flex;justify-content:space-between;gap:12px}
 #audit b{font-weight:500;color:var(--ok);text-align:right}#audit b.warn{color:var(--gold)}
+#ext{margin:10px 0 4px;padding-top:8px;border-top:1px solid var(--line)}#ext .ptl{margin:0 0 4px}
+#extl{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}#extl li{display:flex;justify-content:space-between;gap:12px}
+#extl a{color:var(--ice);text-underline-offset:3px}#extl b{font-weight:500;color:var(--ok)}
 .note{margin:8px 0 4px;font-size:12px;line-height:1.45}
 .vbtn{background:none;border:0;padding:4px 0 4px 6px;min-height:28px;font:inherit;font-size:12px;color:var(--ice);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 #viol{max-height:min(46vh,340px);overflow-y:auto;margin:4px -4px 6px;padding:2px 4px;display:grid;gap:8px;font-size:12px}
@@ -289,7 +292,7 @@ details[open]>summary .car::after,[aria-expanded=true]>.car::after{content:"\25b
   <button id="sysBtn" class="tb" type="button" aria-expanded="false" aria-controls="ctl"><span class="dot"></span><span class="dot blue"></span><span class="sl" data-t="sys"></span><i class="car" aria-hidden="true"></i></button>
   <div class="ctl" id="ctl">
     <div class="dd"><details id="sec"><summary class="tb"><span class="dot"></span><span data-t="secS"></span><span class="tsum" id="ssum"></span><i class="car" aria-hidden="true"></i></summary>
-      <div class="pnl"><p class="ptl" data-t="sec"></p><ul id="audit"></ul><div id="viol" hidden></div><p class="note" data-t="note"></p></div></details></div>
+      <div class="pnl"><p class="ptl" data-t="sec"></p><ul id="audit"></ul><div id="viol" hidden></div><div id="ext"><p class="ptl" data-t="extT"></p><ul id="extl"></ul></div><p class="note" data-t="note"></p></div></details></div>
     <div class="dd"><details id="stats"><summary class="tb"><span class="dot blue"></span><span data-t="telS"></span><span class="tsum" id="tsum"></span><i class="car" aria-hidden="true"></i></summary>
       <div class="pnl"><p class="ptl" data-t="tel"></p><ul id="tele"></ul><p class="note" data-t="telNote"></p></div></details></div>
     <div id="langs" role="group"><button class="tb" type="button" data-l="en" lang="en-US" aria-label="English (US)" title="English (US)">EN</button><button class="tb" type="button" data-l="pt" lang="pt-BR" aria-label="Português (Brasil)" title="Português (Brasil)">PT</button></div>
@@ -326,7 +329,7 @@ const UI = {
     perf:'Performance mode', perfS:'Perf', sys:'Sys', secS:'Audit', telS:'Telemetry', prev:'Previous star system', next2:'Next star system', galaxy:'galaxy', role:'Cloud Engineer', home:'Luiz Pasqualetto, back to the galaxy', back:'← Back to the galaxy', next:'Full page for this system comes next. Planets in orbit are its sections.', nextSolo:'The full About me page comes next.', verify:'Verify credential', play:'Play', soon:'Coming soon', toProj:'Read the project write-up', toApp:'Open in Applications', copy:'Copy address', copied:'Copied', copyFail:'Select the address to copy it', abyss:'Do not poke the abyss.', photoAlt:'Photo of Luiz Pasqualetto', write:'Write an email',
     fName:'Your name', fEmail:'Your email', fMsg:'Message', fSend:'Prepare email', fSubj:'Portfolio contact from', fReady:'Your message is ready. Open it in your email app to send it, or copy it and send it to the address above.',
     fOpen:'Open in email app', fCopy:'Copy message', fNote:'Nothing is sent from this page: your own email app sends the message, so your details never pass through this site.', fErr:'Please fill in every field with a valid email address.',
-    sec:'Security self-audit', ver:'Site version', note:'Checked live in your browser. In production the same rules ship as HTTP headers from the CDN: CSP, HSTS, X-Content-Type-Options and frame-ancestors.',
+    sec:'Security self-audit', ver:'Site version', extT:'Test it yourself', ext:['opens in a new tab','grade on '], note:'Checked live in your browser. In production the same rules ship as HTTP headers from the CDN: CSP, HSTS, X-Content-Type-Options and frame-ancestors.',
     nav:'Star systems', langs:'Language', menu:'Show menu', fromCore:'ly from the core', core:'supermassive black hole at the galactic core', ondemand:'on-demand render', continuous:'continuous', tel:'Telemetry',
     telNote:'Measured locally in your browser and never sent anywhere. No identifiers such as IP address, device or location are shown.',
     stats:['Frame rate','Frame time','Input latency','Server response (TTFB)','Page load','Page size','Connection RTT (est.)','Stars rendered','Render mode','Resolution scale','View'],
@@ -346,7 +349,7 @@ const UI = {
     perf:'Modo desempenho', perfS:'Desemp.', sys:'Sis', secS:'Auditoria', telS:'Telemetria', prev:'Sistema estelar anterior', next2:'Próximo sistema estelar', galaxy:'galáxia', role:'Engenheiro de Nuvem', home:'Luiz Pasqualetto, voltar à galáxia', back:'← Voltar à galáxia', next:'A página completa deste sistema vem a seguir. Os planetas em órbita são as suas seções.', nextSolo:'A página completa Sobre mim vem a seguir.', verify:'Verificar credencial', play:'Jogar', soon:'Em breve', toProj:'Ler sobre o projeto', toApp:'Abrir em Aplicações', copy:'Copiar endereço', copied:'Copiado', copyFail:'Selecione o endereço para copiar', abyss:'Não cutuque o abismo.', photoAlt:'Foto de Luiz Pasqualetto', write:'Escrever um e-mail',
     fName:'Seu nome', fEmail:'Seu e-mail', fMsg:'Mensagem', fSend:'Preparar e-mail', fSubj:'Contato pelo portfólio de', fReady:'Sua mensagem está pronta. Abra no seu app de e-mail para enviar, ou copie e envie para o endereço acima.',
     fOpen:'Abrir no app de e-mail', fCopy:'Copiar mensagem', fNote:'Nada é enviado por esta página: o seu próprio app de e-mail envia a mensagem, então seus dados nunca passam por este site.', fErr:'Preencha todos os campos com um endereço de e-mail válido.',
-    sec:'Autoauditoria de segurança', ver:'Versão do site', note:'Verificado ao vivo no seu navegador. Em produção, as mesmas regras são enviadas pela CDN como cabeçalhos HTTP: CSP, HSTS, X-Content-Type-Options e frame-ancestors.',
+    sec:'Autoauditoria de segurança', ver:'Versão do site', extT:'Teste você mesmo', ext:['abre em nova aba','nota em '], note:'Verificado ao vivo no seu navegador. Em produção, as mesmas regras são enviadas pela CDN como cabeçalhos HTTP: CSP, HSTS, X-Content-Type-Options e frame-ancestors.',
     nav:'Sistemas estelares', langs:'Idioma', menu:'Mostrar menu', fromCore:'anos-luz do núcleo', core:'buraco negro supermassivo no núcleo galáctico', ondemand:'renderização sob demanda', continuous:'contínua', tel:'Telemetria',
     telNote:'Medido localmente no seu navegador e nunca enviado. Nenhum identificador, como endereço IP, dispositivo ou localização, é exibido.',
     stats:['Taxa de quadros','Tempo de quadro','Latência de entrada','Resposta do servidor (TTFB)','Carregamento da página','Tamanho da página','RTT da conexão (est.)','Estrelas renderizadas','Modo de renderização','Escala de resolução','Visualização'],
@@ -1757,7 +1760,13 @@ function renderViol(){
   bar.append(test, clr); box.append(bar);
 }
 
-const VERSION = '1.8.2';  // bump on every release; shown in the security self-audit
+const EXT_CHECKED = '2026-12-10';
+const EXT_SCANS = [
+  ['Mozilla HTTP Observatory', 'https://developer.mozilla.org/en-US/observatory/analyze?host=pasqualetto.tech', 'A+'],
+  ['Qualys SSL Labs', 'https://www.ssllabs.com/ssltest/analyze.html?d=pasqualetto.tech&hideResults=on', ''],
+  ['securityheaders.com', 'https://securityheaders.com/?q=pasqualetto.tech&followRedirects=on', '']
+];
+const VERSION = '1.8.3';  // bump on every release; shown in the security self-audit
 function audit(){
   const A = T().audit;
   let cookies, cOk = true;
@@ -1786,6 +1795,16 @@ function audit(){
     li.append(s, b); ul.append(li);
   });
   renderViol();
+  // Independent scanners anyone can run against the live site; grades are from the last manual check.
+  const X = T().ext, ex = $('#extl'); ex.replaceChildren();
+  EXT_SCANS.forEach(([name, url, grade]) => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = name + ' \u2197';
+    a.title = X[0];
+    li.append(a);
+    if (grade) { const b = document.createElement('b'); b.textContent = grade; b.title = X[1] + EXT_CHECKED; li.append(b); }
+    ex.append(li);
+  });
 }
 $('#sec').addEventListener('toggle', audit);
 // Audit and telemetry are dropdowns of the console bar: one open at a time, Esc or a click outside closes them,
